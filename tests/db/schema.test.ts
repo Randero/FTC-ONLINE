@@ -37,8 +37,8 @@ suite('database lockdown', () => {
   });
 
   it('refuses to change or delete audit trail rows', async () => {
-    await sql`insert into schools (id, name) values (1, 'Test school') on conflict do nothing`;
-    const [log] = await sql`insert into audit_logs (school_id, event, description) values (1, 'view', 'test') returning id`;
+    const [school] = await sql`insert into schools (name) values ('Audit test school') returning id`;
+    const [log] = await sql`insert into audit_logs (school_id, event, description) values (${school!.id}, 'view', 'test') returning id`;
     await expect(sql`update audit_logs set description = 'changed' where id = ${log!.id}`).rejects.toThrow();
     await expect(sql`delete from audit_logs where id = ${log!.id}`).rejects.toThrow();
   });

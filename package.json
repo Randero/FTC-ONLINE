@@ -14,7 +14,8 @@
     "format": "prettier --write .",
     "db:pull": "drizzle-kit pull",
     "generate:permissions": "node scripts/generate-permissions.mjs",
-    "check": "npm run typecheck && npm run lint && npm test && npm run build"
+    "check": "npm run typecheck && npm run lint && npm test && npm run build",
+    "seed": "tsx --tsconfig tsconfig.json scripts/seed.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.12",
