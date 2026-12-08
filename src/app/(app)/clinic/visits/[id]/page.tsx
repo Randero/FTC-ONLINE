@@ -9,9 +9,13 @@ import { recordAudit } from '@/lib/audit';
 import { can, requirePermission } from '@/lib/auth/session';
 import { ageLabel, classLabel, fullName } from '@/lib/domain/patients/rules';
 import { canViewRestricted, formatMinutes, isOpen, OUTCOMES, PRIORITIES, RESTRICTED_CATEGORIES, SENT_BY, waitingMinutes } from '@/lib/domain/visits/rules';
+import { ageDecimal, bloodPressure } from '@/lib/domain/vitals/rules';
 import { formatDateTime, parseTimestamp, todayIso } from '@/lib/time';
 import { callVisit, cancelVisit, changePriority } from '@/lib/visits/actions';
 import { getVisit } from '@/lib/visits/queries';
+import { getNormalRanges, listVisitVitals } from '@/lib/visits/vitals';
+import { recordVitals } from '@/lib/visits/vitals-actions';
+import { VitalsForm } from './vitals-form';
 
 export const metadata: Metadata = { title: 'Visit' };
 
@@ -24,7 +28,7 @@ function Item({ label, children }: { label: string; children: React.ReactNode })
   );
 }
 
-export default async function VisitPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ emergency?: string; frequent?: string; already?: string }> }) {
+export default async function VisitPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ emergency?: string; frequent?: string; already?: string; vitals?: string }> }) {
   const session = await requirePermission('visits.view');
   const [{ id }, flags] = await Promise.all([params, searchParams]);
   const found = await getVisit(session.user.schoolId, Number(id));
@@ -40,12 +44,26 @@ export default async function VisitPage({ params, searchParams }: { params: Prom
   const open = isOpen(visit.status);
   const waited = waitingMinutes(arrived, visit.calledAt ? parseTimestamp(visit.calledAt) : null, visit.completedAt ? parseTimestamp(visit.completedAt) : null, new Date());
   const canTriage = can(session, 'visits.triage');
+  const [readings, ranges] = await Promise.all([listVisitVitals(session.user.schoolId, visit.id), getNormalRanges(session.user.schoolId)]);
+  const age = ageDecimal(patient.dateOfBirth, todayIso());
+  const cell = (r: (typeof readings)[number], key: string, value: number | string | null) => {
+    const flag = r.flags[key];
+    return (
+      <td className={`px-3 py-2 ${flag ? (flag.status === 'high' ? 'font-semibold text-danger' : 'font-semibold text-info') : ''}`} title={flag?.message}>
+        {value ?? '–'}
+      </td>
+    );
+  };
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       {flags.emergency ? <p role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-sm font-semibold text-danger">Signed in as an EMERGENCY and moved to the top of the queue.</p> : null}
       {flags.already ? <p role="status" className="rounded-xl bg-warning-soft px-4 py-3 text-sm text-warning">{fullName(patient)} is already signed in. This is the current visit.</p> : null}
       {flags.frequent ? <p role="status" className="rounded-xl bg-violet-soft px-4 py-3 text-sm text-violet">Frequent visitor: visit {flags.frequent} this term.</p> : null}
+
+      {flags.vitals === 'critical' ? <p role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-sm font-semibold text-danger">Critical reading recorded. Tell the clinician now.</p> : null}
+      {flags.vitals === 'flagged' ? <p role="status" className="rounded-xl bg-warning-soft px-4 py-3 text-sm text-warning">Readings saved. Some are outside the normal range for this age (marked below).</p> : null}
+      {flags.vitals === 'ok' ? <p role="status" className="rounded-xl bg-success-soft px-4 py-3 text-sm text-success">Vital signs recorded. All within the normal range.</p> : null}
 
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
@@ -87,6 +105,45 @@ export default async function VisitPage({ params, searchParams }: { params: Prom
           <Item label="Outcome">{visit.outcome ? OUTCOMES[visit.outcome as keyof typeof OUTCOMES] ?? visit.outcome : ''}</Item>
           <Item label="Notes">{visit.outcomeNotes}</Item>
         </dl>
+      </section>
+
+      <section id="triage" aria-labelledby="triage-title" className="rounded-card bg-surface p-5 shadow-card">
+        <h2 id="triage-title" className="mb-4 font-display text-base font-semibold">Triage and vital signs</h2>
+        {readings.length ? (
+          <div className="mb-5 overflow-x-auto">
+            <table className="w-full min-w-[40rem] text-left text-sm">
+              <caption className="sr-only">Vital signs recorded during this visit</caption>
+              <thead className="text-xs uppercase tracking-wide text-muted">
+                <tr>
+                  {['Time', 'Temp °C', 'BP', 'Pulse', 'Resp.', 'SpO₂ %', 'Glucose', 'Pain', 'Weight', 'By'].map((h) => (
+                    <th key={h} scope="col" className="px-3 py-2 font-semibold">{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {readings.map((r) => (
+                  <tr key={r.id}>
+                    <td className="whitespace-nowrap px-3 py-2 text-muted">{formatDateTime(r.recordedAt, timeZone)}</td>
+                    {cell(r, 'temperature_c', r.temperatureC)}
+                    {cell(r, r.flags.systolic ? 'systolic' : 'diastolic', bloodPressure(r.systolic, r.diastolic))}
+                    {cell(r, 'pulse', r.pulse)}
+                    {cell(r, 'resp_rate', r.respRate)}
+                    {cell(r, 'spo2', r.spo2)}
+                    {cell(r, 'glucose_mgdl', r.glucoseMgdl)}
+                    {cell(r, 'pain_score', r.painScore)}
+                    {cell(r, 'weight', r.weightKg ? `${r.weightKg} kg` : null)}
+                    <td className="px-3 py-2 text-muted">{r.recordedBy ?? '–'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p className="mb-4 text-sm text-muted">No readings yet.</p>
+        )}
+        {canTriage && visit.status !== 'cancelled' ? (
+          <VitalsForm action={recordVitals.bind(null, visit.id)} ageYears={age} ranges={ranges} />
+        ) : null}
       </section>
 
       {open ? (

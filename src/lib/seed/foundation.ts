@@ -122,6 +122,27 @@ export async function seedFoundation(db: Db, options: FoundationOptions = {}): P
     await db.insert(schema.arms).values(arms.map((a) => ({ schoolId, name: a.name, isActive: !!a.is_active })));
   }
 
+  // reference lists the clinic starts with: common complaints and the age-based normal ranges for vital signs
+  const [anyComplaint] = await db.select({ id: schema.complaints.id }).from(schema.complaints).where(eq(schema.complaints.schoolId, schoolId)).limit(1);
+  if (!anyComplaint) {
+    const list = readSeed<{ name: string; is_active: number }[]>('complaints.json');
+    await db.insert(schema.complaints).values(list.map((c) => ({ schoolId, name: c.name, isActive: !!c.is_active })));
+  }
+  const [anyRange] = await db.select({ id: schema.normalRanges.id }).from(schema.normalRanges).where(eq(schema.normalRanges.schoolId, schoolId)).limit(1);
+  if (!anyRange) {
+    const list = readSeed<{ parameter: string; age_min: number; age_max: number; min_value: number | null; max_value: number | null }[]>('normal_ranges.json');
+    await db.insert(schema.normalRanges).values(
+      list.map((r) => ({
+        schoolId,
+        parameter: r.parameter,
+        ageMin: String(r.age_min),
+        ageMax: String(r.age_max),
+        minValue: r.min_value === null ? null : String(r.min_value),
+        maxValue: r.max_value === null ? null : String(r.max_value),
+      })),
+    );
+  }
+
   return { schoolId };
 }
 
