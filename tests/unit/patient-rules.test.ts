@@ -87,6 +87,7 @@ describe('patient form', () => {
     [{ dateOfBirth: '2026-03-01' }, 'Date of birth must be in the past.'],
     [{ dateOfBirth: '1899-12-31' }, 'Date of birth must be after 1900.'],
     [{ dateOfBirth: '2010-13-45' }, 'Enter a valid date of birth.'],
+    [{ dateOfBirth: '2010-02-30' }, 'Enter a valid date of birth.'],
     [{ heightCm: '20' }, 'Height must be between 30 and 250.'],
     [{ weightKg: '400' }, 'Weight must be between 3 and 300.'],
   ])('rejects %j', (change, message) => {

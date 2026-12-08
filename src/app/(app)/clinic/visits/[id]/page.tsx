@@ -12,12 +12,26 @@ import { canViewRestricted, formatMinutes, isOpen, OUTCOMES, PRIORITIES, RESTRIC
 import { ageDecimal, bloodPressure } from '@/lib/domain/vitals/rules';
 import { formatDateTime, parseTimestamp, todayIso } from '@/lib/time';
 import { callVisit, cancelVisit, changePriority } from '@/lib/visits/actions';
+import { getConsultation, listDiagnosisChoices } from '@/lib/visits/consultation';
 import { getVisit } from '@/lib/visits/queries';
 import { getNormalRanges, listVisitVitals } from '@/lib/visits/vitals';
 import { recordVitals } from '@/lib/visits/vitals-actions';
+import { ConsultationSections } from './consultation-sections';
 import { VitalsForm } from './vitals-form';
 
 export const metadata: Metadata = { title: 'Visit' };
+
+const DONE_MESSAGES: Record<string, string> = {
+  note: 'Consultation note saved.',
+  amended: 'Amendment saved. The original note is kept in the history.',
+  reviewed: 'Note reviewed and countersigned.',
+  diagnosis: 'Diagnosis added.',
+  'diagnosis-removed': 'Diagnosis removed (kept in the audit trail).',
+  test: 'Test result recorded.',
+  treatment: 'Treatment recorded.',
+  completed: 'Visit completed.',
+  reopened: 'Visit reopened.',
+};
 
 function Item({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -28,7 +42,7 @@ function Item({ label, children }: { label: string; children: React.ReactNode })
   );
 }
 
-export default async function VisitPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ emergency?: string; frequent?: string; already?: string; vitals?: string }> }) {
+export default async function VisitPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ emergency?: string; frequent?: string; already?: string; vitals?: string; done?: string }> }) {
   const session = await requirePermission('visits.view');
   const [{ id }, flags] = await Promise.all([params, searchParams]);
   const found = await getVisit(session.user.schoolId, Number(id));
@@ -45,6 +59,8 @@ export default async function VisitPage({ params, searchParams }: { params: Prom
   const waited = waitingMinutes(arrived, visit.calledAt ? parseTimestamp(visit.calledAt) : null, visit.completedAt ? parseTimestamp(visit.completedAt) : null, new Date());
   const canTriage = can(session, 'visits.triage');
   const [readings, ranges] = await Promise.all([listVisitVitals(session.user.schoolId, visit.id), getNormalRanges(session.user.schoolId)]);
+  const medical = can(session, 'patients.medical');
+  const [consultation, diagnosisChoices] = medical ? await Promise.all([getConsultation(session.user.schoolId, visit.id), listDiagnosisChoices(session.user.schoolId)]) : [null, []];
   const age = ageDecimal(patient.dateOfBirth, todayIso());
   const cell = (r: (typeof readings)[number], key: string, value: number | string | null) => {
     const flag = r.flags[key];
@@ -61,6 +77,7 @@ export default async function VisitPage({ params, searchParams }: { params: Prom
       {flags.already ? <p role="status" className="rounded-xl bg-warning-soft px-4 py-3 text-sm text-warning">{fullName(patient)} is already signed in. This is the current visit.</p> : null}
       {flags.frequent ? <p role="status" className="rounded-xl bg-violet-soft px-4 py-3 text-sm text-violet">Frequent visitor: visit {flags.frequent} this term.</p> : null}
 
+      {flags.done ? <p role="status" className="rounded-xl bg-success-soft px-4 py-3 text-sm text-success">{DONE_MESSAGES[flags.done] ?? 'Saved.'}</p> : null}
       {flags.vitals === 'critical' ? <p role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-sm font-semibold text-danger">Critical reading recorded. Tell the clinician now.</p> : null}
       {flags.vitals === 'flagged' ? <p role="status" className="rounded-xl bg-warning-soft px-4 py-3 text-sm text-warning">Readings saved. Some are outside the normal range for this age (marked below).</p> : null}
       {flags.vitals === 'ok' ? <p role="status" className="rounded-xl bg-success-soft px-4 py-3 text-sm text-success">Vital signs recorded. All within the normal range.</p> : null}
@@ -145,6 +162,17 @@ export default async function VisitPage({ params, searchParams }: { params: Prom
           <VitalsForm action={recordVitals.bind(null, visit.id)} ageYears={age} ranges={ranges} />
         ) : null}
       </section>
+
+      {consultation ? (
+        <ConsultationSections
+          visit={{ id: visit.id, status: visit.status, outcome: visit.outcome, outcomeNotes: visit.outcomeNotes, completedAt: visit.completedAt ? parseTimestamp(visit.completedAt).toISOString() : null, followUpDate: visit.followUpDate, followUpNotes: visit.followUpNotes, followUpDoneAt: visit.followUpDoneAt }}
+          data={consultation}
+          choices={diagnosisChoices}
+          userId={session.user.id}
+          timeZone={timeZone}
+          can={{ consult: can(session, 'visits.consult'), review: can(session, 'visits.review'), outcome: can(session, 'visits.outcome'), pregnancyTest: session.restrictedAccess.has('reproductive_health') }}
+        />
+      ) : null}
 
       {open ? (
         <section aria-labelledby="visit-actions" className="rounded-card border border-line p-5">

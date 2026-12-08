@@ -2,6 +2,7 @@
  * Patient rules ported from the PHP system (Patient model and PatientController). Pure functions: no I/O.
  */
 import { z } from 'zod';
+import { isRealDate } from '@/lib/domain/dates';
 
 export const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] as const;
 export const GENOTYPES = ['AA', 'AS', 'AC', 'SS', 'SC'] as const;
@@ -91,7 +92,7 @@ export function patientInputSchema(today: string) {
       z
         .string()
         .regex(/^\d{4}-\d{2}-\d{2}$/, 'Enter a valid date of birth.')
-        .refine((d) => !Number.isNaN(Date.parse(`${d}T00:00:00Z`)), 'Enter a valid date of birth.')
+        .refine(isRealDate, 'Enter a valid date of birth.')
         .refine((d) => d < today, 'Date of birth must be in the past.')
         .refine((d) => d > '1900-01-01', 'Date of birth must be after 1900.')
         .optional(),

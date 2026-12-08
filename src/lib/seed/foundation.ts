@@ -128,6 +128,11 @@ export async function seedFoundation(db: Db, options: FoundationOptions = {}): P
     const list = readSeed<{ name: string; is_active: number }[]>('complaints.json');
     await db.insert(schema.complaints).values(list.map((c) => ({ schoolId, name: c.name, isActive: !!c.is_active })));
   }
+  const [anyDiagnosis] = await db.select({ id: schema.diagnoses.id }).from(schema.diagnoses).where(eq(schema.diagnoses.schoolId, schoolId)).limit(1);
+  if (!anyDiagnosis) {
+    const list = readSeed<{ code: string | null; name: string; category: string | null; is_common: number; is_active: number }[]>('diagnoses.json');
+    await db.insert(schema.diagnoses).values(list.map((d) => ({ schoolId, code: d.code, name: d.name, category: d.category, isCommon: !!d.is_common, isActive: !!d.is_active })));
+  }
   const [anyRange] = await db.select({ id: schema.normalRanges.id }).from(schema.normalRanges).where(eq(schema.normalRanges.schoolId, schoolId)).limit(1);
   if (!anyRange) {
     const list = readSeed<{ parameter: string; age_min: number; age_max: number; min_value: number | null; max_value: number | null }[]>('normal_ranges.json');
