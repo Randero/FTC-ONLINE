@@ -1,0 +1,67 @@
+import { LogOut } from 'lucide-react';
+import { BrandMark } from '@/components/brand-mark';
+import { SidebarNav } from '@/components/sidebar-nav';
+import { ThemeToggle } from '@/components/theme-toggle';
+import { requireSession } from '@/lib/auth/session';
+import { getBranding } from '@/lib/branding';
+import { menuFor } from '@/lib/menu';
+import { signOut } from '../(auth)/login/actions';
+
+export const dynamic = 'force-dynamic';
+
+export default async function AppLayout({ children }: { children: React.ReactNode }) {
+  const [session, brand] = await Promise.all([requireSession(), getBranding()]);
+  const entries = menuFor(session.permissions);
+
+  return (
+    <div className="min-h-dvh bg-page text-ink lg:grid lg:grid-cols-[17rem_1fr]">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-brand-600 focus:px-3 focus:py-2 focus:text-white">
+        Skip to content
+      </a>
+      <aside className="hidden border-r border-line bg-surface lg:block">
+        <div className="sticky top-0 flex h-dvh flex-col">
+          <div className="flex items-center gap-3 px-5 py-5">
+            <BrandMark className="h-10 w-10 shrink-0" title={brand.systemName} />
+            <div className="min-w-0">
+              <p className="truncate font-display text-[15px] font-semibold leading-tight">{brand.systemName}</p>
+              <p className="truncate text-xs text-muted">{brand.schoolName}</p>
+            </div>
+          </div>
+          <div className="flex-1 overflow-y-auto px-3 pb-6">
+            <SidebarNav entries={entries} />
+          </div>
+        </div>
+      </aside>
+
+      <div className="flex min-w-0 flex-col">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-line bg-surface/90 px-4 backdrop-blur sm:px-6">
+          <div className="flex items-center gap-2 lg:hidden">
+            <BrandMark className="h-8 w-8" title={brand.systemName} />
+            <span className="font-display text-sm font-semibold">{brand.systemName}</span>
+          </div>
+          <div className="ml-auto flex items-center gap-2">
+            <ThemeToggle />
+            <div className="hidden text-right sm:block">
+              <p className="text-sm font-medium leading-tight">{session.user.name}</p>
+              <p className="text-xs text-muted">{session.role?.name ?? 'No role'}</p>
+            </div>
+            <form action={signOut}>
+              <button
+                type="submit"
+                aria-label="Sign out"
+                title="Sign out"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-muted transition hover:bg-danger-soft hover:text-danger focus-visible:outline-2 focus-visible:outline-brand-400"
+              >
+                <LogOut className="h-[18px] w-[18px]" aria-hidden="true" />
+              </button>
+            </form>
+          </div>
+        </header>
+        <main id="main" className="flex-1 px-4 py-6 sm:px-6 lg:px-8">
+          {children}
+        </main>
+        <footer className="border-t border-line px-6 py-3 text-xs text-subtle">{brand.confidentialityNotice}</footer>
+      </div>
+    </div>
+  );
+}
