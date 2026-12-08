@@ -1,0 +1,301 @@
+{
+    "sentBy": {
+        "self": "Came by self",
+        "teacher": "Sent by teacher",
+        "house_master": "Sent by house master / matron",
+        "parent": "Brought by parent",
+        "other": "Other"
+    },
+    "priorities": {
+        "emergency": "Emergency",
+        "urgent": "Urgent",
+        "routine": "Routine"
+    },
+    "visitStatuses": {
+        "waiting": "Waiting",
+        "in_triage": "In triage",
+        "with_clinician": "With clinician",
+        "completed": "Completed",
+        "cancelled": "Cancelled"
+    },
+    "outcomes": {
+        "returned_to_class": "Returned to class",
+        "rest_in_hostel": "Rest in hostel",
+        "admitted": "Admitted to sick bay",
+        "sent_home": "Sent home",
+        "referred": "Referred to hospital"
+    },
+    "genders": {
+        "male": "Male",
+        "female": "Female"
+    },
+    "residence": {
+        "boarding": "Boarding",
+        "day": "Day"
+    },
+    "patientTypes": {
+        "student": "Student",
+        "staff": "Staff"
+    },
+    "patientStatuses": {
+        "active": "Active",
+        "graduated": "Graduated",
+        "withdrawn": "Withdrawn",
+        "transferred": "Transferred"
+    },
+    "allergyTypes": {
+        "drug": "Drug",
+        "food": "Food",
+        "other": "Other"
+    },
+    "severities": {
+        "mild": "Mild",
+        "moderate": "Moderate",
+        "severe": "Severe"
+    },
+    "conditionCategories": {
+        "asthma": "Asthma",
+        "sickle_cell": "Sickle cell disease",
+        "epilepsy": "Epilepsy",
+        "diabetes": "Diabetes",
+        "heart": "Heart condition",
+        "other": "Other"
+    },
+    "consentTypes": {
+        "treatment": "Consent for treatment",
+        "emergency": "Consent for emergency treatment",
+        "medication": "Consent for medication"
+    },
+    "attachmentCategories": {
+        "consent_form": "Signed consent form",
+        "entry_report": "Entry medical report",
+        "lab_result": "Lab result",
+        "hospital_letter": "Hospital letter",
+        "immunisation_card": "Immunisation card",
+        "referral_report": "Referral report",
+        "other": "Other document"
+    },
+    "rapidTests": {
+        "malaria_rdt": "Malaria RDT",
+        "pregnancy": "Pregnancy test",
+        "urinalysis": "Urinalysis",
+        "blood_glucose": "Blood glucose",
+        "other": "Other test"
+    },
+    "testResults": {
+        "negative": "Negative",
+        "positive": "Positive",
+        "invalid": "Invalid / repeat",
+        "value": "Value recorded"
+    },
+    "treatmentTypes": {
+        "first_aid": "First aid",
+        "dressing": "Wound dressing",
+        "injection": "Injection",
+        "nebulisation": "Nebulisation",
+        "observation": "Observation",
+        "other": "Other"
+    },
+    "excuseTypes": {
+        "class": "Excused from class",
+        "sports": "Excused from sports",
+        "prep": "Excused from prep",
+        "all_activities": "Excused from all activities"
+    },
+    "incidentTypes": {
+        "sports_injury": "Sports injury",
+        "fight": "Fight",
+        "fall": "Fall",
+        "burn": "Burn / scald",
+        "other": "Other"
+    },
+    "contactMethods": {
+        "phone_call": "Phone call",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp",
+        "in_person": "In person",
+        "email": "Email"
+    },
+    "itemTypes": {
+        "drug": "Drug",
+        "consumable": "Consumable",
+        "equipment": "Equipment"
+    },
+    "forms": {
+        "tablet": "Tablet",
+        "capsule": "Capsule",
+        "syrup": "Syrup",
+        "suspension": "Suspension",
+        "injection": "Injection",
+        "cream": "Cream",
+        "ointment": "Ointment",
+        "drops": "Drops",
+        "inhaler": "Inhaler",
+        "sachet": "Sachet",
+        "lotion": "Lotion",
+        "suppository": "Suppository",
+        "solution": "Solution",
+        "other": "Other"
+    },
+    "routes": {
+        "oral": "oral",
+        "IM": "IM",
+        "IV": "IV",
+        "SC": "SC",
+        "topical": "topical",
+        "rectal": "rectal",
+        "inhaled": "inhaled",
+        "eye": "eye",
+        "ear": "ear",
+        "nasal": "nasal",
+        "sublingual": "sublingual"
+    },
+    "movementTypes": {
+        "received": "Received",
+        "dispensed": "Dispensed",
+        "transferred": "Transferred",
+        "damaged": "Damaged",
+        "expired": "Expired",
+        "returned": "Returned",
+        "adjusted": "Adjusted",
+        "stocktake": "Stock-take"
+    },
+    "requisitionStatuses": {
+        "draft": "Draft",
+        "submitted": "Awaiting approval",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "ordered": "Ordered",
+        "received": "Received",
+        "cancelled": "Cancelled"
+    },
+    "medicationStatuses": {
+        "given": "Given",
+        "missed": "Missed",
+        "refused": "Refused"
+    },
+    "homeMedicineStatuses": {
+        "stored": "Stored",
+        "in_use": "In use",
+        "returned": "Returned to parent",
+        "finished": "Finished",
+        "disposed": "Disposed"
+    },
+    "dischargeOutcomes": {
+        "returned_to_class": "Back to class",
+        "sent_home": "Sent home",
+        "referred": "Referred to hospital",
+        "other": "Other"
+    },
+    "meals": {
+        "none": "None",
+        "partial": "Partial",
+        "full": "Full"
+    },
+    "hospitalTypes": {
+        "hospital": "Hospital",
+        "clinic": "Clinic",
+        "specialist": "Specialist",
+        "laboratory": "Laboratory"
+    },
+    "transports": {
+        "school_vehicle": "School vehicle",
+        "ambulance": "Ambulance",
+        "parent": "Parent / guardian",
+        "taxi": "Taxi",
+        "other": "Other"
+    },
+    "referralStatuses": {
+        "pending": "Awaiting result",
+        "attended": "Seen at hospital",
+        "admitted": "Admitted",
+        "discharged": "Discharged",
+        "returned": "Back at school",
+        "closed": "Closed"
+    },
+    "emergencyTypes": {
+        "asthma_attack": "Asthma attack",
+        "sickle_cell_crisis": "Sickle cell crisis",
+        "seizure": "Seizure",
+        "anaphylaxis": "Anaphylaxis",
+        "fracture": "Fracture",
+        "fainting": "Fainting",
+        "burn": "Burn",
+        "other": "Other emergency"
+    },
+    "kitStatuses": {
+        "ok": "Complete",
+        "needs_restock": "Needs restocking",
+        "missing": "Missing / not found"
+    },
+    "campaignStatuses": {
+        "planned": "Planned",
+        "ongoing": "Ongoing",
+        "completed": "Completed",
+        "cancelled": "Cancelled"
+    },
+    "immunisationSources": {
+        "clinic": "Given at clinic",
+        "campaign": "School campaign",
+        "home_card": "From card brought from home"
+    },
+    "shifts": {
+        "morning": "Morning",
+        "afternoon": "Afternoon",
+        "night": "Night",
+        "full": "Full day"
+    },
+    "wardGenders": {
+        "male": "Male",
+        "female": "Female",
+        "mixed": "Mixed"
+    },
+    "vitalParameters": {
+        "temperature_c": [
+            "Temperature",
+            "°C"
+        ],
+        "systolic": [
+            "Systolic BP",
+            "mmHg"
+        ],
+        "diastolic": [
+            "Diastolic BP",
+            "mmHg"
+        ],
+        "pulse": [
+            "Pulse",
+            "bpm"
+        ],
+        "resp_rate": [
+            "Respiratory rate",
+            "/min"
+        ],
+        "spo2": [
+            "SpO₂",
+            "%"
+        ],
+        "glucose_mgdl": [
+            "Blood glucose",
+            "mg/dL"
+        ],
+        "pain_score": [
+            "Pain score",
+            "/10"
+        ]
+    },
+    "labCategories": {
+        "Haematology": "Haematology",
+        "Parasitology": "Parasitology",
+        "Clinical chemistry": "Clinical chemistry",
+        "Urinalysis": "Urinalysis",
+        "Serology and rapid tests": "Serology and rapid tests",
+        "Microbiology": "Microbiology",
+        "Other": "Other"
+    },
+    "labResultTypes": {
+        "numeric": "A number (with normal range)",
+        "choice": "One answer from a list (for example Positive or Negative)",
+        "text": "Free text"
+    }
+}

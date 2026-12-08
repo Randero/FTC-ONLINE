@@ -1,0 +1,62 @@
+[
+    {
+        "ward_id": 1,
+        "label": "M-1",
+        "is_active": 1
+    },
+    {
+        "ward_id": 1,
+        "label": "M-2",
+        "is_active": 1
+    },
+    {
+        "ward_id": 1,
+        "label": "M-3",
+        "is_active": 1
+    },
+    {
+        "ward_id": 1,
+        "label": "M-4",
+        "is_active": 1
+    },
+    {
+        "ward_id": 1,
+        "label": "M-5",
+        "is_active": 1
+    },
+    {
+        "ward_id": 1,
+        "label": "M-6",
+        "is_active": 1
+    },
+    {
+        "ward_id": 2,
+        "label": "F-1",
+        "is_active": 1
+    },
+    {
+        "ward_id": 2,
+        "label": "F-2",
+        "is_active": 1
+    },
+    {
+        "ward_id": 2,
+        "label": "F-3",
+        "is_active": 1
+    },
+    {
+        "ward_id": 2,
+        "label": "F-4",
+        "is_active": 1
+    },
+    {
+        "ward_id": 2,
+        "label": "F-5",
+        "is_active": 1
+    },
+    {
+        "ward_id": 2,
+        "label": "F-6",
+        "is_active": 1
+    }
+]

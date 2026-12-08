@@ -1,0 +1,34 @@
+[
+    {
+        "name": "Sports field kit",
+        "location": "Sports field pavilion",
+        "custodian": "Games master",
+        "last_checked_on": "2026-11-06 00:00:00",
+        "status": "ok",
+        "is_active": 1
+    },
+    {
+        "name": "Boys hostel kit",
+        "location": "Boys Hostel A, housemaster's office",
+        "custodian": "Housemaster",
+        "last_checked_on": "2026-11-07 00:00:00",
+        "status": "ok",
+        "is_active": 1
+    },
+    {
+        "name": "Girls hostel kit",
+        "location": "Girls Hostel A, matron's room",
+        "custodian": "Matron",
+        "last_checked_on": "2026-11-30 00:00:00",
+        "status": "ok",
+        "is_active": 1
+    },
+    {
+        "name": "Science laboratory kit",
+        "location": "Chemistry laboratory",
+        "custodian": "Lab technician",
+        "last_checked_on": "2026-12-01 00:00:00",
+        "status": "ok",
+        "is_active": 1
+    }
+]

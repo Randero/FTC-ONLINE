@@ -1,0 +1,786 @@
+[
+    {
+        "code": "B50.9",
+        "name": "Malaria (Plasmodium falciparum)",
+        "category": "Infectious",
+        "is_common": 1,
+        "is_active": 1
+    },
+    {
+        "code": "B54",
+        "name": "Malaria, unspecified",
+        "category": "Infectious",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "A01.0",
+        "name": "Typhoid fever",
+        "category": "Infectious",
+        "is_common": 1,
+        "is_active": 1
+    },
+    {
+        "code": "A09",
+        "name": "Gastroenteritis (infectious diarrhoea)",
+        "category": "Gastrointestinal",
+        "is_common": 1,
+        "is_active": 1
+    },
+    {
+        "code": "J06.9",
+        "name": "Upper respiratory tract infection (URTI)",
+        "category": "Respiratory",
+        "is_common": 1,
+        "is_active": 1
+    },
+    {
+        "code": "R51",
+        "name": "Headache",
+        "category": "Neurological",
+        "is_common": 1,
+        "is_active": 1
+    },
+    {
+        "code": "N94.6",
+        "name": "Dysmenorrhoea",
+        "category": "Gynaecological",
+        "is_common": 1,
+        "is_active": 1
+    },
+    {
+        "code": "T14.9",
+        "name": "Injury, unspecified",
+        "category": "Injury",
+        "is_common": 1,
+        "is_active": 1
+    },
+    {
+        "code": "L08.9",
+        "name": "Skin infection, local",
+        "category": "Skin",
+        "is_common": 1,
+        "is_active": 1
+    },
+    {
+        "code": "R50.9",
+        "name": "Fever, unspecified",
+        "category": "Symptoms",
+        "is_common": 1,
+        "is_active": 1
+    },
+    {
+        "code": "R10.4",
+        "name": "Abdominal pain",
+        "category": "Gastrointestinal",
+        "is_common": 1,
+        "is_active": 1
+    },
+    {
+        "code": "K29.7",
+        "name": "Gastritis",
+        "category": "Gastrointestinal",
+        "is_common": 1,
+        "is_active": 1
+    },
+    {
+        "code": "J45.9",
+        "name": "Asthma",
+        "category": "Respiratory",
+        "is_common": 1,
+        "is_active": 1
+    },
+    {
+        "code": "S61.9",
+        "name": "Open wound of wrist / hand",
+        "category": "Injury",
+        "is_common": 1,
+        "is_active": 1
+    },
+    {
+        "code": "S93.4",
+        "name": "Sprain of ankle",
+        "category": "Injury",
+        "is_common": 1,
+        "is_active": 1
+    },
+    {
+        "code": "H10.9",
+        "name": "Conjunctivitis",
+        "category": "Eye",
+        "is_common": 1,
+        "is_active": 1
+    },
+    {
+        "code": "B86",
+        "name": "Scabies",
+        "category": "Skin",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "B35.0",
+        "name": "Tinea capitis (scalp ringworm)",
+        "category": "Skin",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "B35.4",
+        "name": "Tinea corporis (ringworm)",
+        "category": "Skin",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "B35.3",
+        "name": "Tinea pedis (athlete's foot)",
+        "category": "Skin",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "L01.0",
+        "name": "Impetigo",
+        "category": "Skin",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "L02.9",
+        "name": "Skin abscess / boil",
+        "category": "Skin",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "L20.9",
+        "name": "Atopic dermatitis (eczema)",
+        "category": "Skin",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "L23.9",
+        "name": "Allergic contact dermatitis",
+        "category": "Skin",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "L30.9",
+        "name": "Dermatitis, unspecified",
+        "category": "Skin",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "L50.9",
+        "name": "Urticaria (hives)",
+        "category": "Skin",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "L70.0",
+        "name": "Acne vulgaris",
+        "category": "Skin",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "R21",
+        "name": "Rash",
+        "category": "Symptoms",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "J00",
+        "name": "Common cold (acute nasopharyngitis)",
+        "category": "Respiratory",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "J02.9",
+        "name": "Acute pharyngitis",
+        "category": "Respiratory",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "J03.9",
+        "name": "Acute tonsillitis",
+        "category": "Respiratory",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "J01.9",
+        "name": "Acute sinusitis",
+        "category": "Respiratory",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "J20.9",
+        "name": "Acute bronchitis",
+        "category": "Respiratory",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "J18.9",
+        "name": "Pneumonia",
+        "category": "Respiratory",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "J30.4",
+        "name": "Allergic rhinitis",
+        "category": "Respiratory",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "J11.1",
+        "name": "Influenza",
+        "category": "Respiratory",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "R05",
+        "name": "Cough",
+        "category": "Symptoms",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "R07.0",
+        "name": "Sore throat",
+        "category": "Symptoms",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "R06.0",
+        "name": "Dyspnoea (difficulty breathing)",
+        "category": "Symptoms",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "U07.1",
+        "name": "COVID-19",
+        "category": "Infectious",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "H66.9",
+        "name": "Otitis media",
+        "category": "ENT",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "H60.9",
+        "name": "Otitis externa",
+        "category": "ENT",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "H92.0",
+        "name": "Earache",
+        "category": "ENT",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "H00.0",
+        "name": "Hordeolum (stye)",
+        "category": "Eye",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "B30.9",
+        "name": "Viral conjunctivitis",
+        "category": "Eye",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "H52.7",
+        "name": "Refractive error",
+        "category": "Eye",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "S05.9",
+        "name": "Eye injury",
+        "category": "Injury",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "K30",
+        "name": "Dyspepsia",
+        "category": "Gastrointestinal",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "K21.9",
+        "name": "Gastro-oesophageal reflux disease",
+        "category": "Gastrointestinal",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "K59.0",
+        "name": "Constipation",
+        "category": "Gastrointestinal",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "R11",
+        "name": "Nausea and vomiting",
+        "category": "Symptoms",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "K52.9",
+        "name": "Non-infective gastroenteritis",
+        "category": "Gastrointestinal",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "A06.9",
+        "name": "Amoebiasis",
+        "category": "Infectious",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "B82.9",
+        "name": "Intestinal parasitism (worms)",
+        "category": "Infectious",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "B77.9",
+        "name": "Ascariasis",
+        "category": "Infectious",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "K02.9",
+        "name": "Dental caries",
+        "category": "Dental",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "K08.8",
+        "name": "Toothache",
+        "category": "Dental",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "K04.7",
+        "name": "Dental abscess",
+        "category": "Dental",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "G43.9",
+        "name": "Migraine",
+        "category": "Neurological",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "G40.9",
+        "name": "Epilepsy",
+        "category": "Neurological",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "R55",
+        "name": "Syncope (fainting)",
+        "category": "Symptoms",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "R42",
+        "name": "Dizziness",
+        "category": "Symptoms",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "G03.9",
+        "name": "Meningitis",
+        "category": "Neurological",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "R53",
+        "name": "Malaise and fatigue",
+        "category": "Symptoms",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "N92.6",
+        "name": "Irregular menstruation",
+        "category": "Gynaecological",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "N39.0",
+        "name": "Urinary tract infection",
+        "category": "Genitourinary",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "N76.0",
+        "name": "Acute vaginitis",
+        "category": "Gynaecological",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "Z32.1",
+        "name": "Pregnancy confirmed",
+        "category": "Reproductive",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "D57.0",
+        "name": "Sickle cell disease with crisis",
+        "category": "Haematological",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "D57.1",
+        "name": "Sickle cell disease without crisis",
+        "category": "Haematological",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "D50.9",
+        "name": "Iron deficiency anaemia",
+        "category": "Haematological",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "D64.9",
+        "name": "Anaemia, unspecified",
+        "category": "Haematological",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "E10.9",
+        "name": "Type 1 diabetes mellitus",
+        "category": "Endocrine",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "E11.9",
+        "name": "Type 2 diabetes mellitus",
+        "category": "Endocrine",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "E16.2",
+        "name": "Hypoglycaemia",
+        "category": "Endocrine",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "E66.9",
+        "name": "Obesity",
+        "category": "Endocrine",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "E46",
+        "name": "Malnutrition",
+        "category": "Endocrine",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "E86",
+        "name": "Dehydration",
+        "category": "Endocrine",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "I10",
+        "name": "Hypertension",
+        "category": "Cardiovascular",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "I51.9",
+        "name": "Heart disease, unspecified",
+        "category": "Cardiovascular",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "F41.9",
+        "name": "Anxiety disorder",
+        "category": "Mental health",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "F32.9",
+        "name": "Depressive episode",
+        "category": "Mental health",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "F43.2",
+        "name": "Adjustment disorder",
+        "category": "Mental health",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "F51.0",
+        "name": "Insomnia",
+        "category": "Mental health",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "F90.9",
+        "name": "Attention deficit hyperactivity disorder",
+        "category": "Mental health",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "M54.5",
+        "name": "Low back pain",
+        "category": "Musculoskeletal",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "M79.1",
+        "name": "Myalgia (muscle pain)",
+        "category": "Musculoskeletal",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "M25.5",
+        "name": "Joint pain",
+        "category": "Musculoskeletal",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "S83.6",
+        "name": "Sprain of knee",
+        "category": "Injury",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "S52.9",
+        "name": "Fracture of forearm",
+        "category": "Injury",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "S62.9",
+        "name": "Fracture of wrist / hand",
+        "category": "Injury",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "S82.9",
+        "name": "Fracture of lower leg",
+        "category": "Injury",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "S00.9",
+        "name": "Superficial head injury",
+        "category": "Injury",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "S09.9",
+        "name": "Head injury, unspecified",
+        "category": "Injury",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "S91.3",
+        "name": "Open wound of foot",
+        "category": "Injury",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "S01.9",
+        "name": "Open wound of head",
+        "category": "Injury",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "T14.0",
+        "name": "Superficial injury (bruise / abrasion)",
+        "category": "Injury",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "T30.0",
+        "name": "Burn, unspecified",
+        "category": "Injury",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "T63.4",
+        "name": "Insect bite / sting",
+        "category": "Injury",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "T78.2",
+        "name": "Anaphylactic shock",
+        "category": "Allergy",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "T78.4",
+        "name": "Allergy, unspecified",
+        "category": "Allergy",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "B01.9",
+        "name": "Chickenpox",
+        "category": "Infectious",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "B05.9",
+        "name": "Measles",
+        "category": "Infectious",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "B26.9",
+        "name": "Mumps",
+        "category": "Infectious",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "B19.9",
+        "name": "Viral hepatitis",
+        "category": "Infectious",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "B07",
+        "name": "Viral warts",
+        "category": "Skin",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "A15.9",
+        "name": "Tuberculosis (respiratory)",
+        "category": "Infectious",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "Z00.0",
+        "name": "General medical examination",
+        "category": "Other",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "Z23",
+        "name": "Immunisation encounter",
+        "category": "Other",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "Z02.7",
+        "name": "Medical certificate issued",
+        "category": "Other",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "Z71.9",
+        "name": "Counselling",
+        "category": "Other",
+        "is_common": 0,
+        "is_active": 1
+    },
+    {
+        "code": "Z76.0",
+        "name": "Repeat medication",
+        "category": "Other",
+        "is_common": 0,
+        "is_active": 1
+    }
+]

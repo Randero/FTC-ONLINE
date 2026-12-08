@@ -1,0 +1,2113 @@
+[
+    {
+        "method": "GET",
+        "uri": "login",
+        "name": "login",
+        "action": "Auth\\LoginController@create",
+        "middleware": []
+    },
+    {
+        "method": "POST",
+        "uri": "login",
+        "name": "login.store",
+        "action": "Auth\\LoginController@store",
+        "middleware": []
+    },
+    {
+        "method": "POST",
+        "uri": "logout",
+        "name": "logout",
+        "action": "Auth\\LoginController@destroy",
+        "middleware": []
+    },
+    {
+        "method": "GET",
+        "uri": "verify",
+        "name": "verify.index",
+        "action": "VerifyController@index",
+        "middleware": []
+    },
+    {
+        "method": "POST",
+        "uri": "verify",
+        "name": "verify.lookup",
+        "action": "VerifyController@lookup",
+        "middleware": []
+    },
+    {
+        "method": "GET",
+        "uri": "verify/{code}",
+        "name": "verify.show",
+        "action": "VerifyController@show",
+        "middleware": []
+    },
+    {
+        "method": "GET",
+        "uri": "media/brand/{file}",
+        "name": "media.brand",
+        "action": "MediaController@brand",
+        "middleware": []
+    },
+    {
+        "method": "GET|POST|PUT|PATCH|DELETE|OPTIONS",
+        "uri": "/",
+        "name": null,
+        "action": "Illuminate\\Routing\\RedirectController",
+        "middleware": []
+    },
+    {
+        "method": "GET",
+        "uri": "dashboard",
+        "name": "dashboard",
+        "action": "DashboardController@index",
+        "middleware": []
+    },
+    {
+        "method": "GET",
+        "uri": "account",
+        "name": "account.edit",
+        "action": "Auth\\AccountController@edit",
+        "middleware": []
+    },
+    {
+        "method": "PUT",
+        "uri": "account",
+        "name": "account.profile",
+        "action": "Auth\\AccountController@updateProfile",
+        "middleware": []
+    },
+    {
+        "method": "PUT",
+        "uri": "account/password",
+        "name": "account.password",
+        "action": "Auth\\AccountController@updatePassword",
+        "middleware": []
+    },
+    {
+        "method": "GET",
+        "uri": "media/photo/{file}",
+        "name": "media.photo",
+        "action": "MediaController@photo",
+        "middleware": [
+            "can:patients.view"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "lists/{resource}/quick-add",
+        "name": "lists.quick-add",
+        "action": "Admin\\QuickAddController@store",
+        "middleware": [
+            "can:lists.quickadd"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "search",
+        "name": "search",
+        "action": "SearchController@global",
+        "middleware": []
+    },
+    {
+        "method": "GET",
+        "uri": "lookup/patients",
+        "name": "patients.lookup",
+        "action": "SearchController@patients",
+        "middleware": []
+    },
+    {
+        "method": "GET",
+        "uri": "alerts",
+        "name": "alerts",
+        "action": "SearchController@alerts",
+        "middleware": []
+    },
+    {
+        "method": "POST",
+        "uri": "ping",
+        "name": "ping",
+        "action": "SearchController@ping",
+        "middleware": []
+    },
+    {
+        "method": "GET",
+        "uri": "laboratory",
+        "name": "lab.index",
+        "action": "Laboratory\\LabController@index",
+        "middleware": [
+            "can:lab.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "laboratory/create",
+        "name": "lab.create",
+        "action": "Laboratory\\LabController@create",
+        "middleware": [
+            "can:lab.view",
+            "can:lab.request"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "laboratory",
+        "name": "lab.store",
+        "action": "Laboratory\\LabController@store",
+        "middleware": [
+            "can:lab.view",
+            "can:lab.request"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "laboratory/{labRequest}",
+        "name": "lab.show",
+        "action": "Laboratory\\LabController@show",
+        "middleware": [
+            "can:lab.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "laboratory/{labRequest}/print",
+        "name": "lab.print",
+        "action": "Laboratory\\LabController@print",
+        "middleware": [
+            "can:lab.view"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "laboratory/{labRequest}/collect",
+        "name": "lab.collect",
+        "action": "Laboratory\\LabController@collect",
+        "middleware": [
+            "can:lab.view",
+            "can:lab.result"
+        ]
+    },
+    {
+        "method": "PUT",
+        "uri": "laboratory/{labRequest}/results",
+        "name": "lab.results",
+        "action": "Laboratory\\LabController@results",
+        "middleware": [
+            "can:lab.view",
+            "can:lab.result"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "laboratory/{labRequest}/cancel",
+        "name": "lab.cancel",
+        "action": "Laboratory\\LabController@cancel",
+        "middleware": [
+            "can:lab.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "patients/import",
+        "name": "patients.import",
+        "action": "Patients\\ImportController@create",
+        "middleware": [
+            "can:patients.import"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "patients/import/template",
+        "name": "patients.import.template",
+        "action": "Patients\\ImportController@template",
+        "middleware": [
+            "can:patients.import"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "patients/import/preview",
+        "name": "patients.import.preview",
+        "action": "Patients\\ImportController@preview",
+        "middleware": [
+            "can:patients.import"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "patients/import",
+        "name": "patients.import.store",
+        "action": "Patients\\ImportController@store",
+        "middleware": [
+            "can:patients.import"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "patients/promotion",
+        "name": "patients.promotion",
+        "action": "Patients\\PromotionController@create",
+        "middleware": [
+            "can:patients.promote"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "patients/promotion",
+        "name": "patients.promotion.run",
+        "action": "Patients\\PromotionController@store",
+        "middleware": [
+            "can:patients.promote"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "patients",
+        "name": "patients.index",
+        "action": "Patients\\PatientController@index",
+        "middleware": [
+            "can:patients.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "patients/create",
+        "name": "patients.create",
+        "action": "Patients\\PatientController@create",
+        "middleware": [
+            "can:patients.create"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "patients",
+        "name": "patients.store",
+        "action": "Patients\\PatientController@store",
+        "middleware": [
+            "can:patients.create"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "patients/{patient}",
+        "name": "patients.show",
+        "action": "Patients\\PatientController@show",
+        "middleware": [
+            "can:patients.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "patients/{patient}/edit",
+        "name": "patients.edit",
+        "action": "Patients\\PatientController@edit",
+        "middleware": [
+            "can:patients.update"
+        ]
+    },
+    {
+        "method": "PUT",
+        "uri": "patients/{patient}",
+        "name": "patients.update",
+        "action": "Patients\\PatientController@update",
+        "middleware": [
+            "can:patients.update"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "patients/{patient}/photo",
+        "name": "patients.photo",
+        "action": "Patients\\PatientController@photo",
+        "middleware": [
+            "can:patients.update"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "patients/{patient}/archive",
+        "name": "patients.archive",
+        "action": "Patients\\PatientController@archive",
+        "middleware": [
+            "can:patients.archive"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "patients/{patient}/restore",
+        "name": "patients.restore",
+        "action": "Patients\\PatientController@restore",
+        "middleware": [
+            "can:patients.archive"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "patients/{patient}/card",
+        "name": "patients.card",
+        "action": "Patients\\PatientController@card",
+        "middleware": [
+            "can:patients.medical"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "patients/{patient}/report",
+        "name": "patients.report",
+        "action": "Patients\\PatientController@report",
+        "middleware": [
+            "can:patients.medical"
+        ]
+    },
+    {
+        "method": "PUT",
+        "uri": "patients/{patient}/medical",
+        "name": "patients.medical.update",
+        "action": "Patients\\RecordController@medical",
+        "middleware": [
+            "can:patients.medical_edit"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "patients/{patient}/guardians",
+        "name": "patients.guardians.store",
+        "action": "Patients\\RecordController@storeGuardian",
+        "middleware": [
+            "can:patients.update"
+        ]
+    },
+    {
+        "method": "PUT",
+        "uri": "patients/guardians/{guardian}",
+        "name": "patients.guardians.update",
+        "action": "Patients\\RecordController@updateGuardian",
+        "middleware": [
+            "can:patients.update"
+        ]
+    },
+    {
+        "method": "DELETE",
+        "uri": "patients/guardians/{guardian}",
+        "name": "patients.guardians.destroy",
+        "action": "Patients\\RecordController@destroyGuardian",
+        "middleware": [
+            "can:patients.update"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "patients/{patient}/allergies",
+        "name": "patients.allergies.store",
+        "action": "Patients\\RecordController@storeAllergy",
+        "middleware": [
+            "can:patients.medical_edit"
+        ]
+    },
+    {
+        "method": "PUT",
+        "uri": "patients/allergies/{allergy}",
+        "name": "patients.allergies.update",
+        "action": "Patients\\RecordController@updateAllergy",
+        "middleware": [
+            "can:patients.medical_edit"
+        ]
+    },
+    {
+        "method": "DELETE",
+        "uri": "patients/allergies/{allergy}",
+        "name": "patients.allergies.destroy",
+        "action": "Patients\\RecordController@destroyAllergy",
+        "middleware": [
+            "can:patients.medical_edit"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "patients/{patient}/conditions",
+        "name": "patients.conditions.store",
+        "action": "Patients\\RecordController@storeCondition",
+        "middleware": [
+            "can:patients.medical_edit"
+        ]
+    },
+    {
+        "method": "PUT",
+        "uri": "patients/conditions/{condition}",
+        "name": "patients.conditions.update",
+        "action": "Patients\\RecordController@updateCondition",
+        "middleware": [
+            "can:patients.medical_edit"
+        ]
+    },
+    {
+        "method": "DELETE",
+        "uri": "patients/conditions/{condition}",
+        "name": "patients.conditions.destroy",
+        "action": "Patients\\RecordController@destroyCondition",
+        "middleware": [
+            "can:patients.medical_edit"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "patients/{patient}/medications",
+        "name": "patients.medications.store",
+        "action": "Patients\\RecordController@storeMedication",
+        "middleware": [
+            "can:patients.medical_edit"
+        ]
+    },
+    {
+        "method": "DELETE",
+        "uri": "patients/medications/{medication}",
+        "name": "patients.medications.destroy",
+        "action": "Patients\\RecordController@destroyMedication",
+        "middleware": [
+            "can:patients.medical_edit"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "patients/{patient}/consents",
+        "name": "patients.consents.store",
+        "action": "Patients\\RecordController@storeConsent",
+        "middleware": [
+            "can:patients.medical_edit"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "patients/{patient}/attachments",
+        "name": "patients.attachments.store",
+        "action": "Patients\\RecordController@storeAttachment",
+        "middleware": [
+            "can:patients.medical_edit"
+        ]
+    },
+    {
+        "method": "DELETE",
+        "uri": "patients/attachments/{attachment}",
+        "name": "patients.attachments.destroy",
+        "action": "Patients\\RecordController@destroyAttachment",
+        "middleware": [
+            "can:patients.medical_edit"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "patients/attachments/{attachment}",
+        "name": "patients.attachments.show",
+        "action": "Patients\\RecordController@showAttachment",
+        "middleware": [
+            "can:patients.medical"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "visits/queue",
+        "name": "visits.queue",
+        "action": "Clinic\\VisitController@queue",
+        "middleware": [
+            "can:visits.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "visits/queue/fragment",
+        "name": "visits.queue.fragment",
+        "action": "Clinic\\VisitController@queueFragment",
+        "middleware": [
+            "can:visits.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "visits",
+        "name": "visits.index",
+        "action": "Clinic\\VisitController@index",
+        "middleware": [
+            "can:visits.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "followups",
+        "name": "followups.index",
+        "action": "Clinic\\VisitController@followUps",
+        "middleware": [
+            "can:visits.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "visits/{visit}",
+        "name": "visits.show",
+        "action": "Clinic\\VisitController@show",
+        "middleware": [
+            "can:visits.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "forms",
+        "name": "forms.index",
+        "action": "Clinic\\DowntimeFormController@index",
+        "middleware": [
+            "can:visits.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "forms/{form}",
+        "name": "forms.show",
+        "action": "Clinic\\DowntimeFormController@show",
+        "middleware": [
+            "can:visits.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "visits/create",
+        "name": "visits.create",
+        "action": "Clinic\\VisitController@create",
+        "middleware": [
+            "can:visits.create"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "visits",
+        "name": "visits.store",
+        "action": "Clinic\\VisitController@store",
+        "middleware": [
+            "can:visits.create"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "visits/{visit}/call",
+        "name": "visits.call",
+        "action": "Clinic\\VisitController@call",
+        "middleware": [
+            "can:visits.triage"
+        ]
+    },
+    {
+        "method": "PUT",
+        "uri": "visits/{visit}/priority",
+        "name": "visits.priority",
+        "action": "Clinic\\VisitController@priority",
+        "middleware": [
+            "can:visits.triage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "visits/{visit}/cancel",
+        "name": "visits.cancel",
+        "action": "Clinic\\VisitController@cancel",
+        "middleware": [
+            "can:visits.create"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "visits/{visit}/vitals",
+        "name": "visits.vitals.store",
+        "action": "Clinic\\VitalController@store",
+        "middleware": [
+            "can:visits.triage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "visits/{visit}/notes",
+        "name": "visits.notes.store",
+        "action": "Clinic\\ConsultationController@storeNote",
+        "middleware": [
+            "can:visits.consult"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "visits/{visit}/diagnoses",
+        "name": "visits.diagnoses.store",
+        "action": "Clinic\\ConsultationController@storeDiagnosis",
+        "middleware": [
+            "can:visits.consult"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "visits/{visit}/tests",
+        "name": "visits.tests.store",
+        "action": "Clinic\\ConsultationController@storeTest",
+        "middleware": [
+            "can:visits.consult"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "visits/{visit}/treatments",
+        "name": "visits.treatments.store",
+        "action": "Clinic\\ConsultationController@storeTreatment",
+        "middleware": [
+            "can:visits.consult"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "visits/{visit}/outcome",
+        "name": "visits.outcome",
+        "action": "Clinic\\ConsultationController@outcome",
+        "middleware": [
+            "can:visits.outcome"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "visits/{visit}/reopen",
+        "name": "visits.reopen",
+        "action": "Clinic\\ConsultationController@reopen",
+        "middleware": [
+            "can:visits.consult"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "visits/{visit}/excuse",
+        "name": "visits.excuse.store",
+        "action": "Clinic\\ExcuseSlipController@store",
+        "middleware": [
+            "can:visits.outcome"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "visits/{visit}/contacts",
+        "name": "visits.contacts.store",
+        "action": "Clinic\\ContactController@store",
+        "middleware": [
+            "can:contacts.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "visits/{visit}/prescribe",
+        "name": "visits.prescribe",
+        "action": "Pharmacy\\PrescriptionController@create",
+        "middleware": [
+            "can:prescriptions.create"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "notes/{note}/amend",
+        "name": "notes.amend",
+        "action": "Clinic\\ConsultationController@amendNote",
+        "middleware": [
+            "can:visits.consult"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "notes/{note}/review",
+        "name": "notes.review",
+        "action": "Clinic\\ConsultationController@reviewNote",
+        "middleware": [
+            "can:visits.review"
+        ]
+    },
+    {
+        "method": "DELETE",
+        "uri": "visit-diagnoses/{visitDiagnosis}",
+        "name": "visits.diagnoses.destroy",
+        "action": "Clinic\\ConsultationController@destroyDiagnosis",
+        "middleware": [
+            "can:visits.consult"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "followups/{visit}/done",
+        "name": "followups.done",
+        "action": "Clinic\\VisitController@followUpDone",
+        "middleware": [
+            "can:visits.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "excuse-slips",
+        "name": "excuse-slips.index",
+        "action": "Clinic\\ExcuseSlipController@index",
+        "middleware": [
+            "can:visits.outcome"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "excuse-slips/{slip}/print",
+        "name": "excuse-slips.print",
+        "action": "Clinic\\ExcuseSlipController@print",
+        "middleware": [
+            "can:visits.outcome"
+        ]
+    },
+    {
+        "method": "DELETE",
+        "uri": "excuse-slips/{slip}",
+        "name": "excuse-slips.destroy",
+        "action": "Clinic\\ExcuseSlipController@destroy",
+        "middleware": [
+            "can:visits.outcome"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "incidents",
+        "name": "incidents.index",
+        "action": "Clinic\\IncidentController@index",
+        "middleware": [
+            "can:incidents.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "incidents/create",
+        "name": "incidents.create",
+        "action": "Clinic\\IncidentController@create",
+        "middleware": [
+            "can:incidents.manage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "incidents",
+        "name": "incidents.store",
+        "action": "Clinic\\IncidentController@store",
+        "middleware": [
+            "can:incidents.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "incidents/{incident}",
+        "name": "incidents.show",
+        "action": "Clinic\\IncidentController@show",
+        "middleware": [
+            "can:incidents.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "incidents/{incident}/print",
+        "name": "incidents.print",
+        "action": "Clinic\\IncidentController@print",
+        "middleware": [
+            "can:incidents.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "contacts",
+        "name": "contacts.index",
+        "action": "Clinic\\ContactController@index",
+        "middleware": [
+            "can:contacts.manage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "contacts",
+        "name": "contacts.store",
+        "action": "Clinic\\ContactController@storeStandalone",
+        "middleware": [
+            "can:contacts.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "prescriptions",
+        "name": "prescriptions.index",
+        "action": "Pharmacy\\PrescriptionController@index",
+        "middleware": [
+            "can:pharmacy.dispense"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "prescriptions/check",
+        "name": "prescriptions.check",
+        "action": "Pharmacy\\PrescriptionController@check",
+        "middleware": [
+            "can:prescriptions.create"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "prescriptions",
+        "name": "prescriptions.store",
+        "action": "Pharmacy\\PrescriptionController@store",
+        "middleware": [
+            "can:prescriptions.create"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "prescriptions/{prescription}",
+        "name": "prescriptions.show",
+        "action": "Pharmacy\\PrescriptionController@show",
+        "middleware": []
+    },
+    {
+        "method": "POST",
+        "uri": "prescriptions/{prescription}/dispense",
+        "name": "prescriptions.dispense",
+        "action": "Pharmacy\\PrescriptionController@dispense",
+        "middleware": [
+            "can:pharmacy.dispense"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "prescriptions/{prescription}/cancel",
+        "name": "prescriptions.cancel",
+        "action": "Pharmacy\\PrescriptionController@cancel",
+        "middleware": []
+    },
+    {
+        "method": "GET",
+        "uri": "prescriptions/{prescription}/print",
+        "name": "prescriptions.print",
+        "action": "Pharmacy\\PrescriptionController@print",
+        "middleware": []
+    },
+    {
+        "method": "GET",
+        "uri": "prescriptions/items/{prescriptionItem}/label",
+        "name": "prescriptions.label",
+        "action": "Pharmacy\\PrescriptionController@label",
+        "middleware": []
+    },
+    {
+        "method": "GET",
+        "uri": "pharmacy/items",
+        "name": "items.index",
+        "action": "Pharmacy\\ItemController@index",
+        "middleware": [
+            "can:pharmacy.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "pharmacy/items/create",
+        "name": "items.create",
+        "action": "Pharmacy\\ItemController@create",
+        "middleware": [
+            "can:pharmacy.view",
+            "can:pharmacy.catalogue"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "pharmacy/items",
+        "name": "items.store",
+        "action": "Pharmacy\\ItemController@store",
+        "middleware": [
+            "can:pharmacy.view",
+            "can:pharmacy.catalogue"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "pharmacy/items/{item}",
+        "name": "items.show",
+        "action": "Pharmacy\\ItemController@show",
+        "middleware": [
+            "can:pharmacy.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "pharmacy/items/{item}/edit",
+        "name": "items.edit",
+        "action": "Pharmacy\\ItemController@edit",
+        "middleware": [
+            "can:pharmacy.view",
+            "can:pharmacy.catalogue"
+        ]
+    },
+    {
+        "method": "PUT",
+        "uri": "pharmacy/items/{item}",
+        "name": "items.update",
+        "action": "Pharmacy\\ItemController@update",
+        "middleware": [
+            "can:pharmacy.view",
+            "can:pharmacy.catalogue"
+        ]
+    },
+    {
+        "method": "DELETE",
+        "uri": "pharmacy/items/{item}",
+        "name": "items.destroy",
+        "action": "Pharmacy\\ItemController@destroy",
+        "middleware": [
+            "can:pharmacy.view",
+            "can:pharmacy.catalogue"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "pharmacy/batches",
+        "name": "batches.index",
+        "action": "Pharmacy\\BatchController@index",
+        "middleware": [
+            "can:pharmacy.view"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "pharmacy/batches/{batch}/adjust",
+        "name": "batches.adjust",
+        "action": "Pharmacy\\BatchController@adjust",
+        "middleware": [
+            "can:pharmacy.view",
+            "can:pharmacy.adjust"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "pharmacy/batches/{batch}/quarantine",
+        "name": "batches.quarantine",
+        "action": "Pharmacy\\BatchController@quarantine",
+        "middleware": [
+            "can:pharmacy.view",
+            "can:pharmacy.adjust"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "pharmacy/batches/write-off-expired",
+        "name": "batches.write-off",
+        "action": "Pharmacy\\BatchController@writeOffExpired",
+        "middleware": [
+            "can:pharmacy.view",
+            "can:pharmacy.adjust"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "pharmacy/movements",
+        "name": "movements.index",
+        "action": "Pharmacy\\BatchController@movements",
+        "middleware": [
+            "can:pharmacy.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "pharmacy/receipts",
+        "name": "receipts.index",
+        "action": "Pharmacy\\ReceiptController@index",
+        "middleware": [
+            "can:pharmacy.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "pharmacy/receipts/{receipt}",
+        "name": "receipts.show",
+        "action": "Pharmacy\\ReceiptController@show",
+        "middleware": [
+            "can:pharmacy.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "pharmacy/receive",
+        "name": "receipts.create",
+        "action": "Pharmacy\\ReceiptController@create",
+        "middleware": [
+            "can:pharmacy.receive"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "pharmacy/receive",
+        "name": "receipts.store",
+        "action": "Pharmacy\\ReceiptController@store",
+        "middleware": [
+            "can:pharmacy.receive"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "pharmacy/stocktakes",
+        "name": "stocktakes.index",
+        "action": "Pharmacy\\StocktakeController@index",
+        "middleware": [
+            "can:pharmacy.stocktake"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "pharmacy/stocktakes",
+        "name": "stocktakes.store",
+        "action": "Pharmacy\\StocktakeController@store",
+        "middleware": [
+            "can:pharmacy.stocktake"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "pharmacy/stocktakes/{stocktake}",
+        "name": "stocktakes.show",
+        "action": "Pharmacy\\StocktakeController@show",
+        "middleware": [
+            "can:pharmacy.stocktake"
+        ]
+    },
+    {
+        "method": "PUT",
+        "uri": "pharmacy/stocktakes/{stocktake}",
+        "name": "stocktakes.update",
+        "action": "Pharmacy\\StocktakeController@update",
+        "middleware": [
+            "can:pharmacy.stocktake"
+        ]
+    },
+    {
+        "method": "PUT",
+        "uri": "pharmacy/stocktakes/{stocktake}/finalise",
+        "name": "stocktakes.finalise",
+        "action": "Pharmacy\\StocktakeController@finalise",
+        "middleware": [
+            "can:pharmacy.stocktake"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "pharmacy/requisitions",
+        "name": "requisitions.index",
+        "action": "Pharmacy\\RequisitionController@index",
+        "middleware": []
+    },
+    {
+        "method": "GET",
+        "uri": "pharmacy/requisitions/create",
+        "name": "requisitions.create",
+        "action": "Pharmacy\\RequisitionController@create",
+        "middleware": [
+            "can:pharmacy.requisitions"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "pharmacy/requisitions",
+        "name": "requisitions.store",
+        "action": "Pharmacy\\RequisitionController@store",
+        "middleware": [
+            "can:pharmacy.requisitions"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "pharmacy/requisitions/{requisition}",
+        "name": "requisitions.show",
+        "action": "Pharmacy\\RequisitionController@show",
+        "middleware": []
+    },
+    {
+        "method": "POST",
+        "uri": "pharmacy/requisitions/{requisition}/submit",
+        "name": "requisitions.submit",
+        "action": "Pharmacy\\RequisitionController@submit",
+        "middleware": [
+            "can:pharmacy.requisitions"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "pharmacy/requisitions/{requisition}/decide",
+        "name": "requisitions.decide",
+        "action": "Pharmacy\\RequisitionController@decide",
+        "middleware": [
+            "can:pharmacy.approve"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "pharmacy/requisitions/{requisition}/progress",
+        "name": "requisitions.progress",
+        "action": "Pharmacy\\RequisitionController@progress",
+        "middleware": [
+            "can:pharmacy.requisitions"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "pharmacy/suppliers",
+        "name": "suppliers.index",
+        "action": "Pharmacy\\SupplierController@index",
+        "middleware": [
+            "can:pharmacy.suppliers"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "pharmacy/suppliers",
+        "name": "suppliers.store",
+        "action": "Pharmacy\\SupplierController@store",
+        "middleware": [
+            "can:pharmacy.suppliers"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "pharmacy/suppliers/{supplier}",
+        "name": "suppliers.show",
+        "action": "Pharmacy\\SupplierController@show",
+        "middleware": [
+            "can:pharmacy.suppliers"
+        ]
+    },
+    {
+        "method": "PUT",
+        "uri": "pharmacy/suppliers/{supplier}",
+        "name": "suppliers.update",
+        "action": "Pharmacy\\SupplierController@update",
+        "middleware": [
+            "can:pharmacy.suppliers"
+        ]
+    },
+    {
+        "method": "DELETE",
+        "uri": "pharmacy/suppliers/{supplier}",
+        "name": "suppliers.destroy",
+        "action": "Pharmacy\\SupplierController@destroy",
+        "middleware": [
+            "can:pharmacy.suppliers"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "pharmacy/dosing",
+        "name": "dosing.index",
+        "action": "Pharmacy\\DosingTemplateController@index",
+        "middleware": [
+            "can:pharmacy.catalogue"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "pharmacy/dosing",
+        "name": "dosing.store",
+        "action": "Pharmacy\\DosingTemplateController@store",
+        "middleware": [
+            "can:pharmacy.catalogue"
+        ]
+    },
+    {
+        "method": "PUT",
+        "uri": "pharmacy/dosing/{template}",
+        "name": "dosing.update",
+        "action": "Pharmacy\\DosingTemplateController@update",
+        "middleware": [
+            "can:pharmacy.catalogue"
+        ]
+    },
+    {
+        "method": "DELETE",
+        "uri": "pharmacy/dosing/{template}",
+        "name": "dosing.destroy",
+        "action": "Pharmacy\\DosingTemplateController@destroy",
+        "middleware": [
+            "can:pharmacy.catalogue"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "medication/round",
+        "name": "medication.round",
+        "action": "Pharmacy\\MedicationController@round",
+        "middleware": [
+            "can:medication.administer"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "medication/doses/{dose}",
+        "name": "medication.record",
+        "action": "Pharmacy\\MedicationController@record",
+        "middleware": [
+            "can:medication.administer"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "medication/schedules",
+        "name": "medication.schedules.store",
+        "action": "Pharmacy\\MedicationController@storeSchedule",
+        "middleware": [
+            "can:medication.administer"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "medication/schedules/{schedule}/stop",
+        "name": "medication.schedules.stop",
+        "action": "Pharmacy\\MedicationController@stopSchedule",
+        "middleware": [
+            "can:medication.administer"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "medication/home-medicines",
+        "name": "home-medicines.index",
+        "action": "Pharmacy\\HomeMedicineController@index",
+        "middleware": [
+            "can:medication.administer"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "medication/home-medicines",
+        "name": "home-medicines.store",
+        "action": "Pharmacy\\HomeMedicineController@store",
+        "middleware": [
+            "can:medication.administer"
+        ]
+    },
+    {
+        "method": "PUT",
+        "uri": "medication/home-medicines/{homeMedicine}",
+        "name": "home-medicines.update",
+        "action": "Pharmacy\\HomeMedicineController@update",
+        "middleware": [
+            "can:medication.administer"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "sickbay/status",
+        "name": "sickbay.status",
+        "action": "SickBay\\SickBayController@status",
+        "middleware": [
+            "can:sickbay.status"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "sickbay",
+        "name": "sickbay.index",
+        "action": "SickBay\\SickBayController@index",
+        "middleware": [
+            "can:sickbay.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "sickbay/fragment",
+        "name": "sickbay.fragment",
+        "action": "SickBay\\SickBayController@fragment",
+        "middleware": [
+            "can:sickbay.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "sickbay/admissions",
+        "name": "sickbay.admissions",
+        "action": "SickBay\\SickBayController@admissions",
+        "middleware": [
+            "can:sickbay.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "sickbay/admit",
+        "name": "sickbay.admit",
+        "action": "SickBay\\SickBayController@create",
+        "middleware": [
+            "can:sickbay.manage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "sickbay",
+        "name": "sickbay.store",
+        "action": "SickBay\\SickBayController@store",
+        "middleware": [
+            "can:sickbay.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "sickbay/admissions/{admission}",
+        "name": "sickbay.show",
+        "action": "SickBay\\SickBayController@show",
+        "middleware": [
+            "can:sickbay.manage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "sickbay/admissions/{admission}/observations",
+        "name": "sickbay.observe",
+        "action": "SickBay\\SickBayController@observe",
+        "middleware": [
+            "can:sickbay.manage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "sickbay/admissions/{admission}/move",
+        "name": "sickbay.move",
+        "action": "SickBay\\SickBayController@move",
+        "middleware": [
+            "can:sickbay.manage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "sickbay/admissions/{admission}/discharge",
+        "name": "sickbay.discharge",
+        "action": "SickBay\\SickBayController@discharge",
+        "middleware": [
+            "can:sickbay.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "handovers",
+        "name": "handovers.index",
+        "action": "SickBay\\HandoverController@index",
+        "middleware": [
+            "can:sickbay.manage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "handovers",
+        "name": "handovers.store",
+        "action": "SickBay\\HandoverController@store",
+        "middleware": [
+            "can:sickbay.manage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "handovers/{handover}/acknowledge",
+        "name": "handovers.acknowledge",
+        "action": "SickBay\\HandoverController@acknowledge",
+        "middleware": [
+            "can:sickbay.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "referrals",
+        "name": "referrals.index",
+        "action": "Referral\\ReferralController@index",
+        "middleware": [
+            "can:referrals.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "referrals/{referral}",
+        "name": "referrals.show",
+        "action": "Referral\\ReferralController@show",
+        "middleware": [
+            "can:referrals.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "referrals/{referral}/letter",
+        "name": "referrals.letter",
+        "action": "Referral\\ReferralController@letter",
+        "middleware": [
+            "can:referrals.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "hospitals",
+        "name": "hospitals.index",
+        "action": "Referral\\HospitalController@index",
+        "middleware": [
+            "can:referrals.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "referrals/create",
+        "name": "referrals.create",
+        "action": "Referral\\ReferralController@create",
+        "middleware": [
+            "can:referrals.manage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "referrals",
+        "name": "referrals.store",
+        "action": "Referral\\ReferralController@store",
+        "middleware": [
+            "can:referrals.manage"
+        ]
+    },
+    {
+        "method": "PUT",
+        "uri": "referrals/{referral}",
+        "name": "referrals.update",
+        "action": "Referral\\ReferralController@update",
+        "middleware": [
+            "can:referrals.manage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "hospitals",
+        "name": "hospitals.store",
+        "action": "Referral\\HospitalController@store",
+        "middleware": [
+            "can:referrals.manage"
+        ]
+    },
+    {
+        "method": "PUT",
+        "uri": "hospitals/{hospital}",
+        "name": "hospitals.update",
+        "action": "Referral\\HospitalController@update",
+        "middleware": [
+            "can:referrals.manage"
+        ]
+    },
+    {
+        "method": "DELETE",
+        "uri": "hospitals/{hospital}",
+        "name": "hospitals.destroy",
+        "action": "Referral\\HospitalController@destroy",
+        "middleware": [
+            "can:referrals.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "emergency/protocols",
+        "name": "protocols.index",
+        "action": "Emergency\\ProtocolController@index",
+        "middleware": [
+            "can:protocols.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "emergency/protocols/{protocol}",
+        "name": "protocols.show",
+        "action": "Emergency\\ProtocolController@show",
+        "middleware": [
+            "can:protocols.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "emergency/records",
+        "name": "emergencies.index",
+        "action": "Emergency\\EmergencyController@index",
+        "middleware": [
+            "can:emergencies.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "emergency/records/create",
+        "name": "emergencies.create",
+        "action": "Emergency\\EmergencyController@create",
+        "middleware": [
+            "can:emergencies.manage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "emergency/records",
+        "name": "emergencies.store",
+        "action": "Emergency\\EmergencyController@store",
+        "middleware": [
+            "can:emergencies.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "emergency/records/patient/{patient}",
+        "name": "emergencies.patient",
+        "action": "Emergency\\EmergencyController@patientCard",
+        "middleware": [
+            "can:emergencies.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "emergency/records/{emergency}",
+        "name": "emergencies.show",
+        "action": "Emergency\\EmergencyController@show",
+        "middleware": [
+            "can:emergencies.manage"
+        ]
+    },
+    {
+        "method": "PUT",
+        "uri": "emergency/records/{emergency}",
+        "name": "emergencies.update",
+        "action": "Emergency\\EmergencyController@update",
+        "middleware": [
+            "can:emergencies.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "emergency/kits",
+        "name": "kits.index",
+        "action": "Emergency\\KitController@index",
+        "middleware": [
+            "can:emergencies.manage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "emergency/kits",
+        "name": "kits.store",
+        "action": "Emergency\\KitController@store",
+        "middleware": [
+            "can:emergencies.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "emergency/kits/{kit}",
+        "name": "kits.show",
+        "action": "Emergency\\KitController@show",
+        "middleware": [
+            "can:emergencies.manage"
+        ]
+    },
+    {
+        "method": "PUT",
+        "uri": "emergency/kits/{kit}",
+        "name": "kits.update",
+        "action": "Emergency\\KitController@update",
+        "middleware": [
+            "can:emergencies.manage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "emergency/kits/{kit}/restock",
+        "name": "kits.restock",
+        "action": "Emergency\\KitController@restock",
+        "middleware": [
+            "can:emergencies.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "immunisations",
+        "name": "immunisations.index",
+        "action": "Immunisation\\ImmunisationController@index",
+        "middleware": [
+            "can:immunisations.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "immunisations/due",
+        "name": "immunisations.due",
+        "action": "Immunisation\\ImmunisationController@due",
+        "middleware": [
+            "can:immunisations.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "immunisations/campaigns",
+        "name": "campaigns.index",
+        "action": "Immunisation\\CampaignController@index",
+        "middleware": [
+            "can:immunisations.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "immunisations/campaigns/{campaign}",
+        "name": "campaigns.show",
+        "action": "Immunisation\\CampaignController@show",
+        "middleware": [
+            "can:immunisations.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "immunisations/create",
+        "name": "immunisations.create",
+        "action": "Immunisation\\ImmunisationController@create",
+        "middleware": [
+            "can:immunisations.manage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "immunisations",
+        "name": "immunisations.store",
+        "action": "Immunisation\\ImmunisationController@store",
+        "middleware": [
+            "can:immunisations.manage"
+        ]
+    },
+    {
+        "method": "DELETE",
+        "uri": "immunisations/{immunisation}",
+        "name": "immunisations.destroy",
+        "action": "Immunisation\\ImmunisationController@destroy",
+        "middleware": [
+            "can:immunisations.manage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "immunisations/campaigns",
+        "name": "campaigns.store",
+        "action": "Immunisation\\CampaignController@store",
+        "middleware": [
+            "can:immunisations.manage"
+        ]
+    },
+    {
+        "method": "PUT",
+        "uri": "immunisations/campaigns/{campaign}",
+        "name": "campaigns.update",
+        "action": "Immunisation\\CampaignController@update",
+        "middleware": [
+            "can:immunisations.manage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "immunisations/campaigns/{campaign}/record",
+        "name": "campaigns.record",
+        "action": "Immunisation\\CampaignController@record",
+        "middleware": [
+            "can:immunisations.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "reports",
+        "name": "reports.index",
+        "action": "ReportController@index",
+        "middleware": [
+            "can:reports.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "reports/{report}",
+        "name": "reports.show",
+        "action": "ReportController@show",
+        "middleware": [
+            "can:reports.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "reports/{report}/export/{format}",
+        "name": "reports.export",
+        "action": "ReportController@export",
+        "middleware": [
+            "can:reports.view",
+            "can:reports.export"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "notices",
+        "name": "notices.index",
+        "action": "NoticeController@index",
+        "middleware": [
+            "can:notices.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "admin/users",
+        "name": "users.index",
+        "action": "Admin\\UserController@index",
+        "middleware": [
+            "can:users.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "admin/users/create",
+        "name": "users.create",
+        "action": "Admin\\UserController@create",
+        "middleware": [
+            "can:users.manage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "admin/users",
+        "name": "users.store",
+        "action": "Admin\\UserController@store",
+        "middleware": [
+            "can:users.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "admin/users/{user}/edit",
+        "name": "users.edit",
+        "action": "Admin\\UserController@edit",
+        "middleware": [
+            "can:users.manage"
+        ]
+    },
+    {
+        "method": "PUT",
+        "uri": "admin/users/{user}",
+        "name": "users.update",
+        "action": "Admin\\UserController@update",
+        "middleware": [
+            "can:users.manage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "admin/users/{user}/suspend",
+        "name": "users.suspend",
+        "action": "Admin\\UserController@suspend",
+        "middleware": [
+            "can:users.manage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "admin/users/{user}/activate",
+        "name": "users.activate",
+        "action": "Admin\\UserController@activate",
+        "middleware": [
+            "can:users.manage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "admin/users/{user}/unlock",
+        "name": "users.unlock",
+        "action": "Admin\\UserController@unlock",
+        "middleware": [
+            "can:users.manage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "admin/users/{user}/reset-password",
+        "name": "users.reset-password",
+        "action": "Admin\\UserController@resetPassword",
+        "middleware": [
+            "can:users.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "admin/roles",
+        "name": "roles.index",
+        "action": "Admin\\RoleController@index",
+        "middleware": [
+            "can:roles.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "admin/roles/{role}/edit",
+        "name": "roles.edit",
+        "action": "Admin\\RoleController@edit",
+        "middleware": [
+            "can:roles.manage"
+        ]
+    },
+    {
+        "method": "PUT",
+        "uri": "admin/roles/{role}",
+        "name": "roles.update",
+        "action": "Admin\\RoleController@update",
+        "middleware": [
+            "can:roles.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "admin/settings",
+        "name": "settings.index",
+        "action": "Admin\\SettingsController@index",
+        "middleware": [
+            "can:settings.manage"
+        ]
+    },
+    {
+        "method": "PUT",
+        "uri": "admin/settings/school",
+        "name": "settings.school",
+        "action": "Admin\\SettingsController@school",
+        "middleware": [
+            "can:settings.manage"
+        ]
+    },
+    {
+        "method": "PUT",
+        "uri": "admin/settings/clinic",
+        "name": "settings.clinic",
+        "action": "Admin\\SettingsController@clinic",
+        "middleware": [
+            "can:settings.manage"
+        ]
+    },
+    {
+        "method": "PUT",
+        "uri": "admin/settings/ranges",
+        "name": "settings.ranges",
+        "action": "Admin\\SettingsController@ranges",
+        "middleware": [
+            "can:settings.manage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "admin/settings/wards",
+        "name": "settings.wards.store",
+        "action": "Admin\\SettingsController@storeWard",
+        "middleware": [
+            "can:settings.manage"
+        ]
+    },
+    {
+        "method": "DELETE",
+        "uri": "admin/settings/wards/{ward}",
+        "name": "settings.wards.destroy",
+        "action": "Admin\\SettingsController@destroyWard",
+        "middleware": [
+            "can:settings.manage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "admin/settings/wards/{ward}/beds",
+        "name": "settings.beds.store",
+        "action": "Admin\\SettingsController@storeBed",
+        "middleware": [
+            "can:settings.manage"
+        ]
+    },
+    {
+        "method": "DELETE",
+        "uri": "admin/settings/beds/{bed}",
+        "name": "settings.beds.destroy",
+        "action": "Admin\\SettingsController@destroyBed",
+        "middleware": [
+            "can:settings.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "admin/master",
+        "name": "master.index",
+        "action": "Admin\\MasterController@index",
+        "middleware": [
+            "can:master.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "admin/master/{resource}",
+        "name": "master.list",
+        "action": "Admin\\MasterController@list",
+        "middleware": [
+            "can:master.manage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "admin/master/{resource}/bulk",
+        "name": "master.bulk",
+        "action": "Admin\\MasterController@bulk",
+        "middleware": [
+            "can:master.manage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "admin/master/{resource}",
+        "name": "master.store",
+        "action": "Admin\\MasterController@store",
+        "middleware": [
+            "can:master.manage"
+        ]
+    },
+    {
+        "method": "PUT",
+        "uri": "admin/master/{resource}/{id}",
+        "name": "master.update",
+        "action": "Admin\\MasterController@update",
+        "middleware": [
+            "can:master.manage"
+        ]
+    },
+    {
+        "method": "DELETE",
+        "uri": "admin/master/{resource}/{id}",
+        "name": "master.destroy",
+        "action": "Admin\\MasterController@destroy",
+        "middleware": [
+            "can:master.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "admin/roster",
+        "name": "roster.index",
+        "action": "Admin\\RosterController@index",
+        "middleware": [
+            "can:settings.manage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "admin/roster",
+        "name": "roster.store",
+        "action": "Admin\\RosterController@store",
+        "middleware": [
+            "can:settings.manage"
+        ]
+    },
+    {
+        "method": "DELETE",
+        "uri": "admin/roster/{duty}",
+        "name": "roster.destroy",
+        "action": "Admin\\RosterController@destroy",
+        "middleware": [
+            "can:settings.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "admin/audit",
+        "name": "audit.index",
+        "action": "Admin\\AuditController@index",
+        "middleware": [
+            "can:audit.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "admin/documents",
+        "name": "verifications.index",
+        "action": "Admin\\VerificationController@index",
+        "middleware": [
+            "can:audit.view"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "admin/documents/{verification}/revoke",
+        "name": "verifications.revoke",
+        "action": "Admin\\VerificationController@revoke",
+        "middleware": [
+            "can:audit.view"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "admin/documents/{verification}/restore",
+        "name": "verifications.restore",
+        "action": "Admin\\VerificationController@restore",
+        "middleware": [
+            "can:audit.view"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "admin/backups",
+        "name": "backups.index",
+        "action": "Admin\\BackupController@index",
+        "middleware": [
+            "can:backups.manage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "admin/backups",
+        "name": "backups.store",
+        "action": "Admin\\BackupController@store",
+        "middleware": [
+            "can:backups.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "admin/backups/{backup}/download",
+        "name": "backups.download",
+        "action": "Admin\\BackupController@download",
+        "middleware": [
+            "can:backups.manage"
+        ]
+    },
+    {
+        "method": "POST",
+        "uri": "admin/backups/{backup}/restore",
+        "name": "backups.restore",
+        "action": "Admin\\BackupController@restore",
+        "middleware": [
+            "can:backups.manage"
+        ]
+    },
+    {
+        "method": "DELETE",
+        "uri": "admin/backups/{backup}",
+        "name": "backups.destroy",
+        "action": "Admin\\BackupController@destroy",
+        "middleware": [
+            "can:backups.manage"
+        ]
+    },
+    {
+        "method": "GET",
+        "uri": "admin/privacy",
+        "name": "privacy.index",
+        "action": "Admin\\PrivacyController@index",
+        "middleware": [
+            "can:privacy.manage"
+        ]
+    },
+    {
+        "method": "PUT",
+        "uri": "admin/privacy/restricted/{user}",
+        "name": "privacy.access",
+        "action": "Admin\\PrivacyController@updateAccess",
+        "middleware": [
+            "can:privacy.manage"
+        ]
+    },
+    {
+        "method": "PUT",
+        "uri": "admin/privacy/notice",
+        "name": "privacy.notice",
+        "action": "Admin\\PrivacyController@updateNotice",
+        "middleware": [
+            "can:privacy.manage"
+        ]
+    }
+]

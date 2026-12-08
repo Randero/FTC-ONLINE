@@ -1,0 +1,114 @@
+[
+    {
+        "parameter": "temperature_c",
+        "age_min": 0,
+        "age_max": 120,
+        "min_value": 36,
+        "max_value": 37.5
+    },
+    {
+        "parameter": "pulse",
+        "age_min": 0,
+        "age_max": 12,
+        "min_value": 70,
+        "max_value": 110
+    },
+    {
+        "parameter": "pulse",
+        "age_min": 12,
+        "age_max": 18,
+        "min_value": 60,
+        "max_value": 100
+    },
+    {
+        "parameter": "pulse",
+        "age_min": 18,
+        "age_max": 120,
+        "min_value": 60,
+        "max_value": 100
+    },
+    {
+        "parameter": "resp_rate",
+        "age_min": 0,
+        "age_max": 12,
+        "min_value": 18,
+        "max_value": 25
+    },
+    {
+        "parameter": "resp_rate",
+        "age_min": 12,
+        "age_max": 18,
+        "min_value": 12,
+        "max_value": 20
+    },
+    {
+        "parameter": "resp_rate",
+        "age_min": 18,
+        "age_max": 120,
+        "min_value": 12,
+        "max_value": 20
+    },
+    {
+        "parameter": "systolic",
+        "age_min": 0,
+        "age_max": 12,
+        "min_value": 85,
+        "max_value": 115
+    },
+    {
+        "parameter": "systolic",
+        "age_min": 12,
+        "age_max": 18,
+        "min_value": 90,
+        "max_value": 125
+    },
+    {
+        "parameter": "systolic",
+        "age_min": 18,
+        "age_max": 120,
+        "min_value": 90,
+        "max_value": 130
+    },
+    {
+        "parameter": "diastolic",
+        "age_min": 0,
+        "age_max": 12,
+        "min_value": 50,
+        "max_value": 75
+    },
+    {
+        "parameter": "diastolic",
+        "age_min": 12,
+        "age_max": 18,
+        "min_value": 55,
+        "max_value": 80
+    },
+    {
+        "parameter": "diastolic",
+        "age_min": 18,
+        "age_max": 120,
+        "min_value": 60,
+        "max_value": 85
+    },
+    {
+        "parameter": "spo2",
+        "age_min": 0,
+        "age_max": 120,
+        "min_value": 95,
+        "max_value": 100
+    },
+    {
+        "parameter": "glucose_mgdl",
+        "age_min": 0,
+        "age_max": 120,
+        "min_value": 70,
+        "max_value": 140
+    },
+    {
+        "parameter": "pain_score",
+        "age_min": 0,
+        "age_max": 120,
+        "min_value": 0,
+        "max_value": 3
+    }
+]

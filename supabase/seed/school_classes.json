@@ -1,0 +1,44 @@
+[
+    {
+        "name": "JSS1",
+        "level": 1,
+        "next_class_id": 2,
+        "is_final": 0,
+        "is_active": 1
+    },
+    {
+        "name": "JSS2",
+        "level": 2,
+        "next_class_id": 3,
+        "is_final": 0,
+        "is_active": 1
+    },
+    {
+        "name": "JSS3",
+        "level": 3,
+        "next_class_id": 4,
+        "is_final": 0,
+        "is_active": 1
+    },
+    {
+        "name": "SS1",
+        "level": 4,
+        "next_class_id": 5,
+        "is_final": 0,
+        "is_active": 1
+    },
+    {
+        "name": "SS2",
+        "level": 5,
+        "next_class_id": 6,
+        "is_final": 0,
+        "is_active": 1
+    },
+    {
+        "name": "SS3",
+        "level": 6,
+        "next_class_id": null,
+        "is_final": 1,
+        "is_active": 1
+    }
+]

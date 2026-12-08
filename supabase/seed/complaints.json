@@ -1,0 +1,138 @@
+[
+    {
+        "name": "Fever",
+        "is_active": 1
+    },
+    {
+        "name": "Headache",
+        "is_active": 1
+    },
+    {
+        "name": "Abdominal pain",
+        "is_active": 1
+    },
+    {
+        "name": "Vomiting",
+        "is_active": 1
+    },
+    {
+        "name": "Diarrhoea",
+        "is_active": 1
+    },
+    {
+        "name": "Cough",
+        "is_active": 1
+    },
+    {
+        "name": "Sore throat",
+        "is_active": 1
+    },
+    {
+        "name": "Catarrh / runny nose",
+        "is_active": 1
+    },
+    {
+        "name": "Body pains",
+        "is_active": 1
+    },
+    {
+        "name": "Toothache",
+        "is_active": 1
+    },
+    {
+        "name": "Earache",
+        "is_active": 1
+    },
+    {
+        "name": "Eye pain / redness",
+        "is_active": 1
+    },
+    {
+        "name": "Skin rash / itching",
+        "is_active": 1
+    },
+    {
+        "name": "Wound / cut",
+        "is_active": 1
+    },
+    {
+        "name": "Sprain / twisted ankle",
+        "is_active": 1
+    },
+    {
+        "name": "Menstrual cramps",
+        "is_active": 1
+    },
+    {
+        "name": "Weakness / tiredness",
+        "is_active": 1
+    },
+    {
+        "name": "Dizziness",
+        "is_active": 1
+    },
+    {
+        "name": "Fainting",
+        "is_active": 1
+    },
+    {
+        "name": "Chest pain",
+        "is_active": 1
+    },
+    {
+        "name": "Difficulty breathing",
+        "is_active": 1
+    },
+    {
+        "name": "Asthma attack",
+        "is_active": 1
+    },
+    {
+        "name": "Sports injury",
+        "is_active": 1
+    },
+    {
+        "name": "Insect bite / sting",
+        "is_active": 1
+    },
+    {
+        "name": "Burn",
+        "is_active": 1
+    },
+    {
+        "name": "Swelling",
+        "is_active": 1
+    },
+    {
+        "name": "Nosebleed",
+        "is_active": 1
+    },
+    {
+        "name": "Constipation",
+        "is_active": 1
+    },
+    {
+        "name": "Painful urination",
+        "is_active": 1
+    },
+    {
+        "name": "Anxiety / stress",
+        "is_active": 1
+    },
+    {
+        "name": "Sleeplessness",
+        "is_active": 1
+    },
+    {
+        "name": "Review / follow-up",
+        "is_active": 1
+    },
+    {
+        "name": "Routine medication",
+        "is_active": 1
+    },
+    {
+        "name": "Medical certificate request",
+        "is_active": 1
+    }
+]

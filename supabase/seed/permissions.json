@@ -1,0 +1,314 @@
+[
+    {
+        "key": "dashboard.view",
+        "group": "Dashboard and alerts",
+        "label": "Open the dashboard",
+        "description": null
+    },
+    {
+        "key": "alerts.view",
+        "group": "Dashboard and alerts",
+        "label": "See alerts (stock, expiry, follow-ups, long stays)",
+        "description": null
+    },
+    {
+        "key": "patients.view",
+        "group": "Patients",
+        "label": "View patient demographics and guardians",
+        "description": null
+    },
+    {
+        "key": "patients.create",
+        "group": "Patients",
+        "label": "Register patients",
+        "description": null
+    },
+    {
+        "key": "patients.update",
+        "group": "Patients",
+        "label": "Edit demographics and guardians",
+        "description": null
+    },
+    {
+        "key": "patients.archive",
+        "group": "Patients",
+        "label": "Archive and restore patients",
+        "description": null
+    },
+    {
+        "key": "patients.import",
+        "group": "Patients",
+        "label": "Bulk import from Excel / CSV",
+        "description": null
+    },
+    {
+        "key": "patients.promote",
+        "group": "Patients",
+        "label": "Run annual class promotion",
+        "description": null
+    },
+    {
+        "key": "patients.medical",
+        "group": "Patients",
+        "label": "View medical profile, history and notes",
+        "description": null
+    },
+    {
+        "key": "patients.medical_edit",
+        "group": "Patients",
+        "label": "Edit allergies, conditions, long-term medicines, consents, documents",
+        "description": null
+    },
+    {
+        "key": "visits.view",
+        "group": "Clinic visits",
+        "label": "See the queue and visit list",
+        "description": null
+    },
+    {
+        "key": "visits.create",
+        "group": "Clinic visits",
+        "label": "Sign students in",
+        "description": null
+    },
+    {
+        "key": "visits.triage",
+        "group": "Clinic visits",
+        "label": "Record vital signs",
+        "description": null
+    },
+    {
+        "key": "visits.consult",
+        "group": "Clinic visits",
+        "label": "Write notes, diagnose, record tests and treatment",
+        "description": null
+    },
+    {
+        "key": "visits.outcome",
+        "group": "Clinic visits",
+        "label": "Set outcomes, follow-ups and excuse slips",
+        "description": null
+    },
+    {
+        "key": "visits.review",
+        "group": "Clinic visits",
+        "label": "Review and countersign nurse notes (doctor)",
+        "description": null
+    },
+    {
+        "key": "incidents.manage",
+        "group": "Clinic visits",
+        "label": "Record injury and incident reports",
+        "description": null
+    },
+    {
+        "key": "contacts.manage",
+        "group": "Clinic visits",
+        "label": "Log parent and guardian communication",
+        "description": null
+    },
+    {
+        "key": "prescriptions.create",
+        "group": "Prescriptions and pharmacy",
+        "label": "Prescribe drugs",
+        "description": null
+    },
+    {
+        "key": "pharmacy.view",
+        "group": "Prescriptions and pharmacy",
+        "label": "See stock, batches and movements",
+        "description": null
+    },
+    {
+        "key": "pharmacy.dispense",
+        "group": "Prescriptions and pharmacy",
+        "label": "Dispense prescriptions",
+        "description": null
+    },
+    {
+        "key": "pharmacy.catalogue",
+        "group": "Prescriptions and pharmacy",
+        "label": "Manage the drug and consumables catalogue",
+        "description": null
+    },
+    {
+        "key": "pharmacy.receive",
+        "group": "Prescriptions and pharmacy",
+        "label": "Receive stock",
+        "description": null
+    },
+    {
+        "key": "pharmacy.adjust",
+        "group": "Prescriptions and pharmacy",
+        "label": "Record damaged, expired, returned and adjusted stock",
+        "description": null
+    },
+    {
+        "key": "pharmacy.stocktake",
+        "group": "Prescriptions and pharmacy",
+        "label": "Run stock counts",
+        "description": null
+    },
+    {
+        "key": "pharmacy.requisitions",
+        "group": "Prescriptions and pharmacy",
+        "label": "Raise purchase requisitions",
+        "description": null
+    },
+    {
+        "key": "pharmacy.approve",
+        "group": "Prescriptions and pharmacy",
+        "label": "Approve or reject requisitions (bursar / admin)",
+        "description": null
+    },
+    {
+        "key": "pharmacy.suppliers",
+        "group": "Prescriptions and pharmacy",
+        "label": "Manage suppliers",
+        "description": null
+    },
+    {
+        "key": "medication.administer",
+        "group": "Prescriptions and pharmacy",
+        "label": "Give and log supervised doses; manage home medicines",
+        "description": null
+    },
+    {
+        "key": "sickbay.status",
+        "group": "Sick bay, referrals and emergencies",
+        "label": "See the current sick bay list (status only)",
+        "description": null
+    },
+    {
+        "key": "sickbay.manage",
+        "group": "Sick bay, referrals and emergencies",
+        "label": "Admit, observe, hand over and discharge",
+        "description": null
+    },
+    {
+        "key": "referrals.view",
+        "group": "Sick bay, referrals and emergencies",
+        "label": "View referrals",
+        "description": null
+    },
+    {
+        "key": "referrals.manage",
+        "group": "Sick bay, referrals and emergencies",
+        "label": "Create and update referrals",
+        "description": null
+    },
+    {
+        "key": "emergencies.manage",
+        "group": "Sick bay, referrals and emergencies",
+        "label": "Record emergencies and manage first-aid kits",
+        "description": null
+    },
+    {
+        "key": "protocols.view",
+        "group": "Sick bay, referrals and emergencies",
+        "label": "Read emergency protocols",
+        "description": null
+    },
+    {
+        "key": "immunisations.view",
+        "group": "Immunisations",
+        "label": "View immunisation records and lists",
+        "description": null
+    },
+    {
+        "key": "immunisations.manage",
+        "group": "Immunisations",
+        "label": "Record immunisations and campaigns",
+        "description": null
+    },
+    {
+        "key": "reports.view",
+        "group": "Reports",
+        "label": "Open summary (anonymised) reports",
+        "description": null
+    },
+    {
+        "key": "reports.detailed",
+        "group": "Reports",
+        "label": "Open reports that show student names",
+        "description": null
+    },
+    {
+        "key": "reports.export",
+        "group": "Reports",
+        "label": "Export to PDF and Excel",
+        "description": null
+    },
+    {
+        "key": "lab.view",
+        "group": "Laboratory",
+        "label": "View laboratory requests and results",
+        "description": null
+    },
+    {
+        "key": "lab.request",
+        "group": "Laboratory",
+        "label": "Order laboratory tests",
+        "description": null
+    },
+    {
+        "key": "lab.result",
+        "group": "Laboratory",
+        "label": "Collect samples and enter laboratory results",
+        "description": null
+    },
+    {
+        "key": "notices.view",
+        "group": "Notices",
+        "label": "Receive \"seen at clinic\" notices for own class or house",
+        "description": null
+    },
+    {
+        "key": "users.manage",
+        "group": "Administration",
+        "label": "Manage staff accounts",
+        "description": null
+    },
+    {
+        "key": "roles.manage",
+        "group": "Administration",
+        "label": "Edit role permissions",
+        "description": null
+    },
+    {
+        "key": "settings.manage",
+        "group": "Administration",
+        "label": "School profile and clinic settings",
+        "description": null
+    },
+    {
+        "key": "master.manage",
+        "group": "Administration",
+        "label": "Manage master lists (classes, diagnoses, vaccines, hospitals)",
+        "description": null
+    },
+    {
+        "key": "lists.quickadd",
+        "group": "Administration",
+        "label": "Add a class, arm, house or hostel from the student form (+ Add new)",
+        "description": null
+    },
+    {
+        "key": "audit.view",
+        "group": "Administration",
+        "label": "View the audit log",
+        "description": null
+    },
+    {
+        "key": "backups.manage",
+        "group": "Administration",
+        "label": "Run and restore backups",
+        "description": null
+    },
+    {
+        "key": "privacy.manage",
+        "group": "Administration",
+        "label": "Manage restricted access and retention",
+        "description": null
+    }
+]

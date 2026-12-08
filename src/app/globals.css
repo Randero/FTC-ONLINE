@@ -1,0 +1,196 @@
+@import 'tailwindcss';
+
+/* Dark is the default theme (as in the PHP system); the choice is remembered per browser (see ThemeScript). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------ design tokens (Fusaha system)
+   Semantic colours: components use bg-surface, text-ink, border-line ... and never a raw grey, so both themes stay correct. */
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, 'Times New Roman', serif;
+
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: #8bbdfb;
+  --color-brand-400: #4f93ee;
+  --color-brand-500: #2a78d6;
+  --color-brand-600: #1f65bd;
+  --color-brand-700: #1b529a;
+  --color-brand-800: #1a437c;
+  --color-brand-text: var(--brand-text);
+
+  --color-ink-900: #071a33;
+  --color-ink-800: #0b2447;
+  --color-ink-700: #12315e;
+
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-violet: var(--violet);
+  --color-violet-soft: var(--violet-soft);
+
+  --radius-card: 1rem;
+  --shadow-card: var(--shadow-card-v);
+  --shadow-pop: var(--shadow-pop-v);
+  --shadow-brand: 0 6px 16px -4px rgb(31 101 189 / 0.45);
+}
+
+:root {
+  --page: #f5f7fb;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --text: #1e293b;
+  --muted: #64748b;
+  --subtle: #94a3b8;
+
+  --brand-50: #eef6ff;
+  --brand-100: #d9eaff;
+  --brand-200: #b9d7ff;
+  --brand-text: #1f65bd;
+
+  --success: #047857;
+  --success-soft: #ecfdf5;
+  --warning: #b45309;
+  --warning-soft: #fffbeb;
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --info: #0369a1;
+  --info-soft: #f0f9ff;
+  --violet: #6d28d9;
+  --violet-soft: #f5f3ff;
+
+  --shadow-card-v: 0 0 0 1px rgb(15 23 42 / 0.045), 0 1px 2px rgb(15 23 42 / 0.04), 0 6px 20px -6px rgb(15 23 42 / 0.07);
+  --shadow-pop-v: 0 12px 44px rgb(15 23 42 / 0.16);
+
+  --chart-grid: #e8edf3;
+  --chart-text: #64748b;
+  --chart-blue: #2a78d6;
+  --chart-teal: #0d9488;
+  --chart-amber: #d97706;
+  --chart-rose: #e11d48;
+  --chart-violet: #7c3aed;
+  --chart-green: #059669;
+  color-scheme: light;
+}
+
+.dark {
+  --page: #0a1120;
+  --surface: #111b2e;
+  --surface-2: #172338;
+  --line: #26364f;
+  --line-strong: #34476a;
+  --text: #dde4ee;
+  --muted: #93a3bc;
+  --subtle: #7b8ca7;
+
+  --brand-50: rgb(42 120 214 / 0.14);
+  --brand-100: rgb(42 120 214 / 0.22);
+  --brand-200: rgb(42 120 214 / 0.34);
+  --brand-text: #7db3f6;
+
+  --success: #34d399;
+  --success-soft: rgb(16 185 129 / 0.14);
+  --warning: #fbbf24;
+  --warning-soft: rgb(245 158 11 / 0.14);
+  --danger: #f87171;
+  --danger-soft: rgb(239 68 68 / 0.16);
+  --info: #7dd3fc;
+  --info-soft: rgb(14 165 233 / 0.14);
+  --violet: #a78bfa;
+  --violet-soft: rgb(139 92 246 / 0.16);
+
+  --shadow-card-v: 0 0 0 1px rgb(255 255 255 / 0.06), 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -8px rgb(0 0 0 / 0.5);
+  --shadow-pop-v: 0 12px 44px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.07);
+
+  --chart-grid: #22314b;
+  --chart-text: #93a3bc;
+  --chart-blue: #5b9cf0;
+  --chart-teal: #2dd4bf;
+  --chart-amber: #fbbf24;
+  --chart-rose: #fb7185;
+  --chart-violet: #a78bfa;
+  --chart-green: #34d399;
+  color-scheme: dark;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* gentle entrance for page content */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.28s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+/* ------------------------------------------------------------------ components */
+@layer components {
+  .card {
+    @apply rounded-[var(--radius-card)] bg-surface shadow-card;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none transition placeholder:text-subtle focus:border-brand-400 focus:ring-4 focus:ring-brand-100 disabled:bg-surface-2 disabled:text-muted;
+  }
+  textarea.input {
+    @apply min-h-[5rem] leading-relaxed;
+  }
+
+  .tbl {
+    @apply w-full text-left text-sm;
+  }
+  .tbl thead th {
+    @apply whitespace-nowrap border-b border-line bg-surface-2 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-muted;
+  }
+  .tbl tbody tr {
+    @apply border-b border-line/60 transition-colors last:border-0 hover:bg-surface-2;
+  }
+  .tbl td {
+    @apply px-4 py-3 align-middle text-ink;
+  }
+}

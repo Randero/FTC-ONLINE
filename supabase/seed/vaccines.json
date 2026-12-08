@@ -1,0 +1,66 @@
+[
+    {
+        "name": "Tetanus-diphtheria (Td)",
+        "disease": "Tetanus, diphtheria",
+        "doses_required": 3,
+        "interval_days": 180,
+        "is_routine": 1,
+        "is_active": 1
+    },
+    {
+        "name": "Hepatitis B",
+        "disease": "Hepatitis B",
+        "doses_required": 3,
+        "interval_days": 30,
+        "is_routine": 1,
+        "is_active": 1
+    },
+    {
+        "name": "HPV",
+        "disease": "Human papillomavirus",
+        "doses_required": 2,
+        "interval_days": 180,
+        "is_routine": 1,
+        "is_active": 1
+    },
+    {
+        "name": "Meningitis (MenACWY / MenAfriVac)",
+        "disease": "Meningococcal meningitis",
+        "doses_required": 1,
+        "interval_days": null,
+        "is_routine": 1,
+        "is_active": 1
+    },
+    {
+        "name": "Yellow fever",
+        "disease": "Yellow fever",
+        "doses_required": 1,
+        "interval_days": null,
+        "is_routine": 1,
+        "is_active": 1
+    },
+    {
+        "name": "Typhoid conjugate",
+        "disease": "Typhoid fever",
+        "doses_required": 1,
+        "interval_days": null,
+        "is_routine": 0,
+        "is_active": 1
+    },
+    {
+        "name": "Hepatitis A",
+        "disease": "Hepatitis A",
+        "doses_required": 2,
+        "interval_days": 180,
+        "is_routine": 0,
+        "is_active": 1
+    },
+    {
+        "name": "COVID-19",
+        "disease": "COVID-19",
+        "doses_required": 2,
+        "interval_days": 28,
+        "is_routine": 0,
+        "is_active": 1
+    }
+]

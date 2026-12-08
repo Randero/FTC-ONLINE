@@ -1,0 +1,50 @@
+[
+    {
+        "name": "Sample General Hospital",
+        "type": "hospital",
+        "specialties": "Emergency, surgery, paediatrics, obstetrics",
+        "address": "Update this address",
+        "phone": "0800 000 0000",
+        "alt_phone": null,
+        "email": null,
+        "contact_person": null,
+        "distance_km": 5,
+        "is_active": 1
+    },
+    {
+        "name": "Sample Teaching Hospital",
+        "type": "hospital",
+        "specialties": "All specialities, 24-hour emergency",
+        "address": "Update this address",
+        "phone": "0800 000 0000",
+        "alt_phone": null,
+        "email": null,
+        "contact_person": null,
+        "distance_km": 18,
+        "is_active": 1
+    },
+    {
+        "name": "Sample Eye and ENT Clinic",
+        "type": "specialist",
+        "specialties": "Ophthalmology, ENT",
+        "address": "Update this address",
+        "phone": "0800 000 0000",
+        "alt_phone": null,
+        "email": null,
+        "contact_person": null,
+        "distance_km": 7.5,
+        "is_active": 1
+    },
+    {
+        "name": "Sample Diagnostic Laboratory",
+        "type": "laboratory",
+        "specialties": "Blood tests, imaging",
+        "address": "Update this address",
+        "phone": "0800 000 0000",
+        "alt_phone": null,
+        "email": null,
+        "contact_person": null,
+        "distance_km": 3,
+        "is_active": 1
+    }
+]

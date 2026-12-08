@@ -1,0 +1,72 @@
+[
+    {
+        "slug": "asthma",
+        "title": "Asthma attack",
+        "icon": "wind",
+        "summary": "Struggling to breathe, wheezing, cannot finish sentences.",
+        "steps": "[\"Stay calm and keep the student sitting upright. Do not let them lie flat.\",\"Give the reliever inhaler (salbutamol): one puff at a time through a spacer, 5 breaths per puff, up to 10 puffs.\",\"Loosen tight clothing and move away from smoke, dust or the trigger.\",\"Check SpO\\u2082, pulse and breathing rate; repeat every 5 minutes.\",\"If there is no improvement after 10 puffs, SpO\\u2082 is below 92%, or lips look blue: call the ambulance, give oxygen and refer urgently.\",\"Inform parents and the doctor. Record time, puffs given and response.\"]",
+        "warning_signs": "[\"Cannot speak a full sentence\",\"Lips or fingertips turning blue\",\"Drawing in at the ribs or neck\",\"Exhaustion or confusion\"]",
+        "do_not": "[\"Do not leave the student alone\",\"Do not make them lie down\",\"Do not give sedatives\"]",
+        "sort_order": 0
+    },
+    {
+        "slug": "sickle-cell-crisis",
+        "title": "Sickle cell crisis",
+        "icon": "droplets",
+        "summary": "Severe bone or joint pain, fever, pallor or jaundice in a student with sickle cell disease.",
+        "steps": "[\"Bring the student to the sick bay and keep them comfortably warm, never cold.\",\"Encourage plenty of oral fluids unless vomiting.\",\"Give pain relief as per the student's plan or doctor's order (paracetamol by weight; stronger pain relief by the doctor only).\",\"Check temperature, pulse, SpO\\u2082, and look for pallor, jaundice or a swollen abdomen.\",\"Refer urgently for: fever of 38.5 \\u00b0C or more, chest pain or breathing difficulty, severe headache, weakness of an arm or leg, slurred speech, severe belly pain, or marked pallor and drowsiness.\",\"Inform parents. Record vitals and pain score every hour until stable.\"]",
+        "warning_signs": "[\"Fever of 38.5 \\u00b0C or more\",\"Chest pain or fast breathing\",\"Sudden weakness, headache or speech change\",\"Very pale and drowsy\"]",
+        "do_not": "[\"Do not apply ice or cold packs\",\"Do not delay referral when there is fever\",\"Do not give aspirin\"]",
+        "sort_order": 1
+    },
+    {
+        "slug": "seizure",
+        "title": "Seizure (fit)",
+        "icon": "zap",
+        "summary": "Sudden jerking movements, loss of awareness.",
+        "steps": "[\"Note the time the seizure started.\",\"Make the area safe and cushion the head. Loosen tight clothing around the neck.\",\"Do not hold the student down and do not put anything in the mouth.\",\"When the jerking stops, turn the student onto their side (recovery position).\",\"Follow the student's own seizure plan if one exists (for example buccal midazolam given by a trained person).\",\"Call the ambulance if the seizure lasts more than 5 minutes, repeats without recovery, is a first seizure, causes injury, or breathing is difficult.\",\"After the seizure: check glucose, SpO\\u2082 and pulse; let the student rest and stay with them. Inform parents and record the duration.\"]",
+        "warning_signs": "[\"Seizure longer than 5 minutes\",\"Second seizure without waking in between\",\"Breathing problems afterwards\",\"Injury to the head\"]",
+        "do_not": "[\"Do not restrain\",\"Do not put anything in the mouth\",\"Do not give food or drink until fully awake\"]",
+        "sort_order": 2
+    },
+    {
+        "slug": "anaphylaxis",
+        "title": "Anaphylaxis (severe allergic reaction)",
+        "icon": "siren",
+        "summary": "Swelling of lips or throat, wheeze, collapse, widespread rash after food, drug or sting.",
+        "steps": "[\"Call for help immediately and remove the trigger if possible.\",\"Lay the student flat with legs raised. If breathing is difficult let them sit. Do not stand them up.\",\"Give adrenaline (1 mg\\/mL) into the middle of the outer thigh: 0.5 mL if 12 years or older, 0.3 mL for 6 to 11 years. Repeat after 5 minutes if no improvement.\",\"Call the ambulance and send to hospital even if the student seems to recover, because symptoms can return.\",\"Give oxygen if available. Antihistamine and steroid are second-line only, after adrenaline.\",\"Monitor breathing, pulse and blood pressure every 5 minutes. Record the time and dose of adrenaline.\"]",
+        "warning_signs": "[\"Swollen lips, tongue or throat\",\"Noisy breathing or wheeze\",\"Faintness, pale and clammy\",\"Rapid spreading rash with vomiting\"]",
+        "do_not": "[\"Do not wait to see if it settles\",\"Do not give adrenaline late for fear of side effects\",\"Do not let the student walk or stand\"]",
+        "sort_order": 3
+    },
+    {
+        "slug": "fracture",
+        "title": "Suspected fracture",
+        "icon": "bone",
+        "summary": "Pain, swelling, deformity or inability to use a limb after a fall or impact.",
+        "steps": "[\"Keep the student still. Do not move the injured part or try to straighten it.\",\"If the skin is broken, control bleeding with a clean dressing and cover the wound.\",\"Support the limb in the position found, splinting the joints above and below the injury.\",\"Apply a cold pack wrapped in cloth for swelling. Never put ice directly on skin.\",\"Check circulation beyond the injury: colour, warmth, pulse and feeling.\",\"Give pain relief. Keep the student nil by mouth if surgery is likely.\",\"If the head, neck or back may be injured, do not move the student and call the ambulance.\",\"Refer for X-ray and inform parents.\"]",
+        "warning_signs": "[\"Bone visible through the skin\",\"Pale, cold or numb limb\",\"Suspected neck or back injury\",\"Heavy bleeding\"]",
+        "do_not": "[\"Do not try to realign the bone\",\"Do not give food or drink if theatre is likely\",\"Do not move a suspected spinal injury\"]",
+        "sort_order": 4
+    },
+    {
+        "slug": "fainting",
+        "title": "Fainting (syncope)",
+        "icon": "activity",
+        "summary": "Brief loss of consciousness with quick recovery.",
+        "steps": "[\"Lay the student flat and raise the legs about 30 cm.\",\"Loosen collar and belt and give fresh air.\",\"Check breathing and pulse. Check blood glucose.\",\"When awake, let the student sit up slowly, then give a sweet drink if able to swallow.\",\"Look for injury from the fall.\",\"Refer urgently if not awake within 1 to 2 minutes, breathing is abnormal, there is chest pain, injury, or repeated fainting.\",\"Inform parents if the episode was unexplained or repeated.\"]",
+        "warning_signs": "[\"Not waking within 1\\u20132 minutes\",\"Chest pain or irregular pulse\",\"Fainted during exercise\",\"Injury to the head\"]",
+        "do_not": "[\"Do not sit the student up quickly\",\"Do not give food or drink until fully awake\",\"Do not slap the face\"]",
+        "sort_order": 5
+    },
+    {
+        "slug": "burns",
+        "title": "Burns and scalds",
+        "icon": "flame",
+        "summary": "Heat, hot liquid, chemical or electrical injury to the skin.",
+        "steps": "[\"Stop the burning process and move the student away from the source.\",\"Cool the burn under cool running water for 20 minutes. Do not use ice.\",\"Remove rings, watches and clothing unless stuck to the skin.\",\"Cover loosely with clean cling film or a non-fluffy dressing.\",\"Give pain relief and treat for shock if the burn is large.\",\"Refer for: burns to face, hands, feet or genitals; larger than the student's palm; deep or blistering burns; chemical or electrical burns; breathing smoke.\",\"Inform parents and record the cause, area and first aid given.\"]",
+        "warning_signs": "[\"Burn larger than the student's palm\",\"Face, hands, feet or genital burn\",\"White, leathery or charred skin\",\"Chemical, electrical or smoke inhalation\"]",
+        "do_not": "[\"Do not apply ice, butter, oil or toothpaste\",\"Do not burst blisters\",\"Do not remove clothing stuck to the burn\"]",
+        "sort_order": 6
+    }
+]

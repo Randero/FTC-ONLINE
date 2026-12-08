@@ -1,0 +1,12 @@
+[
+    {
+        "name": "Male Ward",
+        "gender": "male",
+        "is_active": 1
+    },
+    {
+        "name": "Female Ward",
+        "gender": "female",
+        "is_active": 1
+    }
+]

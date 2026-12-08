@@ -1,0 +1,23 @@
+{
+    "idle_timeout_minutes": 30,
+    "max_login_attempts": 5,
+    "lockout_minutes": 15,
+    "password_min_length": 10,
+    "frequent_visit_threshold": 5,
+    "sickbay_alert_hours": 24,
+    "expiry_alert_days": "90,60,30",
+    "followup_grace_days": 0,
+    "retention_years": 10,
+    "clinic_hours_start": "07:30",
+    "clinic_hours_end": "17:00",
+    "clinic_hours_note": "Emergencies are attended 24 hours a day.",
+    "backup_keep_daily": 30,
+    "backup_keep_monthly": 12,
+    "backup_time": "02:00",
+    "prefix_clinic_no": "CLN",
+    "system_name": "School Clinic",
+    "verify_base_url": "",
+    "system_logo_path": "",
+    "confidentiality_notice": "This system holds confidential student health information protected under the Nigeria Data Protection Act 2023. Access is for authorised clinic and school staff only. Every view, change, print and export is recorded against your name. Do not share, copy or discuss records outside your duties.",
+    "print_footer": "CONFIDENTIAL: student health information. Handle in line with the Nigeria Data Protection Act 2023."
+}

@@ -1,0 +1,322 @@
+[
+    {
+        "first_aid_kit_id": 1,
+        "item_id": null,
+        "name": "Adhesive plasters",
+        "expected_qty": 20,
+        "current_qty": 20,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 1,
+        "item_id": null,
+        "name": "Sterile gauze swabs (pack)",
+        "expected_qty": 6,
+        "current_qty": 6,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 1,
+        "item_id": null,
+        "name": "Crepe bandage 7.5 cm",
+        "expected_qty": 3,
+        "current_qty": 3,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 1,
+        "item_id": null,
+        "name": "Triangular bandage",
+        "expected_qty": 2,
+        "current_qty": 2,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 1,
+        "item_id": null,
+        "name": "Disposable gloves (pairs)",
+        "expected_qty": 6,
+        "current_qty": 6,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 1,
+        "item_id": null,
+        "name": "Antiseptic solution",
+        "expected_qty": 1,
+        "current_qty": 1,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 1,
+        "item_id": null,
+        "name": "Cotton wool",
+        "expected_qty": 1,
+        "current_qty": 1,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 1,
+        "item_id": null,
+        "name": "Scissors",
+        "expected_qty": 1,
+        "current_qty": 1,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 1,
+        "item_id": null,
+        "name": "Thermometer",
+        "expected_qty": 1,
+        "current_qty": 1,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 1,
+        "item_id": null,
+        "name": "Paracetamol tablets (strip)",
+        "expected_qty": 2,
+        "current_qty": 2,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 2,
+        "item_id": null,
+        "name": "Adhesive plasters",
+        "expected_qty": 20,
+        "current_qty": 20,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 2,
+        "item_id": null,
+        "name": "Sterile gauze swabs (pack)",
+        "expected_qty": 6,
+        "current_qty": 6,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 2,
+        "item_id": null,
+        "name": "Crepe bandage 7.5 cm",
+        "expected_qty": 3,
+        "current_qty": 3,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 2,
+        "item_id": null,
+        "name": "Triangular bandage",
+        "expected_qty": 2,
+        "current_qty": 2,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 2,
+        "item_id": null,
+        "name": "Disposable gloves (pairs)",
+        "expected_qty": 6,
+        "current_qty": 6,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 2,
+        "item_id": null,
+        "name": "Antiseptic solution",
+        "expected_qty": 1,
+        "current_qty": 1,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 2,
+        "item_id": null,
+        "name": "Cotton wool",
+        "expected_qty": 1,
+        "current_qty": 1,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 2,
+        "item_id": null,
+        "name": "Scissors",
+        "expected_qty": 1,
+        "current_qty": 1,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 2,
+        "item_id": null,
+        "name": "Thermometer",
+        "expected_qty": 1,
+        "current_qty": 1,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 2,
+        "item_id": null,
+        "name": "Paracetamol tablets (strip)",
+        "expected_qty": 2,
+        "current_qty": 2,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 3,
+        "item_id": null,
+        "name": "Adhesive plasters",
+        "expected_qty": 20,
+        "current_qty": 20,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 3,
+        "item_id": null,
+        "name": "Sterile gauze swabs (pack)",
+        "expected_qty": 6,
+        "current_qty": 6,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 3,
+        "item_id": null,
+        "name": "Crepe bandage 7.5 cm",
+        "expected_qty": 3,
+        "current_qty": 3,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 3,
+        "item_id": null,
+        "name": "Triangular bandage",
+        "expected_qty": 2,
+        "current_qty": 2,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 3,
+        "item_id": null,
+        "name": "Disposable gloves (pairs)",
+        "expected_qty": 6,
+        "current_qty": 6,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 3,
+        "item_id": null,
+        "name": "Antiseptic solution",
+        "expected_qty": 1,
+        "current_qty": 1,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 3,
+        "item_id": null,
+        "name": "Cotton wool",
+        "expected_qty": 1,
+        "current_qty": 1,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 3,
+        "item_id": null,
+        "name": "Scissors",
+        "expected_qty": 1,
+        "current_qty": 1,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 3,
+        "item_id": null,
+        "name": "Thermometer",
+        "expected_qty": 1,
+        "current_qty": 1,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 3,
+        "item_id": null,
+        "name": "Paracetamol tablets (strip)",
+        "expected_qty": 2,
+        "current_qty": 2,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 4,
+        "item_id": null,
+        "name": "Adhesive plasters",
+        "expected_qty": 20,
+        "current_qty": 20,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 4,
+        "item_id": null,
+        "name": "Sterile gauze swabs (pack)",
+        "expected_qty": 6,
+        "current_qty": 6,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 4,
+        "item_id": null,
+        "name": "Crepe bandage 7.5 cm",
+        "expected_qty": 3,
+        "current_qty": 3,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 4,
+        "item_id": null,
+        "name": "Triangular bandage",
+        "expected_qty": 2,
+        "current_qty": 2,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 4,
+        "item_id": null,
+        "name": "Disposable gloves (pairs)",
+        "expected_qty": 6,
+        "current_qty": 6,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 4,
+        "item_id": null,
+        "name": "Antiseptic solution",
+        "expected_qty": 1,
+        "current_qty": 1,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 4,
+        "item_id": null,
+        "name": "Cotton wool",
+        "expected_qty": 1,
+        "current_qty": 1,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 4,
+        "item_id": null,
+        "name": "Scissors",
+        "expected_qty": 1,
+        "current_qty": 1,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 4,
+        "item_id": null,
+        "name": "Thermometer",
+        "expected_qty": 1,
+        "current_qty": 1,
+        "expires_on": null
+    },
+    {
+        "first_aid_kit_id": 4,
+        "item_id": null,
+        "name": "Paracetamol tablets (strip)",
+        "expected_qty": 2,
+        "current_qty": 2,
+        "expires_on": null
+    }
+]

@@ -1,0 +1,240 @@
+{
+    "groups": {
+        "Dashboard and alerts": {
+            "dashboard.view": "Open the dashboard",
+            "alerts.view": "See alerts (stock, expiry, follow-ups, long stays)"
+        },
+        "Patients": {
+            "patients.view": "View patient demographics and guardians",
+            "patients.create": "Register patients",
+            "patients.update": "Edit demographics and guardians",
+            "patients.archive": "Archive and restore patients",
+            "patients.import": "Bulk import from Excel / CSV",
+            "patients.promote": "Run annual class promotion",
+            "patients.medical": "View medical profile, history and notes",
+            "patients.medical_edit": "Edit allergies, conditions, long-term medicines, consents, documents"
+        },
+        "Clinic visits": {
+            "visits.view": "See the queue and visit list",
+            "visits.create": "Sign students in",
+            "visits.triage": "Record vital signs",
+            "visits.consult": "Write notes, diagnose, record tests and treatment",
+            "visits.outcome": "Set outcomes, follow-ups and excuse slips",
+            "visits.review": "Review and countersign nurse notes (doctor)",
+            "incidents.manage": "Record injury and incident reports",
+            "contacts.manage": "Log parent and guardian communication"
+        },
+        "Prescriptions and pharmacy": {
+            "prescriptions.create": "Prescribe drugs",
+            "pharmacy.view": "See stock, batches and movements",
+            "pharmacy.dispense": "Dispense prescriptions",
+            "pharmacy.catalogue": "Manage the drug and consumables catalogue",
+            "pharmacy.receive": "Receive stock",
+            "pharmacy.adjust": "Record damaged, expired, returned and adjusted stock",
+            "pharmacy.stocktake": "Run stock counts",
+            "pharmacy.requisitions": "Raise purchase requisitions",
+            "pharmacy.approve": "Approve or reject requisitions (bursar / admin)",
+            "pharmacy.suppliers": "Manage suppliers",
+            "medication.administer": "Give and log supervised doses; manage home medicines"
+        },
+        "Sick bay, referrals and emergencies": {
+            "sickbay.status": "See the current sick bay list (status only)",
+            "sickbay.manage": "Admit, observe, hand over and discharge",
+            "referrals.view": "View referrals",
+            "referrals.manage": "Create and update referrals",
+            "emergencies.manage": "Record emergencies and manage first-aid kits",
+            "protocols.view": "Read emergency protocols"
+        },
+        "Immunisations": {
+            "immunisations.view": "View immunisation records and lists",
+            "immunisations.manage": "Record immunisations and campaigns"
+        },
+        "Reports": {
+            "reports.view": "Open summary (anonymised) reports",
+            "reports.detailed": "Open reports that show student names",
+            "reports.export": "Export to PDF and Excel"
+        },
+        "Laboratory": {
+            "lab.view": "View laboratory requests and results",
+            "lab.request": "Order laboratory tests",
+            "lab.result": "Collect samples and enter laboratory results"
+        },
+        "Notices": {
+            "notices.view": "Receive \"seen at clinic\" notices for own class or house"
+        },
+        "Administration": {
+            "users.manage": "Manage staff accounts",
+            "roles.manage": "Edit role permissions",
+            "settings.manage": "School profile and clinic settings",
+            "master.manage": "Manage master lists (classes, diagnoses, vaccines, hospitals)",
+            "lists.quickadd": "Add a class, arm, house or hostel from the student form (+ Add new)",
+            "audit.view": "View the audit log",
+            "backups.manage": "Run and restore backups",
+            "privacy.manage": "Manage restricted access and retention"
+        }
+    },
+    "roles": {
+        "super_admin": {
+            "name": "Super admin",
+            "description": "Installs and configures the system, manages users, backups and settings.",
+            "permissions": null
+        },
+        "nurse": {
+            "name": "School nurse",
+            "description": "Registers visits, triage, vitals, minor treatment, dispensing, sick bay and parent contact.",
+            "permissions": [
+                "dashboard.view",
+                "alerts.view",
+                "patients.view",
+                "patients.create",
+                "patients.update",
+                "patients.medical",
+                "patients.medical_edit",
+                "visits.view",
+                "visits.create",
+                "visits.triage",
+                "visits.consult",
+                "visits.outcome",
+                "incidents.manage",
+                "contacts.manage",
+                "prescriptions.create",
+                "pharmacy.view",
+                "pharmacy.dispense",
+                "pharmacy.requisitions",
+                "medication.administer",
+                "sickbay.status",
+                "sickbay.manage",
+                "referrals.view",
+                "referrals.manage",
+                "emergencies.manage",
+                "protocols.view",
+                "immunisations.view",
+                "immunisations.manage",
+                "reports.view",
+                "reports.detailed",
+                "reports.export",
+                "lists.quickadd",
+                "lab.view",
+                "lab.request",
+                "lab.result"
+            ]
+        },
+        "doctor": {
+            "name": "Doctor",
+            "description": "Consultations, diagnoses, prescriptions, referrals and review of nurse notes.",
+            "permissions": [
+                "dashboard.view",
+                "alerts.view",
+                "patients.view",
+                "patients.create",
+                "patients.update",
+                "patients.medical",
+                "patients.medical_edit",
+                "visits.view",
+                "visits.create",
+                "visits.triage",
+                "visits.consult",
+                "visits.outcome",
+                "incidents.manage",
+                "contacts.manage",
+                "prescriptions.create",
+                "pharmacy.view",
+                "pharmacy.dispense",
+                "pharmacy.requisitions",
+                "medication.administer",
+                "sickbay.status",
+                "sickbay.manage",
+                "referrals.view",
+                "referrals.manage",
+                "emergencies.manage",
+                "protocols.view",
+                "immunisations.view",
+                "immunisations.manage",
+                "reports.view",
+                "reports.detailed",
+                "reports.export",
+                "lists.quickadd",
+                "lab.view",
+                "lab.request",
+                "lab.result",
+                "visits.review"
+            ]
+        },
+        "pharmacist": {
+            "name": "Pharmacist / store keeper",
+            "description": "Drug stock, receiving supplies, batches, expiry and stock counts. Pharmacy only.",
+            "permissions": [
+                "dashboard.view",
+                "alerts.view",
+                "pharmacy.view",
+                "pharmacy.dispense",
+                "pharmacy.catalogue",
+                "pharmacy.receive",
+                "pharmacy.adjust",
+                "pharmacy.stocktake",
+                "pharmacy.requisitions",
+                "pharmacy.suppliers",
+                "reports.view",
+                "reports.export"
+            ]
+        },
+        "records_officer": {
+            "name": "Records officer",
+            "description": "Registers students, imports class lists, updates guardian details. No clinical notes.",
+            "permissions": [
+                "dashboard.view",
+                "patients.view",
+                "patients.create",
+                "patients.update",
+                "patients.archive",
+                "patients.import",
+                "patients.promote",
+                "lists.quickadd"
+            ]
+        },
+        "lab_scientist": {
+            "name": "Laboratory scientist / technician",
+            "description": "Receives test requests, collects samples, enters results and prints result slips. Sees no clinical notes.",
+            "permissions": [
+                "dashboard.view",
+                "alerts.view",
+                "patients.view",
+                "lab.view",
+                "lab.request",
+                "lab.result",
+                "reports.view",
+                "reports.export"
+            ]
+        },
+        "principal": {
+            "name": "Principal / vice principal",
+            "description": "Dashboards, summary reports, sick bay list and alerts. Read-only, no detailed notes.",
+            "permissions": [
+                "dashboard.view",
+                "alerts.view",
+                "sickbay.status",
+                "reports.view",
+                "reports.export",
+                "notices.view",
+                "pharmacy.approve"
+            ]
+        },
+        "house_master": {
+            "name": "House master / matron",
+            "description": "Sees which of their students are in the sick bay or excused from activities.",
+            "permissions": [
+                "dashboard.view",
+                "sickbay.status",
+                "notices.view"
+            ]
+        },
+        "class_teacher": {
+            "name": "Class teacher",
+            "description": "Receives \"seen at clinic, returned to class / sent home\" notices for their students.",
+            "permissions": [
+                "dashboard.view",
+                "notices.view"
+            ]
+        }
+    }
+}

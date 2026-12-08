@@ -1,0 +1,18 @@
+[
+    {
+        "name": "A",
+        "is_active": 1
+    },
+    {
+        "name": "B",
+        "is_active": 1
+    },
+    {
+        "name": "C",
+        "is_active": 1
+    },
+    {
+        "name": "D",
+        "is_active": 1
+    }
+]
