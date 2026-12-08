@@ -1,4 +1,4 @@
-import { and, eq, inArray } from 'drizzle-orm';
+import { and, asc, eq, inArray } from 'drizzle-orm';
 import type { PostgresJsDatabase } from 'drizzle-orm/postgres-js';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -31,7 +31,7 @@ export interface FoundationOptions {
  * (the same rule as the PHP FoundationSeeder).
  */
 export async function seedFoundation(db: Db, options: FoundationOptions = {}): Promise<{ schoolId: number }> {
-  let [school] = await db.select().from(schema.schools).limit(1);
+  let [school] = await db.select().from(schema.schools).orderBy(asc(schema.schools.id)).limit(1);
   if (!school) {
     [school] = await db
       .insert(schema.schools)

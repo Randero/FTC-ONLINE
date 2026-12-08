@@ -3,7 +3,7 @@ import { cache } from 'react';
 import { redirect } from 'next/navigation';
 import { and, eq, isNull } from 'drizzle-orm';
 import { db } from '@/lib/db';
-import { permissionRole, permissions, roles, users } from '@/lib/db/schema';
+import { permissionRole, permissions, roles, userRestrictedAccess, users } from '@/lib/db/schema';
 import { createSupabaseServer } from '@/lib/supabase/server';
 import { PERMISSION_KEYS, type PermissionKey } from './permissions.generated';
 
@@ -24,6 +24,8 @@ export interface StaffSession {
   /** every permission key the user holds (all of them for a super admin) */
   permissions: ReadonlySet<PermissionKey>;
   isSuperAdmin: boolean;
+  /** restricted visit categories (counselling, reproductive health) this person has been named for */
+  restrictedAccess: ReadonlySet<string>;
 }
 
 /**
@@ -70,6 +72,8 @@ export const getSession = cache(async (): Promise<StaffSession | null> => {
     held = rows.map((r) => r.key as PermissionKey).filter((k) => (PERMISSION_KEYS as readonly string[]).includes(k));
   }
 
+  const named = await db.select({ category: userRestrictedAccess.category }).from(userRestrictedAccess).where(eq(userRestrictedAccess.userId, row.id));
+
   return {
     authUserId: data.user.id,
     user: {
@@ -86,6 +90,7 @@ export const getSession = cache(async (): Promise<StaffSession | null> => {
     role: row.roleId && row.roleSlug ? { id: row.roleId, slug: row.roleSlug, name: row.roleName ?? row.roleSlug } : null,
     permissions: new Set(held),
     isSuperAdmin,
+    restrictedAccess: new Set(named.map((n) => n.category)),
   };
 });
 

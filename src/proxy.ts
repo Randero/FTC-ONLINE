@@ -52,13 +52,16 @@ export async function proxy(request: NextRequest) {
     return redirect;
   };
 
-  if (!user) return redirectToLogin();
+  // scripts calling our own API get a plain 401, not the sign-in page
+  const isApi = pathname.startsWith('/api/');
+  if (!user) return isApi ? NextResponse.json({ error: 'signed_out' }, { status: 401 }) : redirectToLogin();
 
   const idleMinutes = Number(request.cookies.get(IDLE_COOKIE)?.value ?? 30);
   const seen = request.cookies.get(SEEN_COOKIE)?.value;
   const now = Date.now();
   if (isIdle(seen ? Number(seen) : null, now, Number.isFinite(idleMinutes) && idleMinutes > 0 ? idleMinutes : 30)) {
     await supabase.auth.signOut();
+    if (isApi) return NextResponse.json({ error: 'idle' }, { status: 401 });
     const redirect = redirectToLogin('idle');
     redirect.cookies.delete(SEEN_COOKIE);
     return redirect;
