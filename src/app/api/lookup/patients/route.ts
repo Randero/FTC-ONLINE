@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { can, getSession } from '@/lib/auth/session';
-import { ageLabel, classLabel, fullName, initials } from '@/lib/domain/patients/rules';
+import { ageLabel, fullName, groupLabelFor, initials } from '@/lib/domain/patients/rules';
+import { getTerms } from '@/lib/terminology';
 import { todayIso } from '@/lib/time';
 import { openVisitOf, searchPatientsForPicker } from '@/lib/visits/queries';
 
@@ -12,7 +13,7 @@ export async function GET(request: NextRequest) {
 
   const q = request.nextUrl.searchParams.get('q') ?? '';
   if (q.trim().length < 2) return NextResponse.json({ results: [] });
-  const rows = await searchPatientsForPicker(session.user.schoolId, q);
+  const [rows, terms] = await Promise.all([searchPatientsForPicker(session.user.schoolId, q), getTerms(session.user.schoolId)]);
   const today = todayIso();
   const medical = can(session, 'patients.medical', 'pharmacy.dispense');
   const results = await Promise.all(
@@ -22,7 +23,7 @@ export async function GET(request: NextRequest) {
       initials: initials(p),
       clinicNo: p.clinicNo,
       admissionNo: p.admissionNo,
-      class: classLabel({ type: p.type, className: p.className, armName: p.armName }),
+      class: groupLabelFor(terms, { type: p.type, className: p.className, armName: p.armName }),
       gender: p.gender,
       age: ageLabel(p.dateOfBirth, today),
       residence: p.residence,

@@ -1,5 +1,6 @@
 import { LogOut } from 'lucide-react';
 import { BrandMark } from '@/components/brand-mark';
+import { TermsProvider } from '@/components/terms-provider';
 import { SidebarNav } from '@/components/sidebar-nav';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { requireSession } from '@/lib/auth/session';
@@ -11,9 +12,10 @@ export const dynamic = 'force-dynamic';
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const [session, brand] = await Promise.all([requireSession(), getBranding()]);
-  const entries = menuFor(session.permissions);
+  const entries = menuFor(session.permissions, brand.terms);
 
   return (
+    <TermsProvider vocabulary={brand.terms.vocab}>
     <div className="min-h-dvh bg-page text-ink lg:grid lg:grid-cols-[17rem_1fr]">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-brand-600 focus:px-3 focus:py-2 focus:text-white">
         Skip to content
@@ -24,7 +26,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             <BrandMark className="h-10 w-10 shrink-0" title={brand.systemName} />
             <div className="min-w-0">
               <p className="truncate font-display text-[15px] font-semibold leading-tight">{brand.systemName}</p>
-              <p className="truncate text-xs text-muted">{brand.schoolName}</p>
+              <p className="truncate text-xs text-muted">{brand.organisationName}</p>
             </div>
           </div>
           <div className="flex-1 overflow-y-auto px-3 pb-6">
@@ -63,5 +65,6 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         <footer className="border-t border-line px-6 py-3 text-xs text-subtle">{brand.confidentialityNotice}</footer>
       </div>
     </div>
+    </TermsProvider>
   );
 }

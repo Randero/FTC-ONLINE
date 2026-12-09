@@ -2,7 +2,8 @@ import { Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { inputClass } from '@/components/ui/field';
 import { acceptsClinicalWork, canAmend, canReview, currentNotes, NOTE_FIELDS, RAPID_TESTS, TEST_RESULTS, TREATMENT_TYPES, type NoteField } from '@/lib/domain/consultation/rules';
-import { OUTCOMES } from '@/lib/domain/visits/rules';
+import type { Terms } from '@/lib/domain/terminology';
+import { outcomeLabel } from '@/lib/domain/visits/rules';
 import { formatDateTime } from '@/lib/time';
 import type { getConsultation } from '@/lib/visits/consultation';
 import type { listDiagnosisChoices } from '@/lib/visits/consultation';
@@ -17,6 +18,7 @@ interface Props {
   choices: Awaited<ReturnType<typeof listDiagnosisChoices>>;
   userId: number;
   timeZone: string;
+  terms: Terms;
   can: { consult: boolean; review: boolean; outcome: boolean; pregnancyTest: boolean };
 }
 
@@ -29,7 +31,7 @@ const Card = ({ id, title, children }: { id: string; title: string; children: Re
 
 const Badge = ({ tone, children }: { tone: string; children: React.ReactNode }) => <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${tone}`}>{children}</span>;
 
-export function ConsultationSections({ visit, data, choices, userId, timeZone, can }: Props) {
+export function ConsultationSections({ visit, data, choices, userId, timeZone, terms, can }: Props) {
   const open = acceptsClinicalWork(visit.status);
   const current = currentNotes(data.notes);
   const history = data.notes.filter((n) => n.supersededAt);
@@ -152,7 +154,7 @@ export function ConsultationSections({ visit, data, choices, userId, timeZone, c
       <Card id="outcome" title="Outcome">
         {visit.status === 'completed' ? (
           <div className="space-y-2 text-sm">
-            <p><span className="font-semibold">{OUTCOMES[visit.outcome as keyof typeof OUTCOMES] ?? visit.outcome}</span>{visit.completedAt ? <span className="text-muted"> · completed {formatDateTime(visit.completedAt, timeZone)}</span> : null}</p>
+            <p><span className="font-semibold">{outcomeLabel(terms, visit.outcome)}</span>{visit.completedAt ? <span className="text-muted"> · completed {formatDateTime(visit.completedAt, timeZone)}</span> : null}</p>
             {visit.outcomeNotes ? <p className="whitespace-pre-line text-muted">{visit.outcomeNotes}</p> : null}
             {visit.followUpDate ? <p>Review on <b>{visit.followUpDate}</b>{visit.followUpNotes ? ` · ${visit.followUpNotes}` : ''}{visit.followUpDoneAt ? <Badge tone="ml-2 bg-success-soft text-success">Done</Badge> : null}</p> : null}
             {can.consult ? (

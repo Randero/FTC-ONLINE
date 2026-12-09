@@ -22,7 +22,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <span className="font-display text-lg font-semibold tracking-tight">{brand.systemName}</span>
         </div>
         <div className="relative space-y-4">
-          <h1 className="font-serif text-4xl font-semibold leading-tight tracking-tight">{brand.schoolName}</h1>
+          <h1 className="font-serif text-4xl font-semibold leading-tight tracking-tight">{brand.organisationName}</h1>
           {brand.motto ? <p className="font-serif text-xl italic text-brand-200">{brand.motto}</p> : null}
         </div>
         <p className="relative max-w-md text-sm leading-relaxed text-white/60">{brand.confidentialityNotice}</p>
@@ -33,7 +33,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <div className="space-y-3">
             <div className="flex items-center gap-3 lg:hidden">
               <BrandMark className="h-10 w-10" title={brand.systemName} />
-              <span className="font-serif text-lg font-semibold">{brand.schoolName}</span>
+              <span className="font-serif text-lg font-semibold">{brand.organisationName}</span>
             </div>
             <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">Sign in</h2>
             <p className="text-sm text-muted">Use the email address and password the clinic administrator gave you.</p>

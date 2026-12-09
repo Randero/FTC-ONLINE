@@ -6,9 +6,10 @@ import { Button, buttonClass } from '@/components/ui/button';
 import { inputClass } from '@/components/ui/field';
 import { recordAudit } from '@/lib/audit';
 import { can, requirePermission } from '@/lib/auth/session';
-import { ageLabel, bmi, classLabel, fullName } from '@/lib/domain/patients/rules';
+import { ageLabel, archiveLabel, ARCHIVE_STATUSES, bmi, fullName, groupLabelFor } from '@/lib/domain/patients/rules';
 import { archivePatient, restorePatient } from '@/lib/patients/actions';
 import { getPatient } from '@/lib/patients/queries';
+import { getTerms } from '@/lib/terminology';
 import { todayIso } from '@/lib/time';
 
 export const metadata: Metadata = { title: 'Patient' };
@@ -24,7 +25,8 @@ function Item({ label, children }: { label: string; children: React.ReactNode })
 
 export default async function PatientPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ registered?: string; updated?: string }> }) {
   const session = await requirePermission('patients.view');
-  const [{ id }, flags] = await Promise.all([params, searchParams]);
+  const [{ id }, flags, terms] = await Promise.all([params, searchParams, getTerms(session.user.schoolId)]);
+  const f = terms.features;
   const found = await getPatient(session.user.schoolId, Number(id));
   if (!found) notFound();
   const p = found.patient;
@@ -57,7 +59,7 @@ export default async function PatientPage({ params, searchParams }: { params: Pr
           <div>
             <h1 className="font-display text-2xl font-semibold tracking-tight">{name}</h1>
             <p className="text-sm text-muted">
-              <span className="font-mono">{p.clinicNo}</span> · {classLabel({ type: p.type, className: found.className, armName: found.armName })} · {ageLabel(p.dateOfBirth, today)}
+              <span className="font-mono">{p.clinicNo}</span> · {groupLabelFor(terms, { type: p.type, className: found.className, armName: found.armName })} · {ageLabel(p.dateOfBirth, today)}
               {archived ? <span className="ml-2 rounded-full bg-warning-soft px-2 py-0.5 text-xs font-medium capitalize text-warning">{p.status}</span> : null}
             </p>
           </div>
@@ -82,13 +84,15 @@ export default async function PatientPage({ params, searchParams }: { params: Pr
         <dl className="grid gap-4 sm:grid-cols-3">
           <Item label="Gender"><span className="capitalize">{p.gender}</span></Item>
           <Item label="Date of birth">{p.dateOfBirth}</Item>
-          <Item label="Type"><span className="capitalize">{p.type}</span></Item>
-          <Item label="Admission number">{p.admissionNo}</Item>
-          <Item label="Staff number">{p.staffNo}</Item>
-          <Item label="Year of admission">{found.admissionSession}</Item>
-          <Item label="House">{found.houseName}</Item>
-          <Item label="Residence"><span className="capitalize">{p.residence}</span></Item>
-          <Item label="Hostel">{found.hostelName}</Item>
+          <Item label="Type">{terms.category(p.type)}</Item>
+          <Item label={terms.one('idNumber')}>{p.admissionNo}</Item>
+          <Item label={terms.t('{StaffMember} number')}>{p.staffNo}</Item>
+          {f.admissionPeriod ? <Item label="Year of admission">{found.admissionSession}</Item> : null}
+          {f.groups ? <Item label={terms.one('group')}>{found.className}</Item> : null}
+          {f.subgroups ? <Item label={terms.one('subgroup')}>{found.armName}</Item> : null}
+          {f.houses ? <Item label={terms.one('house')}>{found.houseName}</Item> : null}
+          {f.boarding ? <Item label="Residence"><span className="capitalize">{p.residence}</span></Item> : null}
+          {f.boarding ? <Item label={terms.one('hostel')}>{found.hostelName}</Item> : null}
           <Item label="Phone">{p.phone}</Item>
           <Item label="Address">{p.address}</Item>
         </dl>
@@ -113,7 +117,7 @@ export default async function PatientPage({ params, searchParams }: { params: Pr
 
       <section aria-labelledby="guardians" className="rounded-card bg-surface p-5 shadow-card">
         <h2 id="guardians" className="mb-4 font-display text-base font-semibold">
-          Parents and guardians
+          {terms.many('guardian')}
         </h2>
         {found.guardians.length === 0 ? (
           <p className="text-sm text-muted">No guardian recorded.</p>
@@ -148,9 +152,11 @@ export default async function PatientPage({ params, searchParams }: { params: Pr
               <label className="text-sm">
                 <span className="mb-1 block font-medium">Reason</span>
                 <select name="status" defaultValue="graduated" className={`${inputClass} h-10 w-44`}>
-                  <option value="graduated">Graduated</option>
-                  <option value="withdrawn">Withdrawn</option>
-                  <option value="transferred">Transferred</option>
+                  {ARCHIVE_STATUSES.map((s) => (
+                    <option key={s} value={s}>
+                      {archiveLabel(terms, s)}
+                    </option>
+                  ))}
                 </select>
               </label>
               <label className="min-w-48 flex-1 text-sm">

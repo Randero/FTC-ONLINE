@@ -4,7 +4,7 @@ import {
   ageLabel,
   archiveInputSchema,
   bmi,
-  classLabel,
+  groupLabel,
   formatSequence,
   fullName,
   guardianInputSchema,
@@ -43,11 +43,19 @@ describe('age', () => {
 });
 
 describe('labels and numbers', () => {
-  it('shows class and arm, "Staff" for staff, a dash when empty', () => {
-    expect(classLabel({ type: 'student', className: 'JSS1', armName: 'A' })).toBe('JSS1 A');
-    expect(classLabel({ type: 'student', className: 'SS2' })).toBe('SS2');
-    expect(classLabel({ type: 'student' })).toBe('–');
-    expect(classLabel({ type: 'staff', className: 'JSS1' })).toBe('Staff');
+  const all = { staffLabel: 'Staff', groups: true, subgroups: true };
+  it('shows group and subgroup, the staff label for staff, a dash when empty', () => {
+    expect(groupLabel({ type: 'student', className: 'JSS1', armName: 'A' }, all)).toBe('JSS1 A');
+    expect(groupLabel({ type: 'student', className: 'SS2' }, all)).toBe('SS2');
+    expect(groupLabel({ type: 'student' }, all)).toBe('–');
+    expect(groupLabel({ type: 'staff', className: 'JSS1' }, all)).toBe('Staff');
+  });
+  it('leaves out the parts a place has switched off', () => {
+    const p = { type: 'student', className: 'Cardiology', armName: 'Ward 2' };
+    expect(groupLabel(p, { ...all, subgroups: false })).toBe('Cardiology');
+    expect(groupLabel(p, { ...all, groups: false })).toBe('Ward 2');
+    expect(groupLabel(p, { ...all, groups: false, subgroups: false })).toBe('–');
+    expect(groupLabel({ type: 'staff' }, { staffLabel: 'Employee', groups: false, subgroups: false })).toBe('Employee');
   });
   it('computes BMI to one decimal and needs both measurements', () => {
     expect(bmi(170, 65)).toBe(22.5);

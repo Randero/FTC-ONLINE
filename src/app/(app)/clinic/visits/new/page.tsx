@@ -3,19 +3,20 @@ import { and, eq, isNull } from 'drizzle-orm';
 import { requirePermission, can } from '@/lib/auth/session';
 import { db } from '@/lib/db';
 import { arms, patients, schoolClasses } from '@/lib/db/schema';
-import { ageLabel, classLabel, fullName, initials } from '@/lib/domain/patients/rules';
+import { ageLabel, fullName, groupLabelFor, initials } from '@/lib/domain/patients/rules';
 import { RESTRICTED_CATEGORIES } from '@/lib/domain/visits/rules';
+import { getTerms } from '@/lib/terminology';
 import { todayIso } from '@/lib/time';
 import { signInPatient } from '@/lib/visits/actions';
 import { listComplaints, openVisitOf } from '@/lib/visits/queries';
 import { SignInForm } from './sign-in-form';
 
-export const metadata: Metadata = { title: 'Sign in a student' };
+export const generateMetadata = async (): Promise<Metadata> => ({ title: 'Sign in' });
 
 export default async function NewVisitPage({ searchParams }: { searchParams: Promise<{ patient?: string; signedIn?: string }> }) {
   const session = await requirePermission('visits.create');
   const schoolId = session.user.schoolId;
-  const flags = await searchParams;
+  const [flags, terms] = await Promise.all([searchParams, getTerms(schoolId)]);
 
   let prefill = null;
   const wanted = Number(flags.patient);
@@ -34,7 +35,7 @@ export default async function NewVisitPage({ searchParams }: { searchParams: Pro
         initials: initials(p.p),
         clinicNo: p.p.clinicNo,
         admissionNo: p.p.admissionNo,
-        class: classLabel({ type: p.p.type, className: p.className, armName: p.armName }),
+        class: groupLabelFor(terms, { type: p.p.type, className: p.className, armName: p.armName }),
         gender: p.p.gender,
         age: ageLabel(p.p.dateOfBirth, todayIso()),
         residence: p.p.residence,
@@ -50,12 +51,12 @@ export default async function NewVisitPage({ searchParams }: { searchParams: Pro
   return (
     <div className="mx-auto max-w-2xl space-y-5">
       <div>
-        <h1 className="font-display text-2xl font-semibold tracking-tight">Sign in a student</h1>
-        <p className="mt-1 text-sm text-muted">Find the patient, say why they came, and they join the queue.</p>
+        <h1 className="font-display text-2xl font-semibold tracking-tight">{terms.t('Sign in a {person}')}</h1>
+        <p className="mt-1 text-sm text-muted">{terms.t('Find the {person}, say why they came, and they join the queue.')}</p>
       </div>
       {flags.signedIn ? (
         <p role="status" className="rounded-xl bg-success-soft px-4 py-3 text-sm text-success">
-          {flags.signedIn} was signed in. You can sign in the next patient.
+          {flags.signedIn} was signed in. {terms.t('You can sign in the next {person}.')}
         </p>
       ) : null}
       <SignInForm action={signInPatient} prefill={prefill} complaints={complaints} restricted={restricted} />

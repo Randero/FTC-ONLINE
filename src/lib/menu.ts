@@ -1,20 +1,23 @@
 import type { PermissionKey } from '@/lib/auth/permissions.generated';
+import type { FeatureKey, Terms } from '@/lib/domain/terminology';
 
 /**
  * Sidebar definition, ported from the PHP system (app/Support/Menu.php).
  * An item is shown only when the signed-in user holds ANY of its permissions; a group with no visible child disappears.
  * `icon` is a lucide-react icon name (see src/components/icon.tsx).
+ * Labels may hold placeholders such as {person}; `feature` hides an item when that switch is off (see domain/terminology).
  */
 export interface MenuLeaf {
   label: string;
   href: string;
   perm: readonly PermissionKey[];
+  feature?: FeatureKey;
   /** extra path prefixes that keep this item highlighted */
   match?: readonly string[];
 }
 
 export type MenuEntry =
-  | { label: string; icon: string; href: string; perm: readonly PermissionKey[]; match?: readonly string[] }
+  | { label: string; icon: string; href: string; perm: readonly PermissionKey[]; feature?: FeatureKey; match?: readonly string[] }
   | { label: string; icon: string; children: readonly MenuLeaf[] };
 
 export const MENU: readonly MenuEntry[] = [
@@ -25,12 +28,12 @@ export const MENU: readonly MenuEntry[] = [
     icon: 'stethoscope',
     children: [
       { label: 'Visit queue', href: '/clinic/queue', perm: ['visits.view'] },
-      { label: 'Sign in a student', href: '/clinic/visits/new', perm: ['visits.create'] },
+      { label: 'Sign in a {person}', href: '/clinic/visits/new', perm: ['visits.create'] },
       { label: 'Visit register', href: '/clinic/visits', perm: ['visits.view'] },
       { label: 'Follow-ups', href: '/clinic/follow-ups', perm: ['visits.view'] },
       { label: 'Excuse slips', href: '/clinic/excuse-slips', perm: ['visits.outcome'] },
       { label: 'Injuries and incidents', href: '/clinic/incidents', perm: ['incidents.manage'] },
-      { label: 'Parent contact log', href: '/clinic/contacts', perm: ['contacts.manage'] },
+      { label: '{Guardian} contact log', href: '/clinic/contacts', perm: ['contacts.manage'] },
       { label: 'Printable forms (downtime)', href: '/clinic/forms', perm: ['visits.view'] },
     ],
   },
@@ -42,7 +45,7 @@ export const MENU: readonly MenuEntry[] = [
       { label: 'All patients', href: '/patients', perm: ['patients.view'] },
       { label: 'Register a patient', href: '/patients/new', perm: ['patients.create'] },
       { label: 'Import from Excel / CSV', href: '/patients/import', perm: ['patients.import'] },
-      { label: 'Class promotion', href: '/patients/promotion', perm: ['patients.promote'] },
+      { label: '{Group} promotion', href: '/patients/promotion', perm: ['patients.promote'], feature: 'promotion' },
     ],
   },
 
@@ -114,7 +117,7 @@ export const MENU: readonly MenuEntry[] = [
   },
 
   { label: 'Reports', icon: 'chart-column', href: '/reports', perm: ['reports.view'] },
-  { label: 'Class notices', icon: 'bell-ring', href: '/notices', perm: ['notices.view'] },
+  { label: '{Group} notices', icon: 'bell-ring', href: '/notices', perm: ['notices.view'], feature: 'groups' },
 
   {
     label: 'Administration',
@@ -122,7 +125,7 @@ export const MENU: readonly MenuEntry[] = [
     children: [
       { label: 'Staff accounts', href: '/admin/staff', perm: ['users.manage'] },
       { label: 'Roles and permissions', href: '/admin/roles', perm: ['roles.manage'] },
-      { label: 'School and clinic settings', href: '/admin/settings', perm: ['settings.manage'] },
+      { label: '{Organisation} settings', href: '/admin/settings', perm: ['settings.manage'] },
       { label: 'Master lists', href: '/admin/master-lists', perm: ['master.manage'] },
       { label: 'Duty roster', href: '/admin/roster', perm: ['settings.manage', 'sickbay.manage'] },
       { label: 'Audit log', href: '/admin/audit', perm: ['audit.view'] },
@@ -135,15 +138,16 @@ export const MENU: readonly MenuEntry[] = [
 
 const allowed = (held: ReadonlySet<string>, perm: readonly PermissionKey[]) => perm.some((p) => held.has(p));
 
-/** The menu a user may see. `held` is the set of permission keys the user holds (all of them for a super admin). */
-export function menuFor(held: ReadonlySet<string>): MenuEntry[] {
+/** The menu a user may see, in the place's own words. `held` is the set of permission keys the user holds (all of them for a super admin). */
+export function menuFor(held: ReadonlySet<string>, terms: Terms): MenuEntry[] {
+  const visible = (item: { perm: readonly PermissionKey[]; feature?: FeatureKey }) => allowed(held, item.perm) && (!item.feature || terms.features[item.feature]);
   const out: MenuEntry[] = [];
   for (const entry of MENU) {
     if ('children' in entry) {
-      const children = entry.children.filter((c) => allowed(held, c.perm));
-      if (children.length) out.push({ ...entry, children });
-    } else if (allowed(held, entry.perm)) {
-      out.push(entry);
+      const children = entry.children.filter(visible).map((c) => ({ ...c, label: terms.t(c.label) }));
+      if (children.length) out.push({ ...entry, label: terms.t(entry.label), children });
+    } else if (visible(entry)) {
+      out.push({ ...entry, label: terms.t(entry.label) });
     }
   }
   return out;

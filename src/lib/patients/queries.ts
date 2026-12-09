@@ -150,10 +150,10 @@ export async function getPatient(schoolId: number, id: number) {
 /** The choices on the register and filter forms. */
 export async function getPatientLookups(schoolId: number) {
   const [classes, armList, houseList, hostelList, sessions] = await Promise.all([
-    db.select({ id: schoolClasses.id, name: schoolClasses.name }).from(schoolClasses).where(eq(schoolClasses.schoolId, schoolId)).orderBy(asc(schoolClasses.level), asc(schoolClasses.name)),
-    db.select({ id: arms.id, name: arms.name }).from(arms).where(eq(arms.schoolId, schoolId)).orderBy(asc(arms.name)),
-    db.select({ id: houses.id, name: houses.name }).from(houses).where(eq(houses.schoolId, schoolId)).orderBy(asc(houses.name)),
-    db.select({ id: hostels.id, name: hostels.name }).from(hostels).where(eq(hostels.schoolId, schoolId)).orderBy(asc(hostels.name)),
+    db.select({ id: schoolClasses.id, name: schoolClasses.name, isActive: schoolClasses.isActive }).from(schoolClasses).where(eq(schoolClasses.schoolId, schoolId)).orderBy(asc(schoolClasses.level), asc(schoolClasses.name)),
+    db.select({ id: arms.id, name: arms.name, isActive: arms.isActive }).from(arms).where(eq(arms.schoolId, schoolId)).orderBy(asc(arms.name)),
+    db.select({ id: houses.id, name: houses.name, isActive: houses.isActive }).from(houses).where(eq(houses.schoolId, schoolId)).orderBy(asc(houses.name)),
+    db.select({ id: hostels.id, name: hostels.name, isActive: hostels.isActive }).from(hostels).where(eq(hostels.schoolId, schoolId)).orderBy(asc(hostels.name)),
     db.select({ id: academicSessions.id, name: academicSessions.name }).from(academicSessions).where(eq(academicSessions.schoolId, schoolId)).orderBy(desc(academicSessions.name)),
   ]);
   return { classes, arms: armList, houses: houseList, hostels: hostelList, sessions };

@@ -2,6 +2,7 @@
  * Visit rules ported from the PHP system (Visit model, VisitController). Pure functions: no I/O.
  */
 import { z } from 'zod';
+import type { Terms } from '@/lib/domain/terminology';
 
 export const PRIORITIES = { emergency: 'Emergency', urgent: 'Urgent', routine: 'Routine' } as const;
 export const SENT_BY = {
@@ -11,6 +12,22 @@ export const SENT_BY = {
   parent: 'Brought by parent',
   other: 'Other',
 } as const;
+/** The labels above are the school wording; a place's own words (see domain/terminology) replace the ones that differ. */
+export function sentByOptions(terms: Terms): { value: string; label: string }[] {
+  const own: Partial<Record<keyof typeof SENT_BY, string>> = {
+    teacher: terms.phrase('source.teacher'),
+    house_master: terms.phrase('source.house_master'),
+    parent: terms.phrase('source.parent'),
+  };
+  return (Object.keys(SENT_BY) as (keyof typeof SENT_BY)[])
+    .filter((value) => value !== 'house_master' || terms.features.boarding || terms.features.houses)
+    .map((value) => ({ value, label: own[value] ?? SENT_BY[value] }));
+}
+
+export function sentByLabel(terms: Terms, code: string): string {
+  return sentByOptions(terms).find((o) => o.value === code)?.label ?? (SENT_BY as Record<string, string>)[code] ?? code;
+}
+
 export const VISIT_STATUSES = { waiting: 'Waiting', in_triage: 'In triage', with_clinician: 'With clinician', completed: 'Completed', cancelled: 'Cancelled' } as const;
 export const OUTCOMES = {
   returned_to_class: 'Returned to class',
@@ -19,6 +36,26 @@ export const OUTCOMES = {
   sent_home: 'Sent home',
   referred: 'Referred to hospital',
 } as const;
+/** How a visit may end, in the place's words. Resting in a hostel is offered only where there is boarding. */
+export function outcomeOptions(terms: Terms): { value: string; label: string }[] {
+  const own: Partial<Record<keyof typeof OUTCOMES, string>> = {
+    returned_to_class: terms.phrase('outcome.returned_to_class'),
+    rest_in_hostel: terms.phrase('outcome.rest_in_hostel'),
+    admitted: terms.phrase('outcome.admitted'),
+  };
+  return (Object.keys(OUTCOMES) as (keyof typeof OUTCOMES)[])
+    .filter((value) => value !== 'rest_in_hostel' || terms.features.boarding)
+    .map((value) => ({ value, label: own[value] ?? OUTCOMES[value] }));
+}
+
+export function outcomeLabel(terms: Terms, code: string | null | undefined): string {
+  if (!code) return '';
+  return (
+    outcomeOptions(terms).find((o) => o.value === code)?.label ??
+    (code === 'rest_in_hostel' ? terms.phrase('outcome.rest_in_hostel') : ((OUTCOMES as Record<string, string>)[code] ?? code))
+  );
+}
+
 /** Visit categories that only named staff may open. */
 export const RESTRICTED_CATEGORIES = { counselling: 'Counselling', reproductive_health: 'Sexual and reproductive health' } as const;
 

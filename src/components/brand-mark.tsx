@@ -1,5 +1,5 @@
 /** The clinic mark: blue rounded square, white medical cross, heartbeat line. */
-export function BrandMark({ className = 'h-10 w-10', title = 'School Clinic' }: { className?: string; title?: string }) {
+export function BrandMark({ className = 'h-10 w-10', title = 'Clinic' }: { className?: string; title?: string }) {
   return (
     <svg className={className} viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label={title}>
       <defs>

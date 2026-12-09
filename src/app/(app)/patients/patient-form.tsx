@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useActionState } from 'react';
+import { useTerms } from '@/components/terms-provider';
 import { Button, buttonClass } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { SelectField } from '@/components/ui/select';
@@ -11,6 +12,8 @@ import type { PatientFormState } from '@/lib/patients/actions';
 interface Option {
   id: number;
   name: string;
+  /** a retired choice is hidden from new records but stays visible on the record that already has it */
+  isActive?: boolean;
 }
 export interface PatientFormProps {
   action: (previous: PatientFormState, form: FormData) => Promise<PatientFormState>;
@@ -22,7 +25,7 @@ export interface PatientFormProps {
   submitLabel: string;
 }
 
-const opts = (list: Option[]) => list.map((o) => ({ value: o.id, label: o.name }));
+const opts = (list: Option[], current = '') => list.filter((o) => o.isActive !== false || String(o.id) === current).map((o) => ({ value: o.id, label: o.name }));
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -34,6 +37,8 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 export function PatientForm({ action, lookups, initial, withGuardian, cancelHref, submitLabel }: PatientFormProps) {
+  const terms = useTerms();
+  const f = terms.features;
   const [state, formAction, pending] = useActionState<PatientFormState, FormData>(action, {});
   // after a failed submit the server sends back what was typed; otherwise start from the saved values
   const v = (name: string) => state.values?.[name] ?? initial[name] ?? '';
@@ -49,24 +54,40 @@ export function PatientForm({ action, lookups, initial, withGuardian, cancelHref
       ) : null}
 
       <Section title="Who">
-        <SelectField id="type" name="type" label="Type" defaultValue={v('type') || 'student'} error={e('type')} options={[{ value: 'student', label: 'Student' }, { value: 'staff', label: 'Staff member' }]} />
+        <SelectField
+          id="type"
+          name="type"
+          label="Type"
+          defaultValue={v('type') || 'student'}
+          error={e('type')}
+          options={[{ value: 'student', label: terms.category('student') }, ...(f.staffRecords || v('type') === 'staff' ? [{ value: 'staff', label: terms.category('staff') }] : [])]}
+        />
         <SelectField id="gender" name="gender" label="Gender" defaultValue={v('gender')} error={e('gender')} placeholder="Choose…" options={[{ value: 'male', label: 'Male' }, { value: 'female', label: 'Female' }]} />
         <Field id="firstName" name="firstName" label="First name" defaultValue={v('firstName')} error={e('firstName')} required autoComplete="off" />
         <Field id="lastName" name="lastName" label="Last name" defaultValue={v('lastName')} error={e('lastName')} required autoComplete="off" />
         <Field id="otherNames" name="otherNames" label="Other names" defaultValue={v('otherNames')} error={e('otherNames')} autoComplete="off" />
         <Field id="dateOfBirth" name="dateOfBirth" type="date" label="Date of birth" defaultValue={v('dateOfBirth')} error={e('dateOfBirth')} />
-        <Field id="admissionNo" name="admissionNo" label="Admission number" defaultValue={v('admissionNo')} error={e('admissionNo')} hint="For students." autoComplete="off" />
-        <Field id="staffNo" name="staffNo" label="Staff number" defaultValue={v('staffNo')} error={e('staffNo')} hint="For staff members." autoComplete="off" />
+        <Field id="admissionNo" name="admissionNo" label={terms.one('idNumber')} defaultValue={v('admissionNo')} error={e('admissionNo')} hint={terms.t('For {persons}.')} autoComplete="off" />
+        <Field id="staffNo" name="staffNo" label={terms.t('{StaffMember} number')} defaultValue={v('staffNo')} error={e('staffNo')} hint={terms.t('For {staffMembers}.')} autoComplete="off" />
       </Section>
 
-      <Section title="School">
-        <SelectField id="schoolClassId" name="schoolClassId" label="Class" defaultValue={v('schoolClassId')} error={e('schoolClassId')} placeholder="Not set" options={opts(lookups.classes)} />
-        <SelectField id="armId" name="armId" label="Arm" defaultValue={v('armId')} error={e('armId')} placeholder="Not set" options={opts(lookups.arms)} />
-        <SelectField id="houseId" name="houseId" label="House" defaultValue={v('houseId')} error={e('houseId')} placeholder="Not set" options={opts(lookups.houses)} />
-        <SelectField id="residence" name="residence" label="Boarding or day" defaultValue={v('residence') || 'day'} error={e('residence')} options={[{ value: 'day', label: 'Day' }, { value: 'boarding', label: 'Boarding' }]} />
-        <SelectField id="hostelId" name="hostelId" label="Hostel" defaultValue={v('hostelId')} error={e('hostelId')} placeholder="Not set" options={opts(lookups.hostels)} />
-        <SelectField id="admissionSessionId" name="admissionSessionId" label="Year of admission" defaultValue={v('admissionSessionId')} error={e('admissionSessionId')} placeholder="Not set" options={opts(lookups.sessions)} />
-      </Section>
+      {f.groups || f.subgroups || f.houses || f.boarding || f.admissionPeriod ? (
+        <Section title={terms.one('organisation')}>
+          {f.groups ? <SelectField id="schoolClassId" name="schoolClassId" label={terms.one('group')} defaultValue={v('schoolClassId')} error={e('schoolClassId')} placeholder="Not set" options={opts(lookups.classes, v('schoolClassId'))} /> : null}
+          {f.subgroups ? <SelectField id="armId" name="armId" label={terms.one('subgroup')} defaultValue={v('armId')} error={e('armId')} placeholder="Not set" options={opts(lookups.arms, v('armId'))} /> : null}
+          {f.houses ? <SelectField id="houseId" name="houseId" label={terms.one('house')} defaultValue={v('houseId')} error={e('houseId')} placeholder="Not set" options={opts(lookups.houses, v('houseId'))} /> : null}
+          {f.boarding ? <SelectField id="residence" name="residence" label="Boarding or day" defaultValue={v('residence') || 'day'} error={e('residence')} options={[{ value: 'day', label: 'Day' }, { value: 'boarding', label: 'Boarding' }]} /> : null}
+          {f.boarding ? <SelectField id="hostelId" name="hostelId" label={terms.one('hostel')} defaultValue={v('hostelId')} error={e('hostelId')} placeholder="Not set" options={opts(lookups.hostels, v('hostelId'))} /> : null}
+          {f.admissionPeriod ? <SelectField id="admissionSessionId" name="admissionSessionId" label="Year of admission" defaultValue={v('admissionSessionId')} error={e('admissionSessionId')} placeholder="Not set" options={opts(lookups.sessions)} /> : null}
+        </Section>
+      ) : null}
+      {/* what the place has switched off is not shown, but what is already recorded is kept when the record is saved */}
+      {!f.groups ? <input type="hidden" name="schoolClassId" value={v('schoolClassId')} /> : null}
+      {!f.subgroups ? <input type="hidden" name="armId" value={v('armId')} /> : null}
+      {!f.houses ? <input type="hidden" name="houseId" value={v('houseId')} /> : null}
+      {!f.boarding ? <input type="hidden" name="residence" value={v('residence') || 'day'} /> : null}
+      {!f.boarding ? <input type="hidden" name="hostelId" value={v('hostelId')} /> : null}
+      {!f.admissionPeriod ? <input type="hidden" name="admissionSessionId" value={v('admissionSessionId')} /> : null}
 
       <Section title="Health basics">
         <SelectField id="bloodGroup" name="bloodGroup" label="Blood group" defaultValue={v('bloodGroup')} error={e('bloodGroup')} placeholder="Unknown" options={BLOOD_GROUPS.map((b) => ({ value: b, label: b }))} />
@@ -83,9 +104,9 @@ export function PatientForm({ action, lookups, initial, withGuardian, cancelHref
       </Section>
 
       {withGuardian ? (
-        <Section title="Parent or guardian (optional)">
+        <Section title={`${terms.one('guardian')} (optional)`}>
           <Field id="guardianName" name="guardianName" label="Name" defaultValue={v('guardianName')} error={e('guardianName')} autoComplete="off" />
-          <Field id="guardianRelationship" name="guardianRelationship" label="Relationship" defaultValue={v('guardianRelationship')} error={e('guardianRelationship')} hint="For example Mother, Father, Uncle." />
+          <Field id="guardianRelationship" name="guardianRelationship" label="Relationship" defaultValue={v('guardianRelationship')} error={e('guardianRelationship')} hint="For example Mother, Father, Spouse, Uncle." />
           <Field id="guardianPhone" name="guardianPhone" type="tel" label="Phone" defaultValue={v('guardianPhone')} error={e('guardianPhone')} />
           <Field id="guardianEmail" name="guardianEmail" type="email" label="Email" defaultValue={v('guardianEmail')} error={e('guardianEmail')} />
         </Section>

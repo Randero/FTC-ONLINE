@@ -2,9 +2,10 @@ import 'server-only';
 import { aliasedTable, and, asc, count, desc, eq, gte, ilike, inArray, isNull, lte, or, sql, type SQL } from 'drizzle-orm';
 import { db } from '@/lib/db';
 import { arms, complaints, patients, schoolClasses, terms, users, visits } from '@/lib/db/schema';
-import { classLabel, fullName, likePattern, searchWords } from '@/lib/domain/patients/rules';
+import { fullName, groupLabelFor, likePattern, searchWords } from '@/lib/domain/patients/rules';
 import { isFrequentVisitor, maskRestricted, OPEN_STATUSES, waitingMinutes } from '@/lib/domain/visits/rules';
 import { getSettings } from '@/lib/settings';
+import { getTerms } from '@/lib/terminology';
 import { parseTimestamp } from '@/lib/time';
 
 export const VISIT_PAGE_SIZE = 30;
@@ -88,7 +89,7 @@ export async function getQueue(schoolId: number, named: ReadonlySet<string>, now
     .where(open)
     .orderBy(sql`case ${visits.priority} when 'emergency' then 1 when 'urgent' then 2 else 3 end`, asc(visits.arrivedAt), asc(visits.id));
 
-  const settings = await getSettings(schoolId);
+  const [settings, wording] = await Promise.all([getSettings(schoolId), getTerms(schoolId)]);
   const term = await termContaining(schoolId, today);
   const counts = await termVisitCounts(schoolId, term?.id ?? null, [...new Set(rows.map((r) => r.patientId))]);
 
@@ -109,7 +110,7 @@ export async function getQueue(schoolId: number, named: ReadonlySet<string>, now
       patientId: r.patientId,
       patientName: fullName(r),
       clinicNo: r.clinicNo,
-      classLabel: classLabel({ type: r.type, className: r.className, armName: r.armName }),
+      classLabel: groupLabelFor(wording, { type: r.type, className: r.className, armName: r.armName }),
       attendedBy: r.attendedBy,
       termVisits,
       frequent: isFrequentVisitor(termVisits, settings.frequent_visit_threshold),
@@ -202,6 +203,7 @@ export async function listVisits(schoolId: number, f: VisitFilters, named: Reado
     }
   }
   const where = and(...conditions);
+  const wording = await getTerms(schoolId);
 
   const [rows, [total], byStatus] = await Promise.all([
     db
@@ -251,7 +253,7 @@ export async function listVisits(schoolId: number, f: VisitFilters, named: Reado
       patientId: r.patientId,
       patientName: fullName(r),
       clinicNo: r.clinicNo,
-      classLabel: classLabel({ type: r.type, className: r.className, armName: r.armName }),
+      classLabel: groupLabelFor(wording, { type: r.type, className: r.className, armName: r.armName }),
       attendedBy: r.attendedBy,
     };
   });

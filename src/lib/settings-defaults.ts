@@ -22,13 +22,10 @@ export const DEFAULT_SETTINGS = {
   // numbering
   prefix_clinic_no: 'CLN',
   // look
-  system_name: 'School Clinic',
+  system_name: 'Clinic Management',
   system_logo_path: '',
   verify_base_url: '',
-  // notices
-  confidentiality_notice:
-    'This system holds confidential student health information protected under the Nigeria Data Protection Act 2023. Access is for authorised clinic and school staff only. Every view, change, print and export is recorded against your name. Do not share, copy or discuss records outside your duties.',
-  print_footer: 'CONFIDENTIAL: student health information. Handle in line with the Nigeria Data Protection Act 2023.',
+  // the wording of notices and every other school/clinic-specific word lives in the vocabulary (src/lib/terminology.ts)
 } as const;
 
 export type SettingKey = keyof typeof DEFAULT_SETTINGS;

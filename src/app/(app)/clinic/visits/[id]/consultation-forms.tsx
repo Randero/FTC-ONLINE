@@ -1,11 +1,12 @@
 'use client';
 
 import { useActionState, useState } from 'react';
+import { useTerms } from '@/components/terms-provider';
 import { Button } from '@/components/ui/button';
 import { Field, inputClass } from '@/components/ui/field';
 import { SelectField } from '@/components/ui/select';
 import { NOTE_FIELDS, RAPID_TESTS, TEST_RESULTS, TREATMENT_TYPES } from '@/lib/domain/consultation/rules';
-import { OUTCOMES } from '@/lib/domain/visits/rules';
+import { outcomeOptions } from '@/lib/domain/visits/rules';
 import type { ConsultationFormState } from '@/lib/visits/consultation-actions';
 
 type Action = (previous: ConsultationFormState, form: FormData) => Promise<ConsultationFormState>;
@@ -99,10 +100,11 @@ export function TreatmentForm({ action }: { action: Action }) {
 }
 
 export function OutcomeForm({ action }: { action: Action }) {
+  const terms = useTerms();
   const { formAction, pending, v, e } = useForm(action);
   return (
     <form action={formAction} className="space-y-3" noValidate>
-      <SelectField id="outcome" name="outcome" label="How did the visit end?" defaultValue={v('outcome')} error={e('outcome')} placeholder="Choose…" options={Object.entries(OUTCOMES).map(([value, label]) => ({ value, label }))} />
+      <SelectField id="outcome" name="outcome" label="How did the visit end?" defaultValue={v('outcome')} error={e('outcome')} placeholder="Choose…" options={outcomeOptions(terms)} />
       <TextBox name="outcomeNotes" label="Notes (optional)" defaultValue={v('outcomeNotes')} error={e('outcomeNotes')} rows={2} />
       <div className="grid gap-3 sm:grid-cols-2">
         <Field id="followUpDate" name="followUpDate" type="date" label="Review on (optional)" defaultValue={v('followUpDate')} error={e('followUpDate')} />

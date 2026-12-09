@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DEFAULT_ROLES, PERMISSION_GROUPS } from '@/lib/auth/permissions.generated';
 import * as schema from '@/lib/db/schema';
+import { DEFAULT_PRESET, diffFromPreset, resolveVocabulary, type Preset } from '@/lib/domain/terminology';
 
 type Db = PostgresJsDatabase<typeof schema>;
 
@@ -20,6 +21,8 @@ function readSeed<T>(file: string): T {
 }
 
 export interface FoundationOptions {
+  /** 'school' (classes, houses, hostels, terms) or 'clinic' (departments). Used only on a brand-new install; the administrator can change it later. */
+  preset?: Preset;
   schoolName?: string;
   shortName?: string;
   motto?: string;
@@ -31,19 +34,46 @@ export interface FoundationOptions {
  * (the same rule as the PHP FoundationSeeder).
  */
 export async function seedFoundation(db: Db, options: FoundationOptions = {}): Promise<{ schoolId: number }> {
+  const preset = options.preset ?? DEFAULT_PRESET;
   let [school] = await db.select().from(schema.schools).orderBy(asc(schema.schools.id)).limit(1);
+  const brandNew = !school;
   if (!school) {
     [school] = await db
       .insert(schema.schools)
-      .values({
-        name: options.schoolName ?? 'Sample Secondary School',
-        shortName: options.shortName ?? 'SSS',
-        motto: options.motto ?? 'Knowledge, Character, Service',
-        letterheadNote: 'School Health Clinic',
-      })
+      .values(
+        preset === 'school'
+          ? {
+              name: options.schoolName ?? 'Sample Secondary School',
+              shortName: options.shortName ?? 'SSS',
+              motto: options.motto ?? 'Knowledge, Character, Service',
+              letterheadNote: 'School Health Clinic',
+            }
+          : {
+              name: options.schoolName ?? 'Sample Clinic',
+              shortName: options.shortName ?? 'Clinic',
+              motto: options.motto ?? null,
+              letterheadNote: 'Health Clinic',
+            },
+      )
       .returning();
   }
   const schoolId = school!.id;
+
+  // the wording and switches: chosen once, on a brand-new install; after that they belong to the administrator
+  const now = new Date();
+  const stamp = now.toISOString();
+  await db
+    .insert(schema.settings)
+    .values({ schoolId, key: 'vocabulary', value: JSON.stringify(diffFromPreset(resolveVocabulary({ preset }))), createdAt: stamp, updatedAt: stamp })
+    .onConflictDoNothing();
+  if (brandNew) {
+    await db
+      .insert(schema.settings)
+      .values({ schoolId, key: 'system_name', value: preset === 'school' ? 'School Clinic' : 'Clinic Management', createdAt: stamp, updatedAt: stamp })
+      .onConflictDoNothing();
+  }
+  const [vocabularyRow] = await db.select({ value: schema.settings.value }).from(schema.settings).where(and(eq(schema.settings.schoolId, schoolId), eq(schema.settings.key, 'vocabulary'))).limit(1);
+  const activePreset = resolveVocabulary(vocabularyRow?.value ? JSON.parse(vocabularyRow.value) : null).preset;
 
   // permissions: remember the existing ones so an upgrade only adds the new ones to existing roles
   const known = new Set((await db.select({ key: schema.permissions.key }).from(schema.permissions)).map((p) => p.key));
@@ -78,34 +108,44 @@ export async function seedFoundation(db: Db, options: FoundationOptions = {}): P
     }
   }
 
-  // academic year and terms
-  const now = new Date();
-  const startYear = now.getMonth() >= 8 ? now.getFullYear() : now.getFullYear() - 1;
-  const sessionName = `${startYear}/${startYear + 1}`;
+  // reporting periods: terms of a school year, or quarters of a calendar year for a clinic
+  const startYear = activePreset === 'school' ? (now.getMonth() >= 8 ? now.getFullYear() : now.getFullYear() - 1) : now.getFullYear();
+  const sessionName = activePreset === 'school' ? `${startYear}/${startYear + 1}` : String(startYear);
   let [session] = await db
     .select()
     .from(schema.academicSessions)
     .where(and(eq(schema.academicSessions.schoolId, schoolId), eq(schema.academicSessions.name, sessionName)))
     .limit(1);
-  if (!session) {
+  const [anySession] = session ? [session] : await db.select().from(schema.academicSessions).where(eq(schema.academicSessions.schoolId, schoolId)).limit(1);
+  if (!session && !anySession) {
+    const periods: [string, string, string][] =
+      activePreset === 'school'
+        ? [
+            ['First Term', `${startYear}-09-08`, `${startYear}-12-18`],
+            ['Second Term', `${startYear + 1}-01-12`, `${startYear + 1}-04-03`],
+            ['Third Term', `${startYear + 1}-04-27`, `${startYear + 1}-07-25`],
+          ]
+        : [
+            ['Quarter 1', `${startYear}-01-01`, `${startYear}-03-31`],
+            ['Quarter 2', `${startYear}-04-01`, `${startYear}-06-30`],
+            ['Quarter 3', `${startYear}-07-01`, `${startYear}-09-30`],
+            ['Quarter 4', `${startYear}-10-01`, `${startYear}-12-31`],
+          ];
     [session] = await db
       .insert(schema.academicSessions)
-      .values({ schoolId, name: sessionName, startsOn: `${startYear}-09-08`, endsOn: `${startYear + 1}-07-25`, isCurrent: true })
+      .values({ schoolId, name: sessionName, startsOn: periods[0]![1], endsOn: periods[periods.length - 1]![2], isCurrent: true })
       .returning();
     const today = now.toISOString().slice(0, 10);
-    const terms: [string, string, string][] = [
-      ['First Term', `${startYear}-09-08`, `${startYear}-12-18`],
-      ['Second Term', `${startYear + 1}-01-12`, `${startYear + 1}-04-03`],
-      ['Third Term', `${startYear + 1}-04-27`, `${startYear + 1}-07-25`],
-    ];
     await db.insert(schema.terms).values(
-      terms.map(([name, startsOn, endsOn]) => ({ schoolId, academicSessionId: session!.id, name, startsOn, endsOn, isCurrent: today >= startsOn && today <= endsOn })),
+      periods.map(([name, startsOn, endsOn]) => ({ schoolId, academicSessionId: session!.id, name, startsOn, endsOn, isCurrent: today >= startsOn && today <= endsOn })),
     );
   }
 
-  // classes and arms: created once on a brand-new install, after that they belong to the school
+  // classes and arms (a school's structure): created once on a brand-new install, after that they belong to the school.
+  // A general clinic starts with none; the administrator adds departments under Master lists.
+  const seedStructure = activePreset === 'school';
   const [anyClass] = await db.select({ id: schema.schoolClasses.id }).from(schema.schoolClasses).where(eq(schema.schoolClasses.schoolId, schoolId)).limit(1);
-  if (!anyClass) {
+  if (!anyClass && seedStructure) {
     const classes = readSeed<ClassSeed[]>('school_classes.json');
     const inserted = await db
       .insert(schema.schoolClasses)
@@ -117,7 +157,7 @@ export async function seedFoundation(db: Db, options: FoundationOptions = {}): P
     }
   }
   const [anyArm] = await db.select({ id: schema.arms.id }).from(schema.arms).where(eq(schema.arms.schoolId, schoolId)).limit(1);
-  if (!anyArm) {
+  if (!anyArm && seedStructure) {
     const arms = readSeed<{ name: string; is_active: number }[]>('arms.json');
     await db.insert(schema.arms).values(arms.map((a) => ({ schoolId, name: a.name, isActive: !!a.is_active })));
   }

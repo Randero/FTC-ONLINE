@@ -2,6 +2,7 @@
 
 import { TriangleAlert } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
+import { useTerms } from '@/components/terms-provider';
 import { inputClass } from '@/components/ui/field';
 
 export interface PickedPatient {
@@ -20,6 +21,7 @@ export interface PickedPatient {
 
 /** Type a name or number, pick the patient. The chosen id travels with the form as `patientId`. */
 export function PatientPicker({ initial, error }: { initial: PickedPatient | null; error?: string }) {
+  const terms = useTerms();
   const [picked, setPicked] = useState<PickedPatient | null>(initial);
   const [text, setText] = useState('');
   const [results, setResults] = useState<PickedPatient[]>([]);
@@ -59,7 +61,7 @@ export function PatientPicker({ initial, error }: { initial: PickedPatient | nul
           <div className="min-w-0 flex-1">
             <p className="font-semibold">{picked.name}</p>
             <p className="text-xs text-muted">
-              {picked.class} · {picked.age} · <span className="capitalize">{picked.gender}</span> · <span className="capitalize">{picked.residence}</span> · <span className="font-mono">{picked.clinicNo}</span>
+              {picked.class} · {picked.age} · <span className="capitalize">{picked.gender}</span> · {terms.features.boarding ? <><span className="capitalize">{picked.residence}</span> · </> : null}<span className="font-mono">{picked.clinicNo}</span>
             </p>
           </div>
           <button type="button" onClick={() => { setPicked(null); setText(''); setResults([]); }} className="text-sm font-semibold text-brand-text hover:underline">
@@ -92,7 +94,7 @@ export function PatientPicker({ initial, error }: { initial: PickedPatient | nul
         autoFocus
         value={text}
         onChange={(e) => setText(e.target.value)}
-        placeholder="Type a name, clinic number or admission number"
+        placeholder={terms.t('Type a name, clinic number or {idNumber}')}
         className={inputClass}
       />
       {error ? <p className="text-xs text-danger">{error}</p> : null}

@@ -2,10 +2,11 @@
 
 import Link from 'next/link';
 import { useActionState } from 'react';
+import { useTerms } from '@/components/terms-provider';
 import { Button, buttonClass } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { SelectField } from '@/components/ui/select';
-import { PRIORITIES, RESTRICTED_CATEGORIES, SENT_BY } from '@/lib/domain/visits/rules';
+import { PRIORITIES, RESTRICTED_CATEGORIES, sentByOptions } from '@/lib/domain/visits/rules';
 import type { VisitFormState } from '@/lib/visits/actions';
 import { PatientPicker, type PickedPatient } from './patient-picker';
 
@@ -20,6 +21,7 @@ export function SignInForm({
   complaints: string[];
   restricted: (keyof typeof RESTRICTED_CATEGORIES)[];
 }) {
+  const terms = useTerms();
   const [state, formAction, pending] = useActionState<VisitFormState, FormData>(action, {});
   const v = (n: string, fallback = '') => state.values?.[n] ?? fallback;
   const e = (n: string) => state.errors?.[n];
@@ -46,7 +48,7 @@ export function SignInForm({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <SelectField id="priority" name="priority" label="Priority" defaultValue={v('priority', 'routine')} error={e('priority')} options={Object.entries(PRIORITIES).map(([value, label]) => ({ value, label }))} hint="An emergency goes to the top of the queue." />
-        <SelectField id="sentBy" name="sentBy" label="Who sent the patient?" defaultValue={v('sentBy', 'self')} error={e('sentBy')} options={Object.entries(SENT_BY).map(([value, label]) => ({ value, label }))} />
+        <SelectField id="sentBy" name="sentBy" label="Who sent the patient?" defaultValue={v('sentBy', 'self')} error={e('sentBy')} options={sentByOptions(terms)} />
         <Field id="sentByName" name="sentByName" label="Name of the person (optional)" defaultValue={v('sentByName')} error={e('sentByName')} />
         <Field id="arrivedAt" name="arrivedAt" type="datetime-local" label="Arrived earlier? (optional)" defaultValue={v('arrivedAt')} error={e('arrivedAt')} hint="Leave empty for now." />
       </div>

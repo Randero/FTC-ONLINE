@@ -4,8 +4,9 @@ import { PriorityBadge, StatusBadge } from '@/components/ui/badge';
 import { buttonClass } from '@/components/ui/button';
 import { inputClass } from '@/components/ui/field';
 import { requirePermission } from '@/lib/auth/session';
-import { OUTCOMES, PRIORITIES, VISIT_STATUSES } from '@/lib/domain/visits/rules';
+import { outcomeLabel, outcomeOptions, PRIORITIES, VISIT_STATUSES } from '@/lib/domain/visits/rules';
 import { getPatientLookups } from '@/lib/patients/queries';
+import { getTerms } from '@/lib/terminology';
 import { formatDateTime, todayIso } from '@/lib/time';
 import { listVisits, parseVisitFilters, type VisitFilters } from '@/lib/visits/queries';
 
@@ -23,7 +24,7 @@ export default async function VisitRegisterPage({ searchParams }: { searchParams
   const timeZone = process.env.CLINIC_TIMEZONE || 'Africa/Lagos';
   const today = todayIso();
   const f = parseVisitFilters(await searchParams, today);
-  const [{ rows, total, pageCount, summary }, lookups] = await Promise.all([listVisits(session.user.schoolId, f, session.restrictedAccess, timeZone), getPatientLookups(session.user.schoolId)]);
+  const [{ rows, total, pageCount, summary }, lookups, terms] = await Promise.all([listVisits(session.user.schoolId, f, session.restrictedAccess, timeZone), getPatientLookups(session.user.schoolId), getTerms(session.user.schoolId)]);
   const select = (name: string, label: string, options: readonly [string | number, string][], current: unknown) => (
     <select name={name} aria-label={label} defaultValue={current === undefined ? '' : String(current)} className={`${inputClass} h-10`}>
       <option value="">{label}</option>
@@ -57,8 +58,8 @@ export default async function VisitRegisterPage({ searchParams }: { searchParams
         <input type="search" name="q" defaultValue={f.q} placeholder="Patient, number or complaint" aria-label="Search" className={`${inputClass} h-10 self-end sm:col-span-2`} />
         {select('status', 'Any status', Object.entries(VISIT_STATUSES), f.status)}
         {select('priority', 'Any priority', Object.entries(PRIORITIES), f.priority)}
-        {select('outcome', 'Any outcome', Object.entries(OUTCOMES), f.outcome)}
-        {select('class', 'Any class', lookups.classes.map((c) => [c.id, c.name] as [number, string]), f.class)}
+        {select('outcome', 'Any outcome', outcomeOptions(terms).map((o) => [o.value, o.label] as [string, string]), f.outcome)}
+        {terms.features.groups ? select('class', terms.t('Any {group}'), lookups.classes.map((c) => [c.id, c.name] as [number, string]), f.class) : null}
         <div className="flex gap-2 sm:col-span-2 lg:col-span-4 lg:justify-end">
           <button type="submit" className={buttonClass('primary', 'h-10')}>Show</button>
           <Link href="/clinic/visits" className={buttonClass('secondary', 'h-10')}>Today</Link>
@@ -91,7 +92,7 @@ export default async function VisitRegisterPage({ searchParams }: { searchParams
                 <td className="px-4 py-3">{v.hidden ? <em className="text-muted">Restricted visit</em> : v.complaint}</td>
                 <td className="px-4 py-3"><PriorityBadge priority={v.priority} /></td>
                 <td className="px-4 py-3"><StatusBadge status={v.status} /></td>
-                <td className="px-4 py-3 text-muted">{v.outcome ? OUTCOMES[v.outcome as keyof typeof OUTCOMES] ?? v.outcome : '–'}</td>
+                <td className="px-4 py-3 text-muted">{v.outcome ? outcomeLabel(terms, v.outcome) : '–'}</td>
               </tr>
             ))}
             {rows.length === 0 ? (

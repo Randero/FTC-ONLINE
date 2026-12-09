@@ -4,8 +4,9 @@ import { Plus, TriangleAlert } from 'lucide-react';
 import { buttonClass } from '@/components/ui/button';
 import { inputClass } from '@/components/ui/field';
 import { can, requirePermission } from '@/lib/auth/session';
-import { ageLabel, classLabel, registerName } from '@/lib/domain/patients/rules';
+import { ageLabel, archiveLabel, groupLabelFor, registerName } from '@/lib/domain/patients/rules';
 import { getPatientLookups, listPatients, parseFilters, patientTotals, type PatientFilters } from '@/lib/patients/queries';
+import { getTerms } from '@/lib/terminology';
 import { todayIso } from '@/lib/time';
 
 export const metadata: Metadata = { title: 'All patients' };
@@ -26,7 +27,10 @@ export default async function PatientsPage({ searchParams }: { searchParams: Pro
   const session = await requirePermission('patients.view');
   const filters = parseFilters(await searchParams);
   const schoolId = session.user.schoolId;
-  const [{ rows, total, pageCount }, totals, lookups] = await Promise.all([listPatients(schoolId, filters), patientTotals(schoolId), getPatientLookups(schoolId)]);
+  const [{ rows, total, pageCount }, totals, lookups, terms] = await Promise.all([listPatients(schoolId, filters), patientTotals(schoolId), getPatientLookups(schoolId), getTerms(schoolId)]);
+  const f = terms.features;
+  const groupHeading = [f.groups ? terms.one('group') : null, f.subgroups ? terms.one('subgroup') : null].filter(Boolean).join(' / ');
+  const columns = 4 + (groupHeading ? 1 : 0) + (f.boarding ? 1 : 0);
   const today = todayIso();
   const canMedical = can(session, 'patients.medical');
   const tabs: { key: PatientFilters['status']; label: string; n?: number }[] = [
@@ -77,14 +81,14 @@ export default async function PatientsPage({ searchParams }: { searchParams: Pro
 
       <form method="get" className="grid gap-2 rounded-card bg-surface p-4 shadow-card sm:grid-cols-2 lg:grid-cols-4">
         {filters.status !== 'active' ? <input type="hidden" name="status" value={filters.status} /> : null}
-        <input type="search" name="q" defaultValue={filters.q} placeholder="Search name, clinic or admission number" aria-label="Search" className={`${inputClass} h-10 sm:col-span-2`} />
-        {select('class', 'Any class', lookups.classes, filters.class)}
-        {select('arm', 'Any arm', lookups.arms, filters.arm)}
-        {select('house', 'Any house', lookups.houses, filters.house)}
-        {select('hostel', 'Any hostel', lookups.hostels, filters.hostel)}
+        <input type="search" name="q" defaultValue={filters.q} placeholder={terms.t('Search name, clinic or {idNumber}')} aria-label="Search" className={`${inputClass} h-10 sm:col-span-2`} />
+        {f.groups ? select('class', terms.t('Any {group}'), lookups.classes, filters.class) : null}
+        {f.subgroups ? select('arm', terms.t('Any {subgroup}'), lookups.arms, filters.arm) : null}
+        {f.houses ? select('house', terms.t('Any {house}'), lookups.houses, filters.house) : null}
+        {f.boarding ? select('hostel', terms.t('Any {hostel}'), lookups.hostels, filters.hostel) : null}
         {select('gender', 'Any gender', [{ id: 'male', name: 'Male' }, { id: 'female', name: 'Female' }], filters.gender)}
-        {select('residence', 'Boarding or day', [{ id: 'boarding', name: 'Boarding' }, { id: 'day', name: 'Day' }], filters.residence)}
-        {select('type', 'Students and staff', [{ id: 'student', name: 'Students' }, { id: 'staff', name: 'Staff' }], filters.type)}
+        {f.boarding ? select('residence', 'Boarding or day', [{ id: 'boarding', name: 'Boarding' }, { id: 'day', name: 'Day' }], filters.residence) : null}
+        {f.staffRecords ? select('type', terms.t('{Persons} and {staffMembers}'), [{ id: 'student', name: terms.many('person') }, { id: 'staff', name: terms.many('staffMember') }], filters.type) : null}
         {canMedical ? (
           <label className="flex items-center gap-2 text-sm text-muted">
             <input type="checkbox" name="alert" value="1" defaultChecked={filters.alert} className="h-4 w-4 accent-brand-500" /> Health alert only
@@ -107,9 +111,9 @@ export default async function PatientsPage({ searchParams }: { searchParams: Pro
             <tr>
               <th scope="col" className="px-4 py-3 font-semibold">Name</th>
               <th scope="col" className="px-4 py-3 font-semibold">Clinic no.</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Class</th>
+              {groupHeading ? <th scope="col" className="px-4 py-3 font-semibold">{groupHeading}</th> : null}
               <th scope="col" className="px-4 py-3 font-semibold">Age</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Residence</th>
+              {f.boarding ? <th scope="col" className="px-4 py-3 font-semibold">Residence</th> : null}
               <th scope="col" className="px-4 py-3 font-semibold">Status</th>
             </tr>
           </thead>
@@ -127,15 +131,15 @@ export default async function PatientsPage({ searchParams }: { searchParams: Pro
                   ) : null}
                 </td>
                 <td className="px-4 py-3 font-mono text-xs text-muted">{p.clinicNo}</td>
-                <td className="px-4 py-3">{classLabel(p)}</td>
+                {groupHeading ? <td className="px-4 py-3">{groupLabelFor(terms, p)}</td> : null}
                 <td className="px-4 py-3">{ageLabel(p.dateOfBirth, today)}</td>
-                <td className="px-4 py-3 capitalize">{p.residence}</td>
-                <td className="px-4 py-3 capitalize text-muted">{p.status}</td>
+                {f.boarding ? <td className="px-4 py-3 capitalize">{p.residence}</td> : null}
+                <td className="px-4 py-3 text-muted">{p.status === 'active' ? 'Active' : archiveLabel(terms, p.status)}</td>
               </tr>
             ))}
             {rows.length === 0 ? (
               <tr>
-                <td colSpan={6} className="px-4 py-12 text-center text-muted">
+                <td colSpan={columns} className="px-4 py-12 text-center text-muted">
                   No patients match. {filters.q || filters.class ? 'Try fewer filters.' : ''}
                 </td>
               </tr>

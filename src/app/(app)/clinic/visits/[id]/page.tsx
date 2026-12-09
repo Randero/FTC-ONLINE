@@ -7,9 +7,10 @@ import { Button } from '@/components/ui/button';
 import { inputClass } from '@/components/ui/field';
 import { recordAudit } from '@/lib/audit';
 import { can, requirePermission } from '@/lib/auth/session';
-import { ageLabel, classLabel, fullName } from '@/lib/domain/patients/rules';
-import { canViewRestricted, formatMinutes, isOpen, OUTCOMES, PRIORITIES, RESTRICTED_CATEGORIES, SENT_BY, waitingMinutes } from '@/lib/domain/visits/rules';
+import { ageLabel, fullName, groupLabelFor } from '@/lib/domain/patients/rules';
+import { canViewRestricted, formatMinutes, isOpen, outcomeLabel, PRIORITIES, RESTRICTED_CATEGORIES, sentByLabel, waitingMinutes } from '@/lib/domain/visits/rules';
 import { ageDecimal, bloodPressure } from '@/lib/domain/vitals/rules';
+import { getTerms } from '@/lib/terminology';
 import { formatDateTime, parseTimestamp, todayIso } from '@/lib/time';
 import { callVisit, cancelVisit, changePriority } from '@/lib/visits/actions';
 import { getConsultation, listDiagnosisChoices } from '@/lib/visits/consultation';
@@ -44,7 +45,7 @@ function Item({ label, children }: { label: string; children: React.ReactNode })
 
 export default async function VisitPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ emergency?: string; frequent?: string; already?: string; vitals?: string; done?: string }> }) {
   const session = await requirePermission('visits.view');
-  const [{ id }, flags] = await Promise.all([params, searchParams]);
+  const [{ id }, flags, terms] = await Promise.all([params, searchParams, getTerms(session.user.schoolId)]);
   const found = await getVisit(session.user.schoolId, Number(id));
   if (!found) notFound();
   const { visit, patient } = found;
@@ -75,7 +76,7 @@ export default async function VisitPage({ params, searchParams }: { params: Prom
     <div className="mx-auto max-w-4xl space-y-6">
       {flags.emergency ? <p role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-sm font-semibold text-danger">Signed in as an EMERGENCY and moved to the top of the queue.</p> : null}
       {flags.already ? <p role="status" className="rounded-xl bg-warning-soft px-4 py-3 text-sm text-warning">{fullName(patient)} is already signed in. This is the current visit.</p> : null}
-      {flags.frequent ? <p role="status" className="rounded-xl bg-violet-soft px-4 py-3 text-sm text-violet">Frequent visitor: visit {flags.frequent} this term.</p> : null}
+      {flags.frequent ? <p role="status" className="rounded-xl bg-violet-soft px-4 py-3 text-sm text-violet">{terms.t(`Frequent visitor: visit ${flags.frequent} this {period}.`)}</p> : null}
 
       {flags.done ? <p role="status" className="rounded-xl bg-success-soft px-4 py-3 text-sm text-success">{DONE_MESSAGES[flags.done] ?? 'Saved.'}</p> : null}
       {flags.vitals === 'critical' ? <p role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-sm font-semibold text-danger">Critical reading recorded. Tell the clinician now.</p> : null}
@@ -93,7 +94,7 @@ export default async function VisitPage({ params, searchParams }: { params: Prom
           <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight">{visit.complaint}</h1>
           <p className="mt-1 text-sm text-muted">
             <Link href={`/patients/${patient.id}`} className="font-medium text-ink hover:text-brand-text">{fullName(patient)}</Link>
-            {' · '}{classLabel({ type: patient.type, className: found.className, armName: found.armName })} · {ageLabel(patient.dateOfBirth, todayIso())} · <span className="font-mono text-xs">{patient.clinicNo}</span>
+            {' · '}{groupLabelFor(terms, { type: patient.type, className: found.className, armName: found.armName })} · {ageLabel(patient.dateOfBirth, todayIso())} · <span className="font-mono text-xs">{patient.clinicNo}</span>
           </p>
         </div>
         {open && canTriage && visit.status === 'waiting' ? (
@@ -115,11 +116,11 @@ export default async function VisitPage({ params, searchParams }: { params: Prom
           <Item label="Arrived">{formatDateTime(arrived.toISOString(), timeZone)}</Item>
           <Item label={visit.calledAt ? 'Waited' : 'Waiting'}>{formatMinutes(waited)}</Item>
           <Item label="Called">{visit.calledAt ? formatDateTime(parseTimestamp(visit.calledAt).toISOString(), timeZone) : ''}</Item>
-          <Item label="Sent by">{SENT_BY[visit.sentBy as keyof typeof SENT_BY] ?? visit.sentBy}{visit.sentByName ? ` (${visit.sentByName})` : ''}</Item>
+          <Item label="Sent by">{sentByLabel(terms, visit.sentBy)}{visit.sentByName ? ` (${visit.sentByName})` : ''}</Item>
           <Item label="Attended by">{found.attendedBy}</Item>
           <Item label="Signed in by">{found.createdBy}</Item>
           <Item label="More detail">{visit.complaintDetails}</Item>
-          <Item label="Outcome">{visit.outcome ? OUTCOMES[visit.outcome as keyof typeof OUTCOMES] ?? visit.outcome : ''}</Item>
+          <Item label="Outcome">{outcomeLabel(terms, visit.outcome)}</Item>
           <Item label="Notes">{visit.outcomeNotes}</Item>
         </dl>
       </section>
@@ -170,6 +171,7 @@ export default async function VisitPage({ params, searchParams }: { params: Prom
           choices={diagnosisChoices}
           userId={session.user.id}
           timeZone={timeZone}
+          terms={terms}
           can={{ consult: can(session, 'visits.consult'), review: can(session, 'visits.review'), outcome: can(session, 'visits.outcome'), pregnancyTest: session.restrictedAccess.has('reproductive_health') }}
         />
       ) : null}

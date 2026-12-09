@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
+import { useTerms } from '@/components/terms-provider';
 import { PriorityBadge, StatusBadge } from '@/components/ui/badge';
 import { formatMinutes } from '@/lib/domain/visits/rules';
 import { formatTime } from '@/lib/time';
@@ -11,6 +12,7 @@ const POLL_MS = 20_000;
 
 /** The live queue. Refreshes itself every 20 seconds without counting as activity for the idle timeout. */
 export function QueueBoard({ initial, timeZone, canCall }: { initial: QueueSnapshot; timeZone: string; canCall: boolean }) {
+  const terms = useTerms();
   const [snapshot, setSnapshot] = useState(initial);
   const [problem, setProblem] = useState<string | null>(null);
   const [tick, setTick] = useState(() => Date.parse(initial.generatedAt));
@@ -78,7 +80,7 @@ export function QueueBoard({ initial, timeZone, canCall }: { initial: QueueSnaps
                   </Link>
                   <PriorityBadge priority={e.priority} />
                   <StatusBadge status={e.status} />
-                  {e.frequent ? <span className="rounded-full bg-violet-soft px-2.5 py-0.5 text-xs font-semibold text-violet">Visit {e.termVisits} this term</span> : null}
+                  {e.frequent ? <span className="rounded-full bg-violet-soft px-2.5 py-0.5 text-xs font-semibold text-violet">{terms.t(`Visit ${e.termVisits} this {period}`)}</span> : null}
                 </p>
                 <p className="mt-0.5 text-sm text-muted">
                   {e.classLabel} · <span className="font-mono text-xs">{e.clinicNo}</span> · {e.hidden ? <em>Restricted visit</em> : e.complaint}

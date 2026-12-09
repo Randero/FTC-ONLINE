@@ -2,11 +2,18 @@
  * Patient rules ported from the PHP system (Patient model and PatientController). Pure functions: no I/O.
  */
 import { z } from 'zod';
+import type { Terms } from '@/lib/domain/terminology';
 import { isRealDate } from '@/lib/domain/dates';
 
 export const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] as const;
 export const GENOTYPES = ['AA', 'AS', 'AC', 'SS', 'SC'] as const;
 export const ARCHIVE_STATUSES = ['graduated', 'withdrawn', 'transferred'] as const;
+
+/** Why a record was archived, in the place's words ('graduated' is the code for "finished here"). */
+export function archiveLabel(terms: Terms, code: string): string {
+  if (code === 'graduated') return terms.phrase('archive.graduated');
+  return code.charAt(0).toUpperCase() + code.slice(1);
+}
 
 interface NameParts {
   firstName: string;
@@ -43,10 +50,22 @@ export function ageLabel(dateOfBirth: string | null | undefined, today: string):
   return years === null ? '–' : `${years} yrs`;
 }
 
-/** "JSS1 A" for students, "Staff" for staff, "–" when no class is set. */
-export function classLabel(p: { type: string; className?: string | null; armName?: string | null }): string {
-  if (p.type === 'staff') return 'Staff';
-  return [p.className, p.armName].filter(Boolean).join(' ').trim() || '–';
+/**
+ * Where a person belongs, in a few words: "JSS1 A" (class and arm), "Cardiology" (department), the staff label for staff,
+ * and "–" when nothing is set. Parts the place has switched off are left out.
+ */
+export function groupLabel(
+  p: { type: string; className?: string | null; armName?: string | null },
+  opts: { staffLabel: string; groups: boolean; subgroups: boolean },
+): string {
+  if (p.type === 'staff') return opts.staffLabel;
+  const parts = [opts.groups ? p.className : null, opts.subgroups ? p.armName : null];
+  return parts.filter(Boolean).join(' ').trim() || '–';
+}
+
+/** `groupLabel` in a place's own words and switches. */
+export function groupLabelFor(terms: Terms, p: { type: string; className?: string | null; armName?: string | null }): string {
+  return groupLabel(p, { staffLabel: terms.category('staff'), groups: terms.features.groups, subgroups: terms.features.subgroups });
 }
 
 /** Body mass index to one decimal place, or null without both measurements. */
@@ -80,7 +99,8 @@ const optionalNumber = (min: number, max: number, label: string) =>
 /** Form input for registering or editing a patient. `today` is injected so the date rule is testable. */
 export function patientInputSchema(today: string) {
   return z.object({
-    type: z.enum(['student', 'staff'], { error: 'Choose student or staff.' }),
+    /** 'student' is the code of the main kind of person (a student, a patient); the place chooses the word. */
+    type: z.enum(['student', 'staff'], { error: 'Choose the kind of record.' }),
     admissionNo: optionalText(40),
     staffNo: optionalText(40),
     firstName: z.string().trim().min(1, 'First name is required.').max(100),
@@ -101,7 +121,7 @@ export function patientInputSchema(today: string) {
     armId: optionalId,
     houseId: optionalId,
     hostelId: optionalId,
-    residence: z.enum(['boarding', 'day'], { error: 'Choose boarding or day.' }),
+    residence: z.preprocess((v) => (v === undefined || v === '' ? 'day' : v), z.enum(['boarding', 'day'], { error: 'Choose boarding or day.' })),
     admissionSessionId: optionalId,
     phone: optionalText(30),
     address: optionalText(500),

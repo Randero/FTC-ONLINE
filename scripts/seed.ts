@@ -1,8 +1,11 @@
 /**
- * Loads the school profile, permissions, roles and academic structure into the database in DATABASE_URL, then creates the
+ * Loads the organisation profile, permissions, roles and starting lists into the database in DATABASE_URL, then creates the
  * first super admin in Supabase Auth if ADMIN_EMAIL and ADMIN_PASSWORD are set. Safe to run again.
  *
  *   npm run seed
+ *
+ * CLINIC_PRESET=clinic starts a general clinic (departments, no boarding); the default is a school clinic.
+ * It only decides the starting wording and lists; the administrator can change them at any time.
  *
  * ADMIN_PASSWORD is read from the environment only. It is never written to a file or printed.
  */
@@ -13,6 +16,9 @@ import postgres from 'postgres';
 import { passwordProblem } from '../src/lib/domain/auth/policy';
 import * as schema from '../src/lib/db/schema';
 import { seedFoundation } from '../src/lib/seed/foundation';
+import { loadEnv } from './load-env';
+
+loadEnv();
 
 async function main() {
   const url = process.env.DATABASE_URL;
@@ -20,12 +26,14 @@ async function main() {
   const client = postgres(url, { max: 1, prepare: false, onnotice: () => {} });
   const db = drizzle(client, { schema });
 
+  const preset = process.env.CLINIC_PRESET === 'clinic' ? 'clinic' : 'school';
   const { schoolId } = await seedFoundation(db, {
+    preset,
     schoolName: process.env.SCHOOL_NAME,
     shortName: process.env.SCHOOL_SHORT_NAME,
     motto: process.env.SCHOOL_MOTTO,
   });
-  console.log(`School, permissions, roles and academic structure are in place (school ${schoolId}).`);
+  console.log(`Profile, permissions, roles and starting lists are in place (school ${schoolId}).`);
 
   const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
   const password = process.env.ADMIN_PASSWORD;
