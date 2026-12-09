@@ -30,12 +30,12 @@ export default async function SettingsPage() {
       <div>
         <h1 className="font-display text-2xl font-semibold tracking-tight">{terms.t('{Organisation} settings')}</h1>
         <p className="mt-1 text-sm text-muted">
-          The same system serves a school clinic or a general clinic. Set the name, the words and the parts you use here.
+          The same system serves a school clinic or a general clinic. Choose how it is used first, then adjust the words and parts, then fill in the profile.
         </p>
       </div>
-      <ProfileForm action={saveProfile} initial={initialProfile} />
       <PresetPicker action={applyPreset} current={terms.vocab.preset} />
       <WordingForm action={saveWording} initial={wording} />
+      <ProfileForm action={saveProfile} initial={initialProfile} />
     </div>
   );
 }

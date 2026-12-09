@@ -18,7 +18,7 @@ export interface MenuLeaf {
 
 export type MenuEntry =
   | { label: string; icon: string; href: string; perm: readonly PermissionKey[]; feature?: FeatureKey; match?: readonly string[] }
-  | { label: string; icon: string; children: readonly MenuLeaf[] };
+  | { label: string; icon: string; feature?: FeatureKey; children: readonly MenuLeaf[] };
 
 export const MENU: readonly MenuEntry[] = [
   { label: 'Dashboard', icon: 'layout-dashboard', href: '/dashboard', perm: ['dashboard.view'] },
@@ -31,9 +31,9 @@ export const MENU: readonly MenuEntry[] = [
       { label: 'Sign in a {person}', href: '/clinic/visits/new', perm: ['visits.create'] },
       { label: 'Visit register', href: '/clinic/visits', perm: ['visits.view'] },
       { label: 'Follow-ups', href: '/clinic/follow-ups', perm: ['visits.view'] },
-      { label: 'Excuse slips', href: '/clinic/excuse-slips', perm: ['visits.outcome'] },
-      { label: 'Injuries and incidents', href: '/clinic/incidents', perm: ['incidents.manage'] },
-      { label: '{Guardian} contact log', href: '/clinic/contacts', perm: ['contacts.manage'] },
+      { label: 'Excuse slips', href: '/clinic/excuse-slips', perm: ['visits.outcome'], feature: 'excuseSlips' },
+      { label: 'Injuries and incidents', href: '/clinic/incidents', perm: ['incidents.manage'], feature: 'incidents' },
+      { label: '{Guardian} contact log', href: '/clinic/contacts', perm: ['contacts.manage'], feature: 'contactLog' },
       { label: 'Printable forms (downtime)', href: '/clinic/forms', perm: ['visits.view'] },
     ],
   },
@@ -52,6 +52,7 @@ export const MENU: readonly MenuEntry[] = [
   {
     label: 'Laboratory',
     icon: 'flask-conical',
+    feature: 'laboratory',
     children: [
       { label: 'Waiting and results', href: '/laboratory', perm: ['lab.view'] },
       { label: 'New request', href: '/laboratory/new', perm: ['lab.request'] },
@@ -61,6 +62,7 @@ export const MENU: readonly MenuEntry[] = [
   {
     label: 'Pharmacy',
     icon: 'pill',
+    feature: 'pharmacy',
     children: [
       { label: 'Dispensing queue', href: '/pharmacy/dispensing', perm: ['pharmacy.dispense', 'prescriptions.create'] },
       { label: 'Stock overview', href: '/pharmacy/stock', perm: ['pharmacy.view'] },
@@ -77,19 +79,21 @@ export const MENU: readonly MenuEntry[] = [
   },
 
   {
-    label: 'Sick bay',
+    label: '{Sickbay}',
     icon: 'bed-double',
+    feature: 'sickBay',
     children: [
-      { label: 'Bed board', href: '/sick-bay', perm: ['sickbay.manage'] },
+      { label: '{Bed} board', href: '/sick-bay', perm: ['sickbay.manage'] },
       { label: 'Admissions', href: '/sick-bay/admissions', perm: ['sickbay.manage'] },
       { label: 'Shift handover', href: '/sick-bay/handover', perm: ['sickbay.manage'] },
-      { label: 'Who is in sick bay', href: '/sick-bay/status', perm: ['sickbay.status'] },
+      { label: 'Who is in the {sickbay}', href: '/sick-bay/status', perm: ['sickbay.status'] },
     ],
   },
 
   {
     label: 'Referrals',
     icon: 'ambulance',
+    feature: 'referrals',
     children: [
       { label: 'Hospital referrals', href: '/referrals', perm: ['referrals.view'] },
       { label: 'Hospital directory', href: '/referrals/hospitals', perm: ['referrals.view'] },
@@ -99,6 +103,7 @@ export const MENU: readonly MenuEntry[] = [
   {
     label: 'Emergency',
     icon: 'siren',
+    feature: 'emergency',
     children: [
       { label: 'Protocols', href: '/emergency/protocols', perm: ['protocols.view'] },
       { label: 'Emergency records', href: '/emergency/records', perm: ['emergencies.manage'] },
@@ -109,6 +114,7 @@ export const MENU: readonly MenuEntry[] = [
   {
     label: 'Immunisation',
     icon: 'syringe',
+    feature: 'immunisation',
     children: [
       { label: 'Records', href: '/immunisation', perm: ['immunisations.view'] },
       { label: 'Due and overdue', href: '/immunisation/due', perm: ['immunisations.view'] },
@@ -117,7 +123,7 @@ export const MENU: readonly MenuEntry[] = [
   },
 
   { label: 'Reports', icon: 'chart-column', href: '/reports', perm: ['reports.view'] },
-  { label: '{Group} notices', icon: 'bell-ring', href: '/notices', perm: ['notices.view'], feature: 'groups' },
+  { label: '{Group} notices', icon: 'bell-ring', href: '/notices', perm: ['notices.view'], feature: 'notices' },
 
   {
     label: 'Administration',
@@ -144,6 +150,7 @@ export function menuFor(held: ReadonlySet<string>, terms: Terms): MenuEntry[] {
   const out: MenuEntry[] = [];
   for (const entry of MENU) {
     if ('children' in entry) {
+      if (entry.feature && !terms.features[entry.feature]) continue;
       const children = entry.children.filter(visible).map((c) => ({ ...c, label: terms.t(c.label) }));
       if (children.length) out.push({ ...entry, label: terms.t(entry.label), children });
     } else if (visible(entry)) {

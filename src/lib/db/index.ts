@@ -22,8 +22,10 @@ function create(): Database {
     max_pipeline: 1,
     // serverless: keep few connections per instance, the pooler multiplies them
     max: Number(process.env.DB_POOL_MAX ?? 3),
-    idle_timeout: 20,
-    connect_timeout: 15,
+    // keep connections for a minute so quiet moments do not force a slow reconnect (the first
+    // connection to a distant pooler can take several seconds), and allow a slow first connect
+    idle_timeout: 60,
+    connect_timeout: 30,
     ssl: local ? false : 'require',
     onnotice: () => {},
   });

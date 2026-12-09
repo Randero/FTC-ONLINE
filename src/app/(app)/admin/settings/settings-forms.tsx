@@ -6,6 +6,8 @@ import { Field, inputClass } from '@/components/ui/field';
 import {
   FEATURE_INFO,
   FEATURE_KEYS,
+  FEATURE_REQUIRES,
+  FEATURE_SECTIONS,
   fill,
   NOUN_INFO,
   NOUN_KEYS,
@@ -13,6 +15,7 @@ import {
   PHRASE_KEYS,
   PRESET_TITLES,
   PRESETS,
+  type FeatureSection,
   type NounKey,
 } from '@/lib/domain/terminology';
 import { featureField, nounField, phraseField } from '@/lib/domain/organisation/rules';
@@ -73,8 +76,8 @@ export function PresetPicker({ action, current }: { action: Action; current: str
   const [state, formAction, pending] = useActionState<AdminFormState, FormData>(action, {});
   return (
     <Card
-      title="Starting point"
-      intro="Pick the kind of place this is. It sets every word and switch below in one go; you can still change any of them afterwards. Choosing again discards your changes."
+      title="How this system is used"
+      intro="Pick the kind of place this is. It sets every word and every part of the system below in one go. You can then change any of them to suit you. Choosing again replaces your changes."
     >
       <Status state={state} />
       <div className="grid gap-3 sm:grid-cols-2">
@@ -135,21 +138,28 @@ export function WordingForm({ action, initial }: { action: Action; initial: Reco
         <p className="rounded-xl bg-surface-2 px-4 py-3 text-sm text-muted"><span className="font-medium text-ink">Example: </span>{example}</p>
       </Card>
 
-      <Card title="Parts of the system" intro="Switch off what this place does not use. Records that already hold that information keep it; it is simply not shown.">
-        <ul className="space-y-3">
-          {FEATURE_KEYS.map((k) => (
-            <li key={k}>
-              <label className="flex items-start gap-3">
-                <input type="checkbox" name={featureField(k)} value="on" defaultChecked={v(featureField(k)) === 'on'} className="mt-1 h-4 w-4 accent-brand-500" />
-                <span>
-                  <span className="block text-sm font-medium">{FEATURE_INFO[k].label}</span>
-                  <span className="block text-xs text-muted">{FEATURE_INFO[k].help}</span>
-                </span>
-              </label>
-            </li>
-          ))}
-        </ul>
-      </Card>
+      {(Object.keys(FEATURE_SECTIONS) as FeatureSection[]).map((section) => (
+        <Card key={section} title={FEATURE_SECTIONS[section].title} intro={FEATURE_SECTIONS[section].intro}>
+          <ul className="space-y-3">
+            {FEATURE_KEYS.filter((k) => FEATURE_INFO[k].section === section).map((k) => {
+              const needs = FEATURE_REQUIRES[k];
+              const blocked = needs !== undefined && v(featureField(needs)) !== 'on';
+              return (
+                <li key={k}>
+                  <label className="flex items-start gap-3">
+                    <input type="checkbox" name={featureField(k)} value="on" defaultChecked={v(featureField(k)) === 'on'} className="mt-1 h-4 w-4 accent-brand-500" />
+                    <span>
+                      <span className="block text-sm font-medium">{FEATURE_INFO[k].label}</span>
+                      <span className="block text-xs text-muted">{FEATURE_INFO[k].help}</span>
+                      {blocked ? <span className="block text-xs text-warning">Hidden for now, because &ldquo;{FEATURE_INFO[needs].label}&rdquo; is off.</span> : null}
+                    </span>
+                  </label>
+                </li>
+              );
+            })}
+          </ul>
+        </Card>
+      ))}
 
       <Card title="Wording of messages" intro="Whole sentences. You can use {person}, {persons}, {Person}, {group}, {guardian}, {organisation}, {period} and the other words above.">
         <div className="space-y-4">

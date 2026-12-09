@@ -19,6 +19,12 @@ export interface PickedPatient {
   openVisitId: number | null;
 }
 
+/** Puts " · " between the parts that have something to show, so a missing class leaves no stray dot. */
+function joinParts(parts: ReadonlyArray<React.ReactNode>) {
+  const shown = parts.filter((p) => p !== null && p !== undefined && p !== false && p !== '');
+  return shown.flatMap((p, i) => (i === 0 ? [p] : [' · ', p]));
+}
+
 /** Type a name or number, pick the patient. The chosen id travels with the form as `patientId`. */
 export function PatientPicker({ initial, error }: { initial: PickedPatient | null; error?: string }) {
   const terms = useTerms();
@@ -61,7 +67,13 @@ export function PatientPicker({ initial, error }: { initial: PickedPatient | nul
           <div className="min-w-0 flex-1">
             <p className="font-semibold">{picked.name}</p>
             <p className="text-xs text-muted">
-              {picked.class} · {picked.age} · <span className="capitalize">{picked.gender}</span> · {terms.features.boarding ? <><span className="capitalize">{picked.residence}</span> · </> : null}<span className="font-mono">{picked.clinicNo}</span>
+              {joinParts([
+                picked.class,
+                picked.age,
+                <span key="g" className="capitalize">{picked.gender}</span>,
+                terms.features.boarding ? <span key="r" className="capitalize">{picked.residence}</span> : null,
+                <span key="n" className="font-mono">{picked.clinicNo}</span>,
+              ])}
             </p>
           </div>
           <button type="button" onClick={() => { setPicked(null); setText(''); setResults([]); }} className="text-sm font-semibold text-brand-text hover:underline">
@@ -106,7 +118,7 @@ export function PatientPicker({ initial, error }: { initial: PickedPatient | nul
               <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-100 text-xs font-semibold text-brand-text">{p.initials}</span>
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-semibold">{p.name}</span>
-                <span className="block text-xs text-muted">{p.class} · {p.age} · <span className="font-mono">{p.clinicNo}</span></span>
+                <span className="block text-xs text-muted">{joinParts([p.class, p.age, <span key="n" className="font-mono">{p.clinicNo}</span>])}</span>
               </span>
               {p.openVisitId ? <span className="rounded-full bg-warning-soft px-2 py-0.5 text-xs font-semibold text-warning">Already signed in</span> : null}
             </button>

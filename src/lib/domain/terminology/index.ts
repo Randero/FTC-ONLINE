@@ -13,8 +13,14 @@ export const PRESETS = ['school', 'clinic'] as const;
 export type Preset = (typeof PRESETS)[number];
 
 export const PRESET_TITLES: Record<Preset, { title: string; description: string }> = {
-  school: { title: 'School clinic', description: 'Students in classes and arms, houses and hostels, parents, terms and class promotion.' },
-  clinic: { title: 'General clinic', description: 'Patients in departments and sections, with next of kin. No boarding, houses, terms or promotion.' },
+  school: {
+    title: 'School clinic',
+    description: 'Students in classes and arms, houses and boarding, parents, terms, excuse slips, parent contact log, class notices and yearly promotion, plus the clinical parts.',
+  },
+  clinic: {
+    title: 'General clinic (EMR)',
+    description: 'Patients in departments, with next of kin and a ward with beds. The clinical parts only: no houses, boarding, terms, excuse slips, class notices or promotion.',
+  },
 };
 
 /** A name for something, in the singular and the plural. */
@@ -24,7 +30,7 @@ export interface Noun {
 }
 
 /** The nouns an administrator can rename. The first column is the key used in `{placeholders}`. */
-export const NOUN_KEYS = ['organisation', 'person', 'staffMember', 'group', 'subgroup', 'house', 'hostel', 'guardian', 'idNumber', 'period', 'head'] as const;
+export const NOUN_KEYS = ['organisation', 'person', 'staffMember', 'group', 'subgroup', 'house', 'hostel', 'guardian', 'idNumber', 'period', 'head', 'sickbay', 'bed'] as const;
 export type NounKey = (typeof NOUN_KEYS)[number];
 
 export const NOUN_INFO: Record<NounKey, { label: string; help: string }> = {
@@ -39,6 +45,8 @@ export const NOUN_INFO: Record<NounKey, { label: string; help: string }> = {
   idNumber: { label: 'Identity number', help: 'The number the place gives each person, e.g. admission number or hospital number.' },
   period: { label: 'Reporting period', help: 'The span used for "frequent visitor" checks, e.g. term or quarter.' },
   head: { label: 'Head of the place', help: 'e.g. principal or medical director. Printed on letters and slips.' },
+  sickbay: { label: 'Where people are kept in', help: 'The room or unit with beds for people kept in, e.g. sick bay, ward or observation room.' },
+  bed: { label: 'Bed', help: 'One place to lie down in that room, e.g. bed or cot.' },
 };
 
 /** Whole phrases that cannot be built from a noun. */
@@ -67,18 +75,61 @@ export const PHRASE_INFO: Record<PhraseKey, { label: string; long?: boolean }> =
   'notice.print_footer': { label: 'Footer printed on every document', long: true },
 };
 
-/** Switches that show or hide a whole part of the system. */
-export const FEATURE_KEYS = ['groups', 'subgroups', 'houses', 'boarding', 'admissionPeriod', 'staffRecords', 'promotion'] as const;
+/**
+ * Switches that show or hide a whole part of the system.
+ * Two kinds: what is recorded about each person ('register'), and whole areas of the system ('module').
+ */
+export const FEATURE_KEYS = [
+  'groups',
+  'subgroups',
+  'houses',
+  'boarding',
+  'admissionPeriod',
+  'staffRecords',
+  'promotion',
+  'notices',
+  'excuseSlips',
+  'contactLog',
+  'incidents',
+  'sickBay',
+  'pharmacy',
+  'laboratory',
+  'immunisation',
+  'referrals',
+  'emergency',
+] as const;
 export type FeatureKey = (typeof FEATURE_KEYS)[number];
 
-export const FEATURE_INFO: Record<FeatureKey, { label: string; help: string }> = {
-  groups: { label: 'Group people (class or department)', help: 'Show the main grouping on records, filters and reports.' },
-  subgroups: { label: 'Smaller groupings (arm or section)', help: 'Show the second level under the main grouping.' },
-  houses: { label: 'Houses', help: 'Show a house, unit or team on each record.' },
-  boarding: { label: 'Boarding and residences', help: 'Day or boarding status, hostels, and visit outcomes that depend on them.' },
-  admissionPeriod: { label: 'Year of admission', help: 'Record the year each person joined.' },
-  staffRecords: { label: 'A second kind of person (staff)', help: 'Allow records for staff as well as the main group.' },
-  promotion: { label: 'Yearly promotion', help: 'The tool that moves a whole group up to the next one.' },
+export type FeatureSection = 'register' | 'module';
+export const FEATURE_SECTIONS: Record<FeatureSection, { title: string; intro: string }> = {
+  register: {
+    title: 'What is recorded about each person',
+    intro: 'Switch off what this place does not use. Records that already hold the information keep it; it is simply not shown.',
+  },
+  module: {
+    title: 'Parts of the system',
+    intro: 'Switch a whole area on or off. A part that is off disappears from the menu and from forms. Nothing is deleted: switch it back on and everything is still there.',
+  },
+};
+
+export const FEATURE_INFO: Record<FeatureKey, { label: string; help: string; section: FeatureSection }> = {
+  groups: { section: 'register', label: 'Group people (class or department)', help: 'Show the main grouping on records, filters and reports.' },
+  subgroups: { section: 'register', label: 'Smaller groupings (arm or section)', help: 'Show the second level under the main grouping.' },
+  houses: { section: 'register', label: 'Houses', help: 'Show a house, unit or team on each record.' },
+  boarding: { section: 'register', label: 'Boarding and residences', help: 'Day or boarding status, hostels, and visit outcomes that depend on them.' },
+  admissionPeriod: { section: 'register', label: 'Year of admission', help: 'Record the year each person joined.' },
+  staffRecords: { section: 'register', label: 'A second kind of person (staff)', help: 'Allow records for staff as well as the main group.' },
+  promotion: { section: 'register', label: 'Yearly promotion', help: 'The tool that moves a whole group up to the next one.' },
+  notices: { section: 'module', label: 'Notices to a class or group', help: 'Send a health notice about a group to the people who look after it, such as class teachers. Needs grouping to be on.' },
+  excuseSlips: { section: 'module', label: 'Excuse slips', help: 'Printed slips excusing someone from class or duty after a visit.' },
+  contactLog: { section: 'module', label: 'Family contact log', help: 'A record of each call or message to a parent, guardian or next of kin.' },
+  incidents: { section: 'module', label: 'Injuries and incidents', help: 'Record accidents and injuries, with what happened and what was done.' },
+  sickBay: { section: 'module', label: 'Beds and admissions', help: 'The bed board, admitting people, shift handover and who is kept in.' },
+  pharmacy: { section: 'module', label: 'Pharmacy', help: 'Medicines stock, dispensing, prescriptions and medication rounds.' },
+  laboratory: { section: 'module', label: 'Laboratory', help: 'Test requests and results.' },
+  immunisation: { section: 'module', label: 'Immunisation', help: 'Vaccination records, who is due, and campaigns.' },
+  referrals: { section: 'module', label: 'Referrals', help: 'Referring people to a hospital and keeping the hospital directory.' },
+  emergency: { section: 'module', label: 'Emergency', help: 'Emergency protocols, emergency records and first-aid kits.' },
 };
 
 export type Features = Record<FeatureKey, boolean>;
@@ -108,6 +159,8 @@ const PRESET_DEFINITIONS: Record<Preset, PresetDefinition> = {
       idNumber: { one: 'admission number', many: 'admission numbers' },
       period: { one: 'term', many: 'terms' },
       head: { one: 'principal', many: 'principals' },
+      sickbay: { one: 'sick bay', many: 'sick bays' },
+      bed: { one: 'bed', many: 'beds' },
     },
     phrases: {
       'outcome.returned_to_class': 'Returned to class',
@@ -120,7 +173,25 @@ const PRESET_DEFINITIONS: Record<Preset, PresetDefinition> = {
       'notice.confidentiality': SCHOOL_CONFIDENTIALITY,
       'notice.print_footer': 'CONFIDENTIAL: {person} health information. Handle in line with the Nigeria Data Protection Act 2023.',
     },
-    features: { groups: true, subgroups: true, houses: true, boarding: true, admissionPeriod: true, staffRecords: true, promotion: true },
+    features: {
+      groups: true,
+      subgroups: true,
+      houses: true,
+      boarding: true,
+      admissionPeriod: true,
+      staffRecords: true,
+      promotion: true,
+      notices: true,
+      excuseSlips: true,
+      contactLog: true,
+      incidents: true,
+      sickBay: true,
+      pharmacy: true,
+      laboratory: true,
+      immunisation: true,
+      referrals: true,
+      emergency: true,
+    },
   },
   clinic: {
     nouns: {
@@ -135,6 +206,8 @@ const PRESET_DEFINITIONS: Record<Preset, PresetDefinition> = {
       idNumber: { one: 'hospital number', many: 'hospital numbers' },
       period: { one: 'period', many: 'periods' },
       head: { one: 'medical director', many: 'medical directors' },
+      sickbay: { one: 'ward', many: 'wards' },
+      bed: { one: 'bed', many: 'beds' },
     },
     phrases: {
       'outcome.returned_to_class': 'Treated and discharged',
@@ -147,7 +220,25 @@ const PRESET_DEFINITIONS: Record<Preset, PresetDefinition> = {
       'notice.confidentiality': CLINIC_CONFIDENTIALITY,
       'notice.print_footer': 'CONFIDENTIAL: {person} health information. Handle in line with the Nigeria Data Protection Act 2023.',
     },
-    features: { groups: true, subgroups: false, houses: false, boarding: false, admissionPeriod: false, staffRecords: true, promotion: false },
+    features: {
+      groups: true,
+      subgroups: false,
+      houses: false,
+      boarding: false,
+      admissionPeriod: false,
+      staffRecords: true,
+      promotion: false,
+      notices: false,
+      excuseSlips: false,
+      contactLog: false,
+      incidents: true,
+      sickBay: true,
+      pharmacy: true,
+      laboratory: true,
+      immunisation: true,
+      referrals: true,
+      emergency: true,
+    },
   },
 };
 
@@ -241,11 +332,27 @@ export interface Terms {
   category: (code: string) => string;
 }
 
+/** Parts that only make sense when another is on: a smaller grouping, notices to a group or promotion need grouping. */
+export const FEATURE_REQUIRES: Partial<Record<FeatureKey, FeatureKey>> = {
+  subgroups: 'groups',
+  notices: 'groups',
+  promotion: 'groups',
+};
+
+/** The switches in force: a part that needs another one is off whenever that one is off. */
+export function effectiveFeatures(features: Features): Features {
+  const out = { ...features };
+  for (const [key, needs] of Object.entries(FEATURE_REQUIRES) as [FeatureKey, FeatureKey][]) {
+    if (!features[needs]) out[key] = false;
+  }
+  return out;
+}
+
 export function createTerms(vocab: Vocabulary): Terms {
   const t = (template: string) => fill(template, vocab.nouns);
   return {
     vocab,
-    features: vocab.features,
+    features: effectiveFeatures(vocab.features),
     t,
     one: (key) => capitalise(vocab.nouns[key].one),
     many: (key) => capitalise(vocab.nouns[key].many),

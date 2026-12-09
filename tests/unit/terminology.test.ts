@@ -36,6 +36,34 @@ describe('presets', () => {
     expect(clinic.features).toMatchObject({ boarding: false, houses: false, subgroups: false, promotion: false, admissionPeriod: false, groups: true });
     expect(school.features).toMatchObject({ boarding: true, houses: true, subgroups: true, promotion: true });
   });
+
+  it('turn school-only areas off for a general clinic and keep the clinical areas on in both', () => {
+    expect(clinic.features).toMatchObject({ excuseSlips: false, contactLog: false, notices: false });
+    expect(school.features).toMatchObject({ excuseSlips: true, contactLog: true, notices: true });
+    for (const t of [school, clinic]) {
+      expect(t.features).toMatchObject({ sickBay: true, pharmacy: true, laboratory: true, immunisation: true, referrals: true, emergency: true, incidents: true });
+    }
+  });
+
+  it('name the bed area a sick bay in a school and a ward in a clinic', () => {
+    expect(school.t('{Sickbay}')).toBe('Sick bay');
+    expect(clinic.t('{Sickbay}')).toBe('Ward');
+    expect(clinic.t('{Beds} in the {sickbay}')).toBe('Beds in the ward');
+  });
+
+  it('let the administrator switch a part on or off from either starting point', () => {
+    const v = resolveVocabulary({ preset: 'clinic', features: { excuseSlips: true, pharmacy: false } });
+    expect(v.features.excuseSlips).toBe(true);
+    expect(v.features.pharmacy).toBe(false);
+    expect(diffFromPreset(v).features).toEqual({ excuseSlips: true, pharmacy: false });
+  });
+
+  it('read a vocabulary saved before the new switches existed', () => {
+    const v = resolveVocabulary({ preset: 'school', features: { houses: false } });
+    expect(v.features.houses).toBe(false);
+    expect(v.features.pharmacy).toBe(true);
+    expect(v.nouns.sickbay.one).toBe('sick bay');
+  });
 });
 
 describe('fill', () => {

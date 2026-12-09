@@ -53,9 +53,53 @@ describe('menu wording', () => {
   it('speaks of patients and departments in a general clinic, and drops promotion', () => {
     const l = labels(clinic);
     expect(l).toContain('Sign in a patient');
-    expect(l).toContain('Department notices');
     expect(l).toContain('Clinic settings');
     expect(l).not.toContain('Department promotion');
+  });
+
+  it('shows school-only parts in a school clinic and hides them in a general clinic', () => {
+    const schoolOnly = ['Excuse slips', 'Class notices', 'Parent or guardian contact log', 'Class promotion'];
+    for (const item of schoolOnly) expect(labels(school), item).toContain(item);
+    const clinicLabels = labels(clinic);
+    for (const item of ['Excuse slips', 'Department notices', 'Next of kin contact log', 'Department promotion']) expect(clinicLabels, item).not.toContain(item);
+    // the clinical parts stay in both
+    for (const item of ['Visit queue', 'Dispensing queue', 'Waiting and results', 'Hospital referrals', 'Injuries and incidents']) {
+      expect(labels(school), item).toContain(item);
+      expect(clinicLabels, item).toContain(item);
+    }
+  });
+
+  it('calls the bed area a sick bay in a school and a ward in a clinic', () => {
+    const top = (terms: typeof school) => menuFor(new Set(PERMISSION_KEYS), terms).map((e) => e.label);
+    expect(top(school)).toContain('Sick bay');
+    expect(top(clinic)).toContain('Ward');
+    expect(labels(school)).toContain('Who is in the sick bay');
+    expect(labels(clinic)).toContain('Who is in the ward');
+    expect(labels(clinic)).toContain('Bed board');
+  });
+
+  it('removes a whole area from the menu when its switch is off, and brings it back when on', () => {
+    const without = (feature: keyof ReturnType<typeof presetDefaults>['features']) =>
+      createTerms({ ...presetDefaults('clinic'), preset: 'clinic', features: { ...presetDefaults('clinic').features, [feature]: false } });
+    const top = (terms: typeof school) => menuFor(new Set(PERMISSION_KEYS), terms).map((e) => e.label);
+    const pairs = [
+      ['pharmacy', 'Pharmacy'],
+      ['laboratory', 'Laboratory'],
+      ['immunisation', 'Immunisation'],
+      ['referrals', 'Referrals'],
+      ['emergency', 'Emergency'],
+      ['sickBay', 'Ward'],
+    ] as const;
+    for (const [feature, label] of pairs) {
+      expect(top(clinic), label).toContain(label);
+      expect(top(without(feature)), label).not.toContain(label);
+    }
+  });
+
+  it('keeps notices, smaller groupings and promotion off whenever grouping is off', () => {
+    const t = createTerms({ ...presetDefaults('school'), preset: 'school', features: { ...presetDefaults('school').features, groups: false } });
+    expect(t.features).toMatchObject({ groups: false, notices: false, subgroups: false, promotion: false });
+    expect(labels(t)).not.toContain('Class promotion');
   });
 
   it('hides an item whose switch is off, and leaves no placeholder behind', () => {
