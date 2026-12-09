@@ -16,6 +16,7 @@
     "generate:permissions": "node scripts/generate-permissions.mjs",
     "check": "npm run typecheck && npm run lint && npm test && npm run build",
     "migrate": "tsx --tsconfig tsconfig.json scripts/migrate.ts",
+    "create-user": "tsx --tsconfig tsconfig.json scripts/create-user.ts",
     "seed": "tsx --tsconfig tsconfig.json scripts/seed.ts"
   },
   "dependencies": {
