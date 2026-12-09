@@ -16,6 +16,10 @@ function create(): Database {
   const sql = postgres(url, {
     // Supabase's transaction pooler (port 6543) does not support prepared statements
     prepare: false,
+    // One query at a time per connection. The pooler hangs (never answers) when the driver
+    // pipelines several queries down one connection, which happens whenever a page runs more
+    // queries in parallel than the pool has connections.
+    max_pipeline: 1,
     // serverless: keep few connections per instance, the pooler multiplies them
     max: Number(process.env.DB_POOL_MAX ?? 3),
     idle_timeout: 20,
