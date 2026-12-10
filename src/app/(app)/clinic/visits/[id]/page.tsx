@@ -23,6 +23,8 @@ import { ExcuseSlipForm } from './excuse-slip-form';
 import { issueExcuseSlip } from '@/lib/excuse-slips/actions';
 import { slipsForVisit } from '@/lib/excuse-slips/queries';
 import { labForVisit } from '@/lib/laboratory/queries';
+import { prescriptionsForVisit } from '@/lib/pharmacy/rx-queries';
+import { PRESCRIPTION_STATUSES } from '@/lib/domain/pharmacy/prescribing';
 import { LAB_STATUSES } from '@/lib/domain/laboratory/rules';
 
 export const metadata: Metadata = { title: 'Visit' };
@@ -35,6 +37,7 @@ const DONE_MESSAGES: Record<string, string> = {
   'diagnosis-removed': 'Diagnosis removed (kept in the audit trail).',
   test: 'Test result recorded.',
   treatment: 'Treatment recorded.',
+  prescribed: 'Prescription sent to the pharmacy.',
   completed: 'Visit completed.',
   reopened: 'Visit reopened.',
 };
@@ -71,6 +74,8 @@ export default async function VisitPage({ params, searchParams }: { params: Prom
   const issuedSlips = showSlips ? await slipsForVisit(session.user.schoolId, visit.id) : [];
   const showLab = can(session, 'lab.request') && terms.features.laboratory && visit.status !== 'cancelled';
   const labRequestsHere = can(session, 'lab.view') && terms.features.laboratory ? await labForVisit(session.user.schoolId, visit.id) : [];
+  const showRx = can(session, 'prescriptions.create') && terms.features.pharmacy && visit.status !== 'cancelled';
+  const prescriptionsHere = (showRx || (can(session, 'pharmacy.view', 'pharmacy.dispense') && terms.features.pharmacy)) && medical ? await prescriptionsForVisit(session.user.schoolId, visit.id) : [];
   const age = ageDecimal(patient.dateOfBirth, todayIso());
   const cell = (r: (typeof readings)[number], key: string, value: number | string | null) => {
     const flag = r.flags[key];
@@ -202,6 +207,27 @@ export default async function VisitPage({ params, searchParams }: { params: Prom
             </ul>
           ) : (
             <p className="mt-2 text-sm text-muted">No tests ordered for this visit.</p>
+          )}
+        </section>
+      ) : null}
+
+      {showRx || prescriptionsHere.length ? (
+        <section aria-labelledby="rx-title" className="rounded-card bg-surface p-5 shadow-card">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="rx-title" className="font-display text-base font-semibold">Prescriptions</h2>
+            {showRx ? <Link href={`/clinic/visits/${visit.id}/prescribe`} className="text-sm font-semibold text-brand-text hover:underline">Prescribe</Link> : null}
+          </div>
+          {prescriptionsHere.length ? (
+            <ul className="mt-3 divide-y divide-line rounded-xl border border-line text-sm">
+              {prescriptionsHere.map((r) => (
+                <li key={r.id} className="flex items-center justify-between gap-3 px-3 py-2">
+                  <span><span className="font-mono text-xs">{r.rxNo}</span> <span className="text-muted">{r.lines} {r.lines === 1 ? 'drug' : 'drugs'}</span></span>
+                  <span className="flex items-center gap-3"><span className="text-muted">{PRESCRIPTION_STATUSES[r.status as keyof typeof PRESCRIPTION_STATUSES] ?? r.status}</span>{can(session, 'pharmacy.dispense', 'prescriptions.create') ? <Link href={`/pharmacy/prescriptions/${r.id}`} className="font-semibold text-brand-text hover:underline">Open</Link> : null}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-2 text-sm text-muted">Nothing prescribed on this visit.</p>
           )}
         </section>
       ) : null}

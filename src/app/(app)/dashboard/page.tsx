@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowUpRight, Bell, CalendarClock, ClipboardPlus, Siren, Stethoscope, Timer, UserPlus, Users } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Bell, BellRing, CalendarClock, ClipboardPlus, Siren, Stethoscope, Timer, UserPlus, Users } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { DailyBars, Doughnut, HorizontalBars, Sparkline } from '@/components/charts';
@@ -7,7 +7,11 @@ import { can, requirePermission } from '@/lib/auth/session';
 import { getBranding } from '@/lib/branding';
 import { getDashboardStats, getLiveQueue } from '@/lib/dashboard/stats';
 import { env } from '@/lib/env';
-import { listAlerts } from '@/lib/notifications/queries';
+import { buildAttention } from '@/lib/domain/dashboard/attention';
+import { labCounts } from '@/lib/laboratory/queries';
+import { pharmacyAlertCounts } from '@/lib/pharmacy/queries';
+import { waitingPrescriptionCount } from '@/lib/pharmacy/rx-queries';
+import { getBell, listAlerts } from '@/lib/notifications/queries';
 import { formatDateTime, formatTime, todayIso } from '@/lib/time';
 
 export const metadata: Metadata = { title: 'Dashboard' };
@@ -68,11 +72,31 @@ export default async function DashboardPage() {
   const tz = env().CLINIC_TIMEZONE;
   const seesVisits = can(session, 'visits.view');
 
-  const [stats, queue, alerts] = await Promise.all([
+  const seesLab = can(session, 'lab.view') && terms.features.laboratory;
+  const seesPharmacy = can(session, 'pharmacy.view') && terms.features.pharmacy;
+  const seesRx = can(session, 'pharmacy.dispense') && terms.features.pharmacy;
+  const [stats, queue, alerts, bell, lab, stock, rxWaiting] = await Promise.all([
     seesVisits ? getDashboardStats(session.user.schoolId, tz) : null,
     seesVisits ? getLiveQueue(session.user.schoolId) : [],
     listAlerts(session.user.id, { limit: 5 }),
+    getBell(session.user.id),
+    seesLab ? labCounts(session.user.schoolId) : null,
+    seesPharmacy ? pharmacyAlertCounts(session.user.schoolId, todayIso(new Date(), tz)) : null,
+    seesRx ? waitingPrescriptionCount(session.user.schoolId) : null,
   ]);
+  const attention = buildAttention({
+    emergenciesOpen: stats?.emergenciesOpen ?? 0,
+    longWaiting: stats?.longWaiting ?? 0,
+    longWaitMinutes: 30,
+    followUpsOverdue: stats?.followUpsOverdue ?? 0,
+    urgentAlertsUnread: bell.urgentUnread,
+    alertsUnread: bell.unread,
+    labOpen: lab?.open ?? null,
+    labUrgentOpen: lab?.urgentOpen ?? 0,
+    lowStock: stock?.lowStock ?? null,
+    expiringSoon: stock?.expiringSoon ?? null,
+    rxWaiting,
+  });
 
   const now = new Date();
   const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', hourCycle: 'h23' }).format(now));
@@ -125,13 +149,30 @@ export default async function DashboardPage() {
               </Link>
             ) : null}
             {seesVisits ? (
-              <Link href="/clinic/queue" className="inline-flex h-10 items-center gap-2 rounded-xl bg-white/15 px-4 text-sm font-semibold ring-1 ring-white/40 backdrop-blur transition hover:bg-white/25">
+              <Link href="/clinic/queue" className="inline-flex h-10 items-center gap-2 rounded-xl bg-gradient-to-r from-amber-300 to-orange-300 px-4 text-sm font-bold text-amber-950 shadow-lg shadow-amber-900/20 transition hover:from-amber-200 hover:to-orange-200">
                 <Stethoscope className="h-4 w-4" aria-hidden="true" /> Open the queue
+                {stats && stats.waiting + stats.withClinician > 0 ? <span className="rounded-full bg-amber-950/85 px-2 py-0.5 text-xs font-bold text-amber-100">{stats.waiting + stats.withClinician}</span> : null}
               </Link>
             ) : null}
           </div>
         </div>
       </section>
+
+      {attention.length > 0 ? (
+        <section aria-labelledby="attention-title" className="rounded-card border border-amber-400/40 bg-gradient-to-r from-amber-400/10 to-orange-400/5 p-5 shadow-card">
+          <h2 id="attention-title" className="mb-3 flex items-center gap-2 font-display text-base font-semibold"><BellRing className="h-4 w-4 text-warning" aria-hidden="true" /> Needs your attention</h2>
+          <ul className="grid gap-2 md:grid-cols-2">
+            {attention.map((a) => (
+              <li key={a.key}>
+                <Link href={a.href} className="flex items-center gap-3 rounded-xl bg-surface px-4 py-3 text-sm font-medium shadow-card transition hover:-translate-y-0.5 hover:shadow-pop">
+                  <span aria-hidden="true" className={`h-2.5 w-2.5 shrink-0 rounded-full ${a.tone === 'high' ? 'animate-pulse bg-danger' : a.tone === 'medium' ? 'bg-warning' : 'bg-brand-500'}`} />
+                  {a.text}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       {stats ? (
         <>

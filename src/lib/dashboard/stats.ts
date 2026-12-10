@@ -17,6 +17,10 @@ export interface DashboardStats {
   arrivedToday: number;
   emergenciesToday: number;
   followUpsDue: number;
+  followUpsOverdue: number;
+  emergenciesOpen: number;
+  /** people still waiting after more than 30 minutes */
+  longWaiting: number;
   patientsTotal: number;
   /** the last 14 days, oldest first, with empty days included */
   daily: DayCount[];
@@ -46,7 +50,7 @@ export async function getDashboardStats(schoolId: number, timeZone: string): Pro
   const live = and(eq(visits.schoolId, schoolId), isNull(visits.deletedAt), sql`${visits.status} <> 'cancelled'`);
   const since = (iso: string) => sql`(${visits.arrivedAt} at time zone ${timeZone})::date >= ${iso}::date`;
 
-  const [open, today1, followUps, patientsTotal, perDay, complaints, priorities, groups, wait] = await Promise.all([
+  const [open, today1, followUps, patientsTotal, perDay, complaints, priorities, groups, wait, urgentNow, overdueRows] = await Promise.all([
     db.select({ status: visits.status, total: count() }).from(visits).where(and(live, inArray(visits.status, ['waiting', 'in_triage', 'with_clinician']))).groupBy(visits.status),
     db
       .select({ total: count(), seen: sql<number>`count(*) filter (where ${visits.status} = 'completed')`.mapWith(Number), emergencies: sql<number>`count(*) filter (where ${visits.priority} = 'emergency')`.mapWith(Number) })
@@ -71,6 +75,14 @@ export async function getDashboardStats(schoolId: number, timeZone: string): Pro
       .select({ minutes: sql<string | null>`avg(extract(epoch from (${visits.calledAt} - ${visits.arrivedAt})) / 60)` })
       .from(visits)
       .where(and(live, sql`${visits.calledAt} is not null`, since(from30), lte(visits.calledAt, sql`now()`), gte(visits.calledAt, visits.arrivedAt))),
+    db
+      .select({
+        emergencies: sql<number>`count(*) filter (where ${visits.priority} = 'emergency')`.mapWith(Number),
+        longWaiting: sql<number>`count(*) filter (where ${visits.status} = 'waiting' and ${visits.arrivedAt} < now() - interval '30 minutes')`.mapWith(Number),
+      })
+      .from(visits)
+      .where(and(live, inArray(visits.status, ['waiting', 'in_triage', 'with_clinician']))),
+    db.select({ total: count() }).from(visits).where(and(live, sql`${visits.followUpDate} is not null and ${visits.followUpDoneAt} is null and ${visits.followUpDate} < ${today}::date`)),
   ]);
 
   const byDay = new Map(perDay.map((r) => [r.day, r.total]));
@@ -91,6 +103,9 @@ export async function getDashboardStats(schoolId: number, timeZone: string): Pro
     arrivedToday: today1[0]?.total ?? 0,
     emergenciesToday: today1[0]?.emergencies ?? 0,
     followUpsDue: followUps[0]?.total ?? 0,
+    followUpsOverdue: overdueRows[0]?.total ?? 0,
+    emergenciesOpen: urgentNow[0]?.emergencies ?? 0,
+    longWaiting: urgentNow[0]?.longWaiting ?? 0,
     patientsTotal: patientsTotal[0]?.total ?? 0,
     daily,
     previousTotal,

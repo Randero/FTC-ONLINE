@@ -2,6 +2,7 @@
 
 import { and, eq, isNull } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
+import { recordAudit } from '@/lib/audit';
 import { requireSession } from '@/lib/auth/session';
 import { getBranding } from '@/lib/branding';
 import { db } from '@/lib/db';
@@ -58,6 +59,7 @@ export async function savePreferences(_previous: NotifyFormState, form: FormData
     updatedAt: now.toISOString(),
   };
   await db.insert(notificationPreferences).values({ userId: session.user.id, ...values }).onConflictDoUpdate({ target: notificationPreferences.userId, set: values });
+  await recordAudit({ event: 'update', schoolId: session.user.schoolId, userId: session.user.id, userName: session.user.name, type: 'notification_preferences', id: session.user.id, description: 'Changed own alert settings' });
   revalidatePath('/account/notifications');
   return { saved: 'Your alert settings are saved.' };
 }
@@ -90,6 +92,7 @@ export async function sendMessage(_previous: NotifyFormState, form: FormData): P
     emailText: `${session.user.name} wrote:\n\n${d.body}`,
     organisation: brand.organisationName,
   });
+  await recordAudit({ event: 'create', schoolId: session.user.schoolId, userId: session.user.id, userName: session.user.name, type: 'notifications', description: `Sent a message "${d.subject}" to ${recipients.length} colleague(s)${d.urgent ? ' (urgent)' : ''}` });
   revalidatePath('/notifications');
   return { saved: `Sent to ${recipients.length} ${recipients.length === 1 ? 'colleague' : 'colleagues'}.` };
 }

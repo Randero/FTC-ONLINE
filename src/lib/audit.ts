@@ -2,20 +2,9 @@ import 'server-only';
 import { headers } from 'next/headers';
 import { db } from '@/lib/db';
 import { auditLogs } from '@/lib/db/schema';
+import type { AuditEvent } from '@/lib/domain/audit/rules';
 
-export type AuditEvent =
-  | 'login'
-  | 'login_failed'
-  | 'logout'
-  | 'view'
-  | 'create'
-  | 'update'
-  | 'delete'
-  | 'print'
-  | 'export'
-  | 'restore'
-  | 'backup'
-  | 'permission';
+export type { AuditEvent };
 
 export interface AuditInput {
   event: AuditEvent;

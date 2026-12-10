@@ -64,7 +64,7 @@ suite('laboratory data layer', () => {
   });
 
   it('counts by status', async () => {
-    expect(await labCounts(schoolId)).toEqual({ open: 2, completed: 1, cancelled: 1 });
+    expect(await labCounts(schoolId)).toEqual({ open: 2, urgentOpen: 1, completed: 1, cancelled: 1 });
   });
 
   it('opens one request with its tests, and not a withdrawn or foreign one', async () => {

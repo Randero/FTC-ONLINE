@@ -132,7 +132,10 @@ describe('pages that exist', () => {
     const shown = onlyBuilt(menuFor(new Set(PERMISSION_KEYS), school));
     const hrefs = shown.flatMap((e) => ('children' in e ? e.children.map((c) => c.href) : [e.href]));
     expect(hrefs).toContain('/patients');
-    expect(hrefs).not.toContain('/pharmacy/stock');
-    expect(shown.find((e) => e.label === 'Pharmacy')).toBeUndefined();
+    expect(hrefs).toContain('/pharmacy/stock');
+    // a module that is not rebuilt yet shows no links and no empty group
+    expect(hrefs).not.toContain('/pharmacy/stock-take');
+    const none = onlyBuilt(menuFor(new Set(PERMISSION_KEYS), school), new Set(['/patients']));
+    expect(none.map((e) => e.label)).toEqual(['Patients']);
   });
 });

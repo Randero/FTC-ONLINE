@@ -68,6 +68,7 @@ export const MENU: readonly MenuEntry[] = [
       { label: 'Stock overview', href: '/pharmacy/stock', perm: ['pharmacy.view'] },
       { label: 'Batches and expiry', href: '/pharmacy/batches', perm: ['pharmacy.view'] },
       { label: 'Receive stock', href: '/pharmacy/receive', perm: ['pharmacy.receive'] },
+      { label: 'Receipts', href: '/pharmacy/receipts', perm: ['pharmacy.view'] },
       { label: 'Stock movements', href: '/pharmacy/movements', perm: ['pharmacy.view'] },
       { label: 'Stock-take', href: '/pharmacy/stock-take', perm: ['pharmacy.stocktake'] },
       { label: 'Requisitions', href: '/pharmacy/requisitions', perm: ['pharmacy.requisitions', 'pharmacy.approve'] },
@@ -178,6 +179,16 @@ export const BUILT_HREFS: ReadonlySet<string> = new Set([
   '/patients/new',
   '/admin/settings',
   '/admin/master-lists',
+  '/admin/audit',
+  '/admin/staff',
+  '/admin/roles',
+  '/pharmacy/dispensing',
+  '/pharmacy/stock',
+  '/pharmacy/batches',
+  '/pharmacy/receive',
+  '/pharmacy/receipts',
+  '/pharmacy/movements',
+  '/pharmacy/suppliers',
 ]);
 
 /** Keeps only the menu links whose page exists, and drops groups left empty. */

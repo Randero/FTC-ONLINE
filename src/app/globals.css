@@ -229,3 +229,12 @@ body {
     @apply px-4 py-3 align-middle text-ink;
   }
 }
+
+/* The text cursor (I-beam and blinking caret) belongs only to places you can type. Everything else keeps the arrow, and clickable things the hand. */
+html, body { cursor: default; caret-color: transparent; }
+input:not([type='checkbox'], [type='radio'], [type='button'], [type='submit'], [type='reset'], [type='range'], [type='color'], [type='file'], [type='date'], [type='time']),
+textarea, [contenteditable='true'] { cursor: text; caret-color: auto; }
+input[type='date'], input[type='time'], select { cursor: pointer; }
+a[href], button:not(:disabled), summary, label[for], [role='button'], input[type='checkbox'], input[type='radio'], input[type='submit'], input[type='file'] { cursor: pointer; }
+button:disabled, input:disabled, select:disabled, textarea:disabled { cursor: not-allowed; }
+nav, header, th, button, label { user-select: none; -webkit-user-select: none; }

@@ -1,4 +1,5 @@
 import { LogOut } from 'lucide-react';
+import Link from 'next/link';
 import { BrandMark } from '@/components/brand-mark';
 import { MobileNav } from '@/components/mobile-nav';
 import { NotificationBell } from '@/components/notification-bell';
@@ -53,10 +54,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <div className="ml-auto flex items-center gap-2">
             <NotificationBell unread={bell.unread} urgentUnread={bell.urgentUnread} items={bellItems} />
             <ThemeToggle />
-            <div className="hidden text-right sm:block">
+            <Link href="/account" title="My account and activity" className="hidden rounded-lg px-2 py-1 text-right transition hover:bg-white/15 sm:block">
               <p className="text-sm font-medium leading-tight">{session.user.name}</p>
               <p className="text-xs text-white/75">{session.role?.name ?? 'No role'}</p>
-            </div>
+            </Link>
             <form action={signOut}>
               <button
                 type="submit"

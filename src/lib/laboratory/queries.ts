@@ -93,10 +93,20 @@ export async function listLabRequests(schoolId: number, opts: { filter: LabFilte
   return { rows: out, total: n, pageCount: Math.max(1, Math.ceil(n / LAB_PAGE_SIZE)) };
 }
 
-export async function labCounts(schoolId: number): Promise<{ open: number; completed: number; cancelled: number }> {
-  const rows = await db.select({ status: labRequests.status, n: count() }).from(labRequests).where(and(eq(labRequests.schoolId, schoolId), isNull(labRequests.deletedAt))).groupBy(labRequests.status);
-  const by = new Map(rows.map((r) => [r.status, r.n]));
-  return { open: (by.get('requested') ?? 0) + (by.get('collected') ?? 0), completed: by.get('completed') ?? 0, cancelled: by.get('cancelled') ?? 0 };
+export async function labCounts(schoolId: number): Promise<{ open: number; completed: number; cancelled: number; urgentOpen: number }> {
+  const rows = await db
+    .select({ status: labRequests.status, n: count(), urgent: sql<number>`count(*) filter (where ${labRequests.priority} = 'urgent')`.mapWith(Number) })
+    .from(labRequests)
+    .where(and(eq(labRequests.schoolId, schoolId), isNull(labRequests.deletedAt)))
+    .groupBy(labRequests.status);
+  const by = new Map(rows.map((r) => [r.status, r]));
+  const open = ['requested', 'collected'].map((s) => by.get(s));
+  return {
+    open: open.reduce((n, r) => n + (r?.n ?? 0), 0),
+    urgentOpen: open.reduce((n, r) => n + (r?.urgent ?? 0), 0),
+    completed: by.get('completed')?.n ?? 0,
+    cancelled: by.get('cancelled')?.n ?? 0,
+  };
 }
 
 export async function getLabRequest(schoolId: number, id: number, terms: Terms) {

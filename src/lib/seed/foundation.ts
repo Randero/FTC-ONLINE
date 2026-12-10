@@ -180,6 +180,23 @@ export async function seedFoundation(db: Db, options: FoundationOptions = {}): P
       list.map((t) => ({ schoolId, name: t.name, category: t.category, specimen: t.specimen, resultType: t.result_type, unit: t.unit, options: t.options, refLow: t.ref_low === null ? null : String(t.ref_low), refHigh: t.ref_high === null ? null : String(t.ref_high), refText: t.ref_text })),
     );
   }
+  // the starter pharmacy catalogue (drugs, consumables) and the standard dosing templates; the seed file points at items by position
+  const [anyItem] = await db.select({ id: schema.items.id }).from(schema.items).where(eq(schema.items.schoolId, schoolId)).limit(1);
+  if (!anyItem) {
+    type ItemSeed = { type: string; generic_name: string; brand_name: string | null; form: string | null; strength: string | null; unit: string; category: string | null; drug_class: string | null; strength_mg: number | null; max_single_mg_per_kg: number | null; max_daily_mg_per_kg: number | null; reorder_level: number; track_expiry: number; unit_cost: number; shelf_location: string | null; is_active: number };
+    const list = readSeed<ItemSeed[]>('items.json');
+    const dec = (n: number | null) => (n === null ? null : String(n));
+    const inserted = await db
+      .insert(schema.items)
+      .values(list.map((i) => ({ schoolId, type: i.type, genericName: i.generic_name, brandName: i.brand_name, form: i.form, strength: i.strength, unit: i.unit, category: i.category, drugClass: i.drug_class, strengthMg: dec(i.strength_mg), maxSingleMgPerKg: dec(i.max_single_mg_per_kg), maxDailyMgPerKg: dec(i.max_daily_mg_per_kg), reorderLevel: String(i.reorder_level), trackExpiry: !!i.track_expiry, unitCost: String(i.unit_cost), shelfLocation: i.shelf_location, isActive: !!i.is_active })))
+      .returning({ id: schema.items.id });
+    const templates = readSeed<{ name: string; condition_name: string | null; item_id: number; weight_min_kg: number | null; weight_max_kg: number | null; dose_qty: number; frequency: string; doses_per_day: number; route: string; duration_days: number; instructions: string | null; is_active: number }[]>('dosing_templates.json');
+    const rows = templates.flatMap((t) => {
+      const itemId = inserted[t.item_id - 1]?.id;
+      return itemId ? [{ schoolId, name: t.name, conditionName: t.condition_name, itemId, weightMinKg: dec(t.weight_min_kg), weightMaxKg: dec(t.weight_max_kg), doseQty: String(t.dose_qty), frequency: t.frequency, dosesPerDay: t.doses_per_day, route: t.route, durationDays: t.duration_days, instructions: t.instructions, isActive: !!t.is_active }] : [];
+    });
+    if (rows.length) await db.insert(schema.dosingTemplates).values(rows);
+  }
   const [anyRange] = await db.select({ id: schema.normalRanges.id }).from(schema.normalRanges).where(eq(schema.normalRanges.schoolId, schoolId)).limit(1);
   if (!anyRange) {
     const list = readSeed<{ parameter: string; age_min: number; age_max: number; min_value: number | null; max_value: number | null }[]>('normal_ranges.json');
