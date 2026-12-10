@@ -30,6 +30,10 @@
   --color-surface-2: var(--surface-2);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-line: var(--sidebar-line);
+  --color-nav-active: var(--nav-active);
+  --color-nav-hover: var(--nav-hover);
   --color-ink: var(--text);
   --color-muted: var(--muted);
   --color-subtle: var(--subtle);
@@ -52,35 +56,46 @@
 }
 
 :root {
-  --page: #f5f7fb;
-  --surface: #ffffff;
-  --surface-2: #f8fafc;
-  --line: #e2e8f0;
-  --line-strong: #cbd5e1;
-  --text: #1e293b;
-  --muted: #64748b;
-  --subtle: #94a3b8;
+  /* a softened white: the page is a cool grey-blue, cards a slightly dimmed white, never pure #fff */
+  --page: #e6ecf4;
+  --surface: #f5f8fc;
+  --surface-2: #ebf0f7;
+  --line: #d3dce9;
+  --line-strong: #b8c5d8;
+  --text: #1b2a41;
+  --muted: #55657d;
+  --subtle: #7d8da5;
 
-  --brand-50: #eef6ff;
-  --brand-100: #d9eaff;
-  --brand-200: #b9d7ff;
-  --brand-text: #1f65bd;
+  /* side bar: a very faint blue wash; the open item gets a darker, see-through blue */
+  --sidebar: #dde8f6;
+  --sidebar-line: #c6d6ea;
+  --nav-active: rgb(31 101 189 / 0.17);
+  --nav-hover: rgb(31 101 189 / 0.08);
+
+  /* top bar: a sky-blue gradient */
+  --header-from: #2f7fd8;
+  --header-to: #4fb0f2;
+
+  --brand-50: #e3eefc;
+  --brand-100: #cfe2fa;
+  --brand-200: #adcdf5;
+  --brand-text: #1a5aaa;
 
   --success: #047857;
-  --success-soft: #ecfdf5;
+  --success-soft: #dff3ea;
   --warning: #b45309;
-  --warning-soft: #fffbeb;
+  --warning-soft: #fbf0d4;
   --danger: #b91c1c;
-  --danger-soft: #fef2f2;
+  --danger-soft: #f9e0e0;
   --info: #0369a1;
-  --info-soft: #f0f9ff;
+  --info-soft: #dcedf8;
   --violet: #6d28d9;
-  --violet-soft: #f5f3ff;
+  --violet-soft: #e9e4f8;
 
   --shadow-card-v: 0 0 0 1px rgb(15 23 42 / 0.045), 0 1px 2px rgb(15 23 42 / 0.04), 0 6px 20px -6px rgb(15 23 42 / 0.07);
   --shadow-pop-v: 0 12px 44px rgb(15 23 42 / 0.16);
 
-  --chart-grid: #e8edf3;
+  --chart-grid: #d9e1ec;
   --chart-text: #64748b;
   --chart-blue: #2a78d6;
   --chart-teal: #0d9488;
@@ -95,6 +110,12 @@
   --page: #0a1120;
   --surface: #111b2e;
   --surface-2: #172338;
+  --sidebar: #0d1730;
+  --sidebar-line: #1d2c48;
+  --nav-active: rgb(79 147 238 / 0.24);
+  --nav-hover: rgb(79 147 238 / 0.1);
+  --header-from: #12315e;
+  --header-to: #1d5fae;
   --line: #26364f;
   --line-strong: #34476a;
   --text: #dde4ee;
@@ -138,6 +159,8 @@ body {
 
 body {
   background: var(--page);
+  background-image: radial-gradient(60rem 28rem at 85% -8%, rgb(79 176 242 / 0.14), transparent 70%);
+  background-attachment: fixed;
   color: var(--text);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -170,6 +193,18 @@ body {
 
 /* ------------------------------------------------------------------ components */
 @layer components {
+  .topbar {
+    background: linear-gradient(100deg, var(--header-from), var(--header-to));
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.18) inset, 0 6px 18px -10px rgb(20 80 170 / 0.55);
+  }
+  .glass {
+    background: rgb(255 255 255 / 0.1);
+    border: 1px solid rgb(255 255 255 / 0.28);
+    box-shadow: 0 24px 60px -20px rgb(4 20 60 / 0.55), 0 1px 0 rgb(255 255 255 / 0.35) inset;
+    backdrop-filter: blur(22px) saturate(1.5);
+    -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  }
+
   .card {
     @apply rounded-[var(--radius-card)] bg-surface shadow-card;
   }

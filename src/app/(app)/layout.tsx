@@ -1,18 +1,25 @@
 import { LogOut } from 'lucide-react';
 import { BrandMark } from '@/components/brand-mark';
+import { NotificationBell } from '@/components/notification-bell';
 import { TermsProvider } from '@/components/terms-provider';
 import { SidebarNav } from '@/components/sidebar-nav';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { requireSession } from '@/lib/auth/session';
 import { getBranding } from '@/lib/branding';
-import { menuFor } from '@/lib/menu';
+import { env } from '@/lib/env';
+import { menuFor, onlyBuilt } from '@/lib/menu';
+import { getBell } from '@/lib/notifications/queries';
+import { formatDateTime } from '@/lib/time';
 import { signOut } from '../(auth)/login/actions';
 
 export const dynamic = 'force-dynamic';
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const [session, brand] = await Promise.all([requireSession(), getBranding()]);
-  const entries = menuFor(session.permissions, brand.terms);
+  const entries = onlyBuilt(menuFor(session.permissions, brand.terms));
+  const bell = await getBell(session.user.id).catch(() => ({ unread: 0, urgentUnread: 0, latest: [] }));
+  const tz = env().CLINIC_TIMEZONE;
+  const bellItems = bell.latest.map((a) => ({ id: a.id, title: a.title, body: a.body, href: a.href, read: a.read, urgent: a.priority === 'urgent', when: formatDateTime(a.createdAt, tz), sender: a.sender }));
 
   return (
     <TermsProvider vocabulary={brand.terms.vocab}>
@@ -20,7 +27,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-brand-600 focus:px-3 focus:py-2 focus:text-white">
         Skip to content
       </a>
-      <aside className="hidden border-r border-line bg-surface lg:block">
+      <aside className="hidden border-r border-sidebar-line bg-sidebar lg:block">
         <div className="sticky top-0 flex h-dvh flex-col">
           <div className="flex items-center gap-3 px-5 py-5">
             <BrandMark className="h-10 w-10 shrink-0" title={brand.systemName} />
@@ -36,23 +43,24 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       </aside>
 
       <div className="flex min-w-0 flex-col">
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-line bg-surface/90 px-4 backdrop-blur sm:px-6">
+        <header className="topbar sticky top-0 z-20 flex h-14 items-center justify-between gap-3 px-4 text-white sm:px-6">
           <div className="flex items-center gap-2 lg:hidden">
             <BrandMark className="h-8 w-8" title={brand.systemName} />
-            <span className="font-display text-sm font-semibold">{brand.systemName}</span>
+            <span className="font-display text-sm font-semibold text-white">{brand.systemName}</span>
           </div>
           <div className="ml-auto flex items-center gap-2">
+            <NotificationBell unread={bell.unread} urgentUnread={bell.urgentUnread} items={bellItems} />
             <ThemeToggle />
             <div className="hidden text-right sm:block">
               <p className="text-sm font-medium leading-tight">{session.user.name}</p>
-              <p className="text-xs text-muted">{session.role?.name ?? 'No role'}</p>
+              <p className="text-xs text-white/75">{session.role?.name ?? 'No role'}</p>
             </div>
             <form action={signOut}>
               <button
                 type="submit"
                 aria-label="Sign out"
                 title="Sign out"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-muted transition hover:bg-danger-soft hover:text-danger focus-visible:outline-2 focus-visible:outline-brand-400"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-white/85 transition hover:bg-white/15 hover:text-white focus-visible:outline-2 focus-visible:outline-white"
               >
                 <LogOut className="h-[18px] w-[18px]" aria-hidden="true" />
               </button>

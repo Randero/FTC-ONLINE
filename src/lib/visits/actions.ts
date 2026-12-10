@@ -2,6 +2,7 @@
 
 import { and, eq, inArray, isNull } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
+import { alertEmergency } from './alerts';
 import { redirect } from 'next/navigation';
 import { recordAudit } from '@/lib/audit';
 import { can, requirePermission, type StaffSession } from '@/lib/auth/session';
@@ -107,6 +108,17 @@ export async function signInPatient(_previous: VisitFormState, form: FormData): 
   if (term) {
     const rows = await db.select({ id: visits.id }).from(visits).where(and(eq(visits.schoolId, schoolId), eq(visits.patientId, patient.id), eq(visits.termId, term.id), isNull(visits.deletedAt)));
     if (isFrequentVisitor(rows.length, settings.frequent_visit_threshold)) frequent = `&frequent=${rows.length}`;
+  }
+
+  if (d.priority === 'emergency') {
+    await alertEmergency({
+      schoolId,
+      visitId: created.id,
+      patientId: patient.id,
+      patientName: d.restrictedCategory ? undefined : fullName(patient),
+      complaint: d.restrictedCategory ? 'details restricted' : d.complaint,
+      senderId: session.user.id,
+    });
   }
 
   revalidatePath('/clinic/queue');

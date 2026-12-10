@@ -14,9 +14,9 @@ suite('database lockdown', () => {
     await sql?.end();
   });
 
-  it('has the 71 clinic tables', async () => {
+  it('has the 73 clinic tables', async () => {
     const [row] = await sql`select count(*)::int as n from information_schema.tables where table_schema = 'public' and table_type = 'BASE TABLE'`;
-    expect(row?.n).toBe(71);
+    expect(row?.n).toBe(73);
   });
 
   it('stamps created_at and updated_at on every row saved without them', async () => {

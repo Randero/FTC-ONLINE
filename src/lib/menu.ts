@@ -159,3 +159,33 @@ export function menuFor(held: ReadonlySet<string>, terms: Terms): MenuEntry[] {
   }
   return out;
 }
+
+/**
+ * The pages that exist so far. MENU lists the whole system as it will be; the sidebar shows only links that lead somewhere,
+ * so nobody lands on a missing page. Add a link here in the same change that adds its page
+ * (tests/unit/menu.test.ts checks that every link listed here has a page).
+ */
+export const BUILT_HREFS: ReadonlySet<string> = new Set([
+  '/dashboard',
+  '/clinic/queue',
+  '/clinic/visits/new',
+  '/clinic/visits',
+  '/patients',
+  '/patients/new',
+  '/admin/settings',
+  '/admin/master-lists',
+]);
+
+/** Keeps only the menu links whose page exists, and drops groups left empty. */
+export function onlyBuilt(entries: readonly MenuEntry[], built: ReadonlySet<string> = BUILT_HREFS): MenuEntry[] {
+  const out: MenuEntry[] = [];
+  for (const entry of entries) {
+    if ('children' in entry) {
+      const children = entry.children.filter((c) => built.has(c.href));
+      if (children.length) out.push({ ...entry, children });
+    } else if (built.has(entry.href)) {
+      out.push(entry);
+    }
+  }
+  return out;
+}

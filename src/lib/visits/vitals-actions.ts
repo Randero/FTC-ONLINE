@@ -3,6 +3,7 @@
 import { and, eq, isNull } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
+import { alertReadyForClinician } from './alerts';
 import { recordAudit } from '@/lib/audit';
 import { requirePermission } from '@/lib/auth/session';
 import { db } from '@/lib/db';
@@ -99,6 +100,17 @@ export async function recordVitals(visitId: number, _previous: VitalsFormState, 
     patientId: row.patient.id,
     description: `Recorded vital signs for ${fullName(row.patient)} (${row.visit.visitNo})${critical ? ' - critical reading' : Object.keys(flags).length ? ' - outside normal range' : ''}`,
   });
+  if (row.visit.status === 'waiting' || row.visit.status === 'in_triage') {
+    await alertReadyForClinician({
+      schoolId,
+      visitId,
+      patientId: row.patient.id,
+      patientName: row.visit.restrictedCategory ? undefined : fullName(row.patient),
+      complaint: row.visit.restrictedCategory ? 'details restricted' : row.visit.complaint,
+      senderId: session.user.id,
+      critical,
+    });
+  }
   revalidatePath('/clinic/queue');
   redirect(`/clinic/visits/${visitId}?vitals=${critical ? 'critical' : Object.keys(flags).length ? 'flagged' : 'ok'}#triage`);
 }

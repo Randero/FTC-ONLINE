@@ -119,3 +119,20 @@ describe('default roles', () => {
     expect(new Set(DEFAULT_ROLES.map((r) => r.slug)).size).toBe(9);
   });
 });
+
+describe('pages that exist', () => {
+  it('has a page for every link the sidebar shows', async () => {
+    const { existsSync } = await import('node:fs');
+    const { BUILT_HREFS } = await import('@/lib/menu');
+    for (const href of BUILT_HREFS) expect(existsSync(`src/app/(app)${href}/page.tsx`), href).toBe(true);
+  });
+
+  it('hides links to pages that do not exist yet, and groups left empty', async () => {
+    const { onlyBuilt } = await import('@/lib/menu');
+    const shown = onlyBuilt(menuFor(new Set(PERMISSION_KEYS), school));
+    const hrefs = shown.flatMap((e) => ('children' in e ? e.children.map((c) => c.href) : [e.href]));
+    expect(hrefs).toContain('/patients');
+    expect(hrefs).not.toContain('/pharmacy/stock');
+    expect(shown.find((e) => e.label === 'Pharmacy')).toBeUndefined();
+  });
+});
