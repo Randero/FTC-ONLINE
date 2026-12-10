@@ -19,6 +19,14 @@ suite('database lockdown', () => {
     expect(row?.n).toBe(71);
   });
 
+  it('stamps created_at and updated_at on every row saved without them', async () => {
+    const rows = await sql`
+      select c.table_name, c.column_name from information_schema.columns c
+      join information_schema.tables t on t.table_schema = c.table_schema and t.table_name = c.table_name and t.table_type = 'BASE TABLE'
+      where c.table_schema = 'public' and c.column_name in ('created_at', 'updated_at') and c.data_type like 'timestamp%' and c.column_default is null`;
+    expect(rows.map((r) => `${r.table_name}.${r.column_name}`)).toEqual([]);
+  });
+
   it('has row level security on every table', async () => {
     const rows = await sql`select relname from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relkind = 'r' and not c.relrowsecurity`;
     expect(rows.map((r) => r.relname)).toEqual([]);
