@@ -1,6 +1,7 @@
 'use client';
 
 import { useActionState } from 'react';
+import { useKeptForm } from '@/lib/use-kept-form';
 import { Button } from '@/components/ui/button';
 import { inputClass } from '@/components/ui/field';
 import { KIND_INFO, MUTE_CHOICES, MUTE_LABELS, NOTIFICATION_KINDS, type Preferences } from '@/lib/domain/notifications/rules';
@@ -25,13 +26,13 @@ function Note({ state }: { state: NotifyFormState }) {
 
 export function PreferencesForm({ prefs, mutedUntil, email, mailReady }: { prefs: Preferences; mutedUntil: string | null; email: string; mailReady: boolean }) {
   const terms = useTerms();
-  const [state, action, pending] = useActionState<NotifyFormState, FormData>(savePreferences, {});
+  const { state, pending, onSubmit } = useKeptForm<NotifyFormState>(savePreferences, {});
   const [test, testAction, testing] = useActionState<NotifyFormState, FormData>(sendTestEmail, {});
   const e = state.errors ?? {};
 
   return (
     <div className="space-y-6">
-      <form key={state.saved ?? 'form'} action={action} noValidate className="space-y-6">
+      <form onSubmit={onSubmit} noValidate className="space-y-6">
         <Note state={state} />
 
         <Card title="Pause alerts" intro="Going off duty or in a procedure? Mute email for a while. The bell still collects everything, silently.">

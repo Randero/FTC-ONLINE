@@ -173,6 +173,13 @@ export async function seedFoundation(db: Db, options: FoundationOptions = {}): P
     const list = readSeed<{ code: string | null; name: string; category: string | null; is_common: number; is_active: number }[]>('diagnoses.json');
     await db.insert(schema.diagnoses).values(list.map((d) => ({ schoolId, code: d.code, name: d.name, category: d.category, isCommon: !!d.is_common, isActive: !!d.is_active })));
   }
+  const [anyLabTest] = await db.select({ id: schema.labTests.id }).from(schema.labTests).where(eq(schema.labTests.schoolId, schoolId)).limit(1);
+  if (!anyLabTest) {
+    const list = readSeed<{ name: string; category: string; specimen: string | null; result_type: string; unit: string | null; ref_low: number | null; ref_high: number | null; options: string | null; ref_text: string | null }[]>('lab_tests.json');
+    await db.insert(schema.labTests).values(
+      list.map((t) => ({ schoolId, name: t.name, category: t.category, specimen: t.specimen, resultType: t.result_type, unit: t.unit, options: t.options, refLow: t.ref_low === null ? null : String(t.ref_low), refHigh: t.ref_high === null ? null : String(t.ref_high), refText: t.ref_text })),
+    );
+  }
   const [anyRange] = await db.select({ id: schema.normalRanges.id }).from(schema.normalRanges).where(eq(schema.normalRanges.schoolId, schoolId)).limit(1);
   if (!anyRange) {
     const list = readSeed<{ parameter: string; age_min: number; age_max: number; min_value: number | null; max_value: number | null }[]>('normal_ranges.json');

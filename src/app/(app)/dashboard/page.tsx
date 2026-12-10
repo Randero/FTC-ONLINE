@@ -140,7 +140,7 @@ export default async function DashboardPage() {
             <Stat label="With clinician" value={stats.withClinician} hint="Being seen now" tone="violet" icon={Stethoscope} href="/clinic/queue" />
             <Stat label="Arrived today" value={stats.arrivedToday} hint={`${stats.seenToday} completed`} tone="brand" icon={Users} spark={spark} />
             <Stat label="Emergencies today" value={stats.emergenciesToday} hint={stats.emergenciesToday ? 'Signed in as emergency' : 'None so far'} tone="red" icon={Siren} href="/clinic/visits" />
-            <Stat label="Follow-ups due" value={stats.followUpsDue} hint="Due today or overdue" tone="sky" icon={CalendarClock} />
+            <Stat label="Follow-ups due" value={stats.followUpsDue} hint="Due today or overdue" tone="sky" icon={CalendarClock} href="/clinic/follow-ups?show=overdue" />
             <Stat label={`${terms.t('{Persons}')} on register`} value={stats.patientsTotal} hint={stats.avgWaitMinutes === null ? 'Active records' : `Average wait ${stats.avgWaitMinutes} min`} tone="green" icon={Users} href="/patients" />
           </div>
 

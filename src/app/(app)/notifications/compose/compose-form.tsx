@@ -1,6 +1,7 @@
 'use client';
 
-import { useActionState, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
+import { useKeptForm } from '@/lib/use-kept-form';
 import { Button } from '@/components/ui/button';
 import { Field, inputClass } from '@/components/ui/field';
 import { sendMessage, type NotifyFormState } from '@/lib/notifications/actions';
@@ -13,7 +14,7 @@ interface Colleague {
 }
 
 export function ComposeForm({ colleagues, mailReady }: { colleagues: Colleague[]; mailReady: boolean }) {
-  const [state, action, pending] = useActionState<NotifyFormState, FormData>(sendMessage, {});
+  const { state, pending, onSubmit } = useKeptForm<NotifyFormState>(sendMessage, {});
   const [picked, setPicked] = useState<Set<number>>(new Set());
   const [find, setFind] = useState('');
   const shown = useMemo(() => colleagues.filter((c) => `${c.name} ${c.role ?? ''} ${c.jobTitle ?? ''}`.toLowerCase().includes(find.trim().toLowerCase())), [colleagues, find]);
@@ -22,7 +23,7 @@ export function ComposeForm({ colleagues, mailReady }: { colleagues: Colleague[]
   return (
     <form
       key={state.saved ?? 'draft'}
-      action={action}
+      onSubmit={onSubmit}
       noValidate
       className="space-y-5 rounded-card bg-surface p-5 shadow-card"
     >

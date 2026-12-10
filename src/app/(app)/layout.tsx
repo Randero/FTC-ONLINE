@@ -1,5 +1,6 @@
 import { LogOut } from 'lucide-react';
 import { BrandMark } from '@/components/brand-mark';
+import { MobileNav } from '@/components/mobile-nav';
 import { NotificationBell } from '@/components/notification-bell';
 import { TermsProvider } from '@/components/terms-provider';
 import { SidebarNav } from '@/components/sidebar-nav';
@@ -23,11 +24,11 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   return (
     <TermsProvider vocabulary={brand.terms.vocab}>
-    <div className="min-h-dvh bg-page text-ink lg:grid lg:grid-cols-[17rem_1fr]">
+    <div className="min-h-dvh bg-page text-ink lg:grid lg:grid-cols-[17rem_1fr] print:block print:bg-white">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-brand-600 focus:px-3 focus:py-2 focus:text-white">
         Skip to content
       </a>
-      <aside className="hidden border-r border-sidebar-line bg-sidebar lg:block">
+      <aside className="hidden print:hidden border-r border-sidebar-line bg-sidebar lg:block">
         <div className="sticky top-0 flex h-dvh flex-col">
           <div className="flex items-center gap-3 px-5 py-5">
             <BrandMark className="h-10 w-10 shrink-0" title={brand.systemName} />
@@ -43,8 +44,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       </aside>
 
       <div className="flex min-w-0 flex-col">
-        <header className="topbar sticky top-0 z-20 flex h-14 items-center justify-between gap-3 px-4 text-white sm:px-6">
+        <header className="topbar print:hidden sticky top-0 z-20 flex h-14 items-center justify-between gap-3 px-4 text-white sm:px-6">
           <div className="flex items-center gap-2 lg:hidden">
+            <MobileNav entries={entries} title={brand.systemName} subtitle={brand.organisationName} logo={<BrandMark className="h-10 w-10 shrink-0" title={brand.systemName} />} />
             <BrandMark className="h-8 w-8" title={brand.systemName} />
             <span className="font-display text-sm font-semibold text-white">{brand.systemName}</span>
           </div>
@@ -67,10 +69,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             </form>
           </div>
         </header>
-        <main id="main" className="flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <main id="main" className="flex-1 px-4 py-6 sm:px-6 lg:px-8 print:p-0">
           {children}
         </main>
-        <footer className="border-t border-line px-6 py-3 text-xs text-subtle">{brand.confidentialityNotice}</footer>
+        <footer className="border-t border-line px-6 py-3 text-xs text-subtle print:hidden">{brand.confidentialityNotice}</footer>
       </div>
     </div>
     </TermsProvider>

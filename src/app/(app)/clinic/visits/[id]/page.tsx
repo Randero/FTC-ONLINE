@@ -19,6 +19,11 @@ import { getNormalRanges, listVisitVitals } from '@/lib/visits/vitals';
 import { recordVitals } from '@/lib/visits/vitals-actions';
 import { ConsultationSections } from './consultation-sections';
 import { VitalsForm } from './vitals-form';
+import { ExcuseSlipForm } from './excuse-slip-form';
+import { issueExcuseSlip } from '@/lib/excuse-slips/actions';
+import { slipsForVisit } from '@/lib/excuse-slips/queries';
+import { labForVisit } from '@/lib/laboratory/queries';
+import { LAB_STATUSES } from '@/lib/domain/laboratory/rules';
 
 export const metadata: Metadata = { title: 'Visit' };
 
@@ -62,6 +67,10 @@ export default async function VisitPage({ params, searchParams }: { params: Prom
   const [readings, ranges] = await Promise.all([listVisitVitals(session.user.schoolId, visit.id), getNormalRanges(session.user.schoolId)]);
   const medical = can(session, 'patients.medical');
   const [consultation, diagnosisChoices] = medical ? await Promise.all([getConsultation(session.user.schoolId, visit.id), listDiagnosisChoices(session.user.schoolId)]) : [null, []];
+  const showSlips = can(session, 'visits.outcome') && terms.features.excuseSlips && visit.status !== 'cancelled';
+  const issuedSlips = showSlips ? await slipsForVisit(session.user.schoolId, visit.id) : [];
+  const showLab = can(session, 'lab.request') && terms.features.laboratory && visit.status !== 'cancelled';
+  const labRequestsHere = can(session, 'lab.view') && terms.features.laboratory ? await labForVisit(session.user.schoolId, visit.id) : [];
   const age = ageDecimal(patient.dateOfBirth, todayIso());
   const cell = (r: (typeof readings)[number], key: string, value: number | string | null) => {
     const flag = r.flags[key];
@@ -175,6 +184,29 @@ export default async function VisitPage({ params, searchParams }: { params: Prom
           can={{ consult: can(session, 'visits.consult'), review: can(session, 'visits.review'), outcome: can(session, 'visits.outcome'), pregnancyTest: session.restrictedAccess.has('reproductive_health') }}
         />
       ) : null}
+
+      {showLab || labRequestsHere.length ? (
+        <section aria-labelledby="lab-title" className="rounded-card bg-surface p-5 shadow-card">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="lab-title" className="font-display text-base font-semibold">Laboratory</h2>
+            {showLab ? <Link href={`/laboratory/new?visit=${visit.id}`} className="text-sm font-semibold text-brand-text hover:underline">Order a test</Link> : null}
+          </div>
+          {labRequestsHere.length ? (
+            <ul className="mt-3 divide-y divide-line rounded-xl border border-line text-sm">
+              {labRequestsHere.map((r) => (
+                <li key={r.id} className="flex items-center justify-between gap-3 px-3 py-2">
+                  <span><span className="font-mono text-xs">{r.requestNo}</span>{r.priority === 'urgent' ? <span className="ml-2 font-semibold text-danger">Urgent</span> : null}</span>
+                  <span className="flex items-center gap-3"><span className="text-muted">{LAB_STATUSES[r.status as keyof typeof LAB_STATUSES] ?? r.status}</span><Link href={`/laboratory/${r.id}`} className="font-semibold text-brand-text hover:underline">Open</Link></span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-2 text-sm text-muted">No tests ordered for this visit.</p>
+          )}
+        </section>
+      ) : null}
+
+      {showSlips ? <ExcuseSlipForm action={issueExcuseSlip.bind(null, visit.id)} today={todayIso()} issued={issuedSlips} /> : null}
 
       {open ? (
         <section aria-labelledby="visit-actions" className="rounded-card border border-line p-5">

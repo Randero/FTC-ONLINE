@@ -8,12 +8,13 @@
  */
 import { z } from 'zod';
 
-export const NOTIFICATION_KINDS = ['emergency_visit', 'patient_ready', 'lab_result', 'follow_up_due', 'message', 'system'] as const;
+export const NOTIFICATION_KINDS = ['emergency_visit', 'patient_ready', 'lab_request', 'lab_result', 'follow_up_due', 'message', 'system'] as const;
 export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];
 
 export const KIND_INFO: Record<NotificationKind, { label: string; help: string }> = {
   emergency_visit: { label: 'Emergencies', help: 'A {person} signed in as an emergency.' },
   patient_ready: { label: 'Ready to be seen', help: 'Vital signs are done and the {person} is ready for a clinician.' },
+  lab_request: { label: 'Laboratory requests', help: 'A test has been ordered for the laboratory to run.' },
   lab_result: { label: 'Laboratory results', help: 'A test you asked for has a result.' },
   follow_up_due: { label: 'Follow-ups due', help: 'A follow-up you are responsible for is due.' },
   message: { label: 'Messages from colleagues', help: 'A message another member of staff sent you.' },

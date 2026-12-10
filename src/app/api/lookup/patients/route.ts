@@ -9,7 +9,7 @@ import { openVisitOf, searchPatientsForPicker } from '@/lib/visits/queries';
 export async function GET(request: NextRequest) {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: 'signed_out' }, { status: 401 });
-  if (!can(session, 'visits.create', 'patients.view')) return NextResponse.json({ error: 'forbidden' }, { status: 403 });
+  if (!can(session, 'visits.create', 'patients.view', 'lab.request')) return NextResponse.json({ error: 'forbidden' }, { status: 403 });
 
   const q = request.nextUrl.searchParams.get('q') ?? '';
   if (q.trim().length < 2) return NextResponse.json({ results: [] });
