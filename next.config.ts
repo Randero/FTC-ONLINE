@@ -37,6 +37,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  // the student import posts a spreadsheet of up to 3 MB through a server action
+  experimental: { serverActions: { bodySizeLimit: '4mb' } },
   // Tailwind CSS 4 compiles through its own Turbopack loader (set up by create-next-app)
   turbopack: {
     rules: {
