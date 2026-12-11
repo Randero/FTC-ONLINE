@@ -26,11 +26,11 @@ export default async function StatusPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display text-2xl font-semibold tracking-tight">Who is in the {terms.one('sickbay')}</h1>
+        <h1 className="font-display text-2xl font-semibold tracking-tight">Who is in the {terms.one('sickbay').toLowerCase()}</h1>
         <p className="mt-1 text-sm text-muted">{name ? `From ${name}. ` : ''}Only who is in and since when is shown, never why.</p>
       </div>
       <div className="rounded-card bg-surface shadow-card">
-        {rows.length === 0 ? <p className="px-5 py-12 text-center text-sm text-muted">No one from your list is in the {terms.one('sickbay')} now.</p> : (
+        {rows.length === 0 ? <p className="px-5 py-12 text-center text-sm text-muted">No one from your list is in the {terms.one('sickbay').toLowerCase()} now.</p> : (
           <ul className="divide-y divide-line">
             {rows.map((r) => (
               <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 px-5 py-4">

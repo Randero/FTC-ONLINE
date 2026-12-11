@@ -63,7 +63,7 @@ export function StaffForm({
     );
   }
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-4">
+    <form method="post" onSubmit={onSubmit} noValidate className="space-y-4">
       {state.message ? <p role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger">{state.message}</p> : null}
       <div className="grid gap-4 sm:grid-cols-2">
         <Field id="name" name="name" label="Full name" defaultValue={defaults.name} error={e.name} required maxLength={120} autoComplete="off" />

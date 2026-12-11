@@ -16,7 +16,7 @@ export function DispenseForm({ action, lines, allergyConfirm }: { action: Action
   const e = state.errors ?? {};
   // after a successful save the amounts are cleared (the page re-renders with what is left)
   return (
-    <form key={state.saved ?? 'form'} onSubmit={onSubmit} noValidate className="space-y-4">
+    <form method="post" key={state.saved ?? 'form'} onSubmit={onSubmit} noValidate className="space-y-4">
       {state.message ? <p role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger">{state.message}</p> : null}
       {state.saved ? <p role="status" className="rounded-xl bg-success-soft px-4 py-3 text-sm text-success">{state.saved}</p> : null}
       <ul className="divide-y divide-line rounded-card bg-surface shadow-card">
@@ -51,7 +51,7 @@ export function DispenseForm({ action, lines, allergyConfirm }: { action: Action
 export function CancelForm({ action }: { action: Action }) {
   const { state, pending, onSubmit } = useKeptForm<PharmacyFormState>(action, {});
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-wrap items-end gap-3">
+    <form method="post" onSubmit={onSubmit} noValidate className="flex flex-wrap items-end gap-3">
       <label className="min-w-60 flex-1 text-sm">
         <span className="mb-1 block text-xs font-medium text-muted">Cancel this prescription: why?</span>
         <input name="reason" maxLength={255} className={inputClass} aria-invalid={state.errors?.reason ? true : undefined} />

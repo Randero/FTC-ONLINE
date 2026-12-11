@@ -23,7 +23,7 @@ export function BatchActions({ batchNo, quarantined, canAdjust, adjust, quaranti
       </div>
       {note.saved || note.message ? <p role="status" className={`text-right text-xs ${note.message ? 'text-danger' : 'text-success'}`}>{note.message ?? note.saved}</p> : null}
       {open ? (
-        <form onSubmit={onSubmit} noValidate className="grid gap-2 rounded-xl border border-line bg-surface-2 p-3 text-left sm:grid-cols-2" aria-label={`Adjust batch ${batchNo}`}>
+        <form method="post" onSubmit={onSubmit} noValidate className="grid gap-2 rounded-xl border border-line bg-surface-2 p-3 text-left sm:grid-cols-2" aria-label={`Adjust batch ${batchNo}`}>
           <label className="text-xs text-muted">
             What happened
             <select name="type" defaultValue="damaged" className={`${inputClass} mt-1 h-9`}>

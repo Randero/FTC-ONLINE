@@ -30,7 +30,7 @@ export function ResultsForm({ action, canResult, items }: { action: (state: LabF
   const { state, pending, onSubmit } = useKeptForm<LabFormState>(action, {});
   const e = state.errors ?? {};
   return (
-    <form onSubmit={onSubmit} noValidate className="min-w-0 overflow-hidden rounded-card bg-surface shadow-card">
+    <form method="post" onSubmit={onSubmit} noValidate className="min-w-0 overflow-hidden rounded-card bg-surface shadow-card">
       {state.message ? <p role="alert" className="border-b border-line bg-danger-soft px-5 py-3 text-sm text-danger">{state.message}</p> : null}
       {state.saved ? <p role="status" className="border-b border-line bg-success-soft px-5 py-3 text-sm text-success">{state.saved}</p> : null}
       <ul className="divide-y divide-line">
@@ -94,7 +94,7 @@ export function ResultsForm({ action, canResult, items }: { action: (state: LabF
 export function CancelForm({ action }: { action: (state: LabFormState, form: FormData) => Promise<LabFormState> }) {
   const { state, pending, onSubmit } = useKeptForm<LabFormState>(action, {});
   return (
-    <form onSubmit={onSubmit} className="space-y-3 rounded-card bg-surface p-5 shadow-card">
+    <form method="post" onSubmit={onSubmit} className="space-y-3 rounded-card bg-surface p-5 shadow-card">
       <h2 className="font-display text-base font-semibold">Cancel this request</h2>
       {state.message ? <p role="alert" className="text-xs text-danger">{state.message}</p> : null}
       <div className="space-y-1.5">

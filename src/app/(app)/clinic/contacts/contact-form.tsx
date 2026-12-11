@@ -12,7 +12,7 @@ export function ContactForm({ action, prefill, guardians, nowLocal, one }: { act
   const e = state.errors ?? {};
   // after a saved contact the form starts empty again
   return (
-    <form key={state.saved ?? 'form'} onSubmit={onSubmit} noValidate className="space-y-4">
+    <form method="post" key={state.saved ?? 'form'} onSubmit={onSubmit} noValidate className="space-y-4">
       {state.message ? <p role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger">{state.message}</p> : null}
       {state.saved ? <p role="status" className="rounded-xl bg-success-soft px-4 py-3 text-sm text-success">{state.saved}</p> : null}
       <PatientPicker initial={prefill} error={e.patientId} />

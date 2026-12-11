@@ -14,7 +14,7 @@ vi.mock('next/navigation', () => ({
     throw new Error('NOT_FOUND');
   },
 }));
-vi.mock('@/lib/terminology', () => ({ getTerms: async () => ({ features: { sickBay: true } }) }));
+vi.mock('@/lib/terminology', () => ({ getTerms: async () => ({ features: { sickBay: true, referrals: true } }) }));
 
 const url = process.env.TEST_DATABASE_URL ? process.env.DATABASE_URL : undefined;
 const suite = url ? describe : describe.skip;
@@ -137,4 +137,33 @@ suite('sick bay actions and queries', () => {
     expect(board.handovers).toHaveLength(1);
     expect(board.handovers[0]).toMatchObject({ author: 'Nurse Joy', acknowledger: 'Nurse Joy', pendingTasks: 'Check Bayo at 3' });
   });
+
+  it('adds a ward with numbered beds, refuses a duplicate name, adds and removes a bed', async () => {
+    const { addBed, addWard, removeBed } = await import('@/lib/sickbay/ward-actions');
+    expect((await addWard({}, form({ name: 'Boys ward', gender: 'male', beds: '3' }))).saved).toBe('Added Boys ward.');
+    expect((await addWard({}, form({ name: 'boys WARD', gender: 'male' }))).errors?.name).toMatch(/already exists/);
+    expect((await addWard({}, form({ name: '', gender: 'male' }))).errors?.name).toBeTruthy();
+    const [w] = await db.select().from(wards).where(and(eq(wards.schoolId, schoolId), eq(wards.name, 'Boys ward')));
+    expect((await db.select().from(beds).where(eq(beds.wardId, w!.id))).map((b) => b.label).sort()).toEqual(['B-1', 'B-2', 'B-3']);
+    expect((await addBed(w!.id, {}, form({ label: 'b-1' }))).errors?.label).toMatch(/already has/);
+    expect((await addBed(w!.id, {}, form({ label: 'Cot' }))).saved).toBe('Added Cot.');
+    const [cot] = await db.select().from(beds).where(and(eq(beds.wardId, w!.id), eq(beds.label, 'Cot')));
+    expect((await removeBed(cot!.id)).saved).toMatch(/removed/);
+    expect((await removeBed(cot!.id)).message).toMatch(/already out of use/);
+  });
+
+  it('will not close a ward or take a bed out of use while someone is in it', async () => {
+    const { closeWard, removeBed } = await import('@/lib/sickbay/ward-actions');
+    const { admitPatient } = await import('@/lib/sickbay/actions');
+    const [w] = await db.select().from(wards).where(and(eq(wards.schoolId, schoolId), eq(wards.name, 'Boys ward')));
+    const [b] = await db.select().from(beds).where(and(eq(beds.wardId, w!.id), eq(beds.label, 'B-1')));
+    const [c] = await db.insert(patients).values({ schoolId, clinicNo: 'SB-3', type: 'student', firstName: 'Chike', lastName: 'Three' }).returning();
+    await redirectOf(admitPatient({}, form({ patientId: String(c!.id), bedId: String(b!.id), reason: 'Rest' })));
+    expect((await removeBed(b!.id)).message).toMatch(/Someone is in this bed/);
+    expect((await closeWard(w!.id)).message).toMatch(/Discharge them first/);
+    await db.update(sickbayAdmissions).set({ status: 'discharged' }).where(eq(sickbayAdmissions.patientId, c!.id));
+    expect((await closeWard(w!.id)).saved).toMatch(/Ward closed/);
+    expect(await db.select().from(beds).where(and(eq(beds.wardId, w!.id), eq(beds.isActive, true)))).toHaveLength(0);
+  });
 });
+

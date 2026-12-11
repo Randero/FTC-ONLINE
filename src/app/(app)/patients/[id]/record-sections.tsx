@@ -28,7 +28,7 @@ function AddPanel({ label, action, children }: { label: string; action: Add; chi
         <Plus className="h-4 w-4" aria-hidden="true" /> {label}
       </Button>
       {open ? (
-        <form key={round} onSubmit={onSubmit} noValidate className="mt-3 grid gap-3 rounded-xl border border-line bg-surface-2 p-4 sm:grid-cols-2">
+        <form method="post" key={round} onSubmit={onSubmit} noValidate className="mt-3 grid gap-3 rounded-xl border border-line bg-surface-2 p-4 sm:grid-cols-2">
           {children(state.errors ?? {})}
           <div className="flex items-center gap-3 sm:col-span-2">
             <Button type="submit" disabled={pending}>{pending ? 'Saving…' : 'Save'}</Button>

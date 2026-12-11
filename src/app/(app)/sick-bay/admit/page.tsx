@@ -36,7 +36,7 @@ export default async function AdmitPage({ searchParams }: { searchParams: Promis
   return (
     <div className="mx-auto max-w-3xl space-y-5">
       <div>
-        <h1 className="font-display text-2xl font-semibold tracking-tight">Admit to the {terms.one('sickbay')}</h1>
+        <h1 className="font-display text-2xl font-semibold tracking-tight">Admit to the {terms.one('sickbay').toLowerCase()}</h1>
         <p className="mt-1 text-sm text-muted">After admitting, record the first observation. {beds.length} {beds.length === 1 ? 'bed is' : 'beds are'} free.</p>
       </div>
       <AdmitForm action={admitPatient} prefill={prefill} visitId={visitId} reason={reason} beds={beds} nowLocal={clinicNowLocal()} />

@@ -150,7 +150,7 @@ export async function dischargePatient(admissionId: number, _prev: SickbayFormSt
   await recordAudit({ event: 'update', schoolId, userId: session.user.id, userName: session.user.name, type: 'sickbay_admissions', id: row.a.id, patientId: row.patient.id, description: `Discharged ${fullName(row.patient)} (${row.a.admissionNo}): ${DISCHARGE_OUTCOMES[parsed.data.dischargeOutcome]}` });
   revalidatePath('/sick-bay');
   revalidatePath('/notices');
-  if (parsed.data.dischargeOutcome === 'referred' && can(session, 'referrals.manage')) redirect(`/referrals/new?patient=${row.patient.id}${row.a.visitId ? `&visit=${row.a.visitId}` : ''}`);
+  if (parsed.data.dischargeOutcome === 'referred' && can(session, 'referrals.manage') && (await getTerms(schoolId)).features.referrals) redirect(`/referrals/new?patient=${row.patient.id}${row.a.visitId ? `&visit=${row.a.visitId}` : ''}`);
   redirect(`/sick-bay?done=discharged`);
 }
 

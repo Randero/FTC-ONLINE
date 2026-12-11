@@ -103,3 +103,26 @@ export function parseAdmissionFilters(raw: Record<string, string | undefined>) {
     page: Number.isInteger(page) && page > 0 ? page : 1,
   };
 }
+
+// ------------------------------------------------------------------------------------------------- wards and beds
+export const WARD_GENDERS = { mixed: 'Mixed', male: 'Male', female: 'Female' } as const;
+
+export const wardInputSchema = z.object({
+  name: z.string().trim().min(1, 'Enter the ward name.').max(100, 'At most 100 characters.'),
+  gender: z.enum(['male', 'female', 'mixed'], { error: 'Choose who the ward is for.' }),
+  beds: optionalInt(0, 40, 'The number of beds').transform((v) => v ?? 0),
+  prefix: z
+    .string()
+    .trim()
+    .max(4, 'At most 4 letters.')
+    .optional()
+    .transform((v) => (v ? v.toUpperCase() : '')),
+});
+
+export const bedInputSchema = z.object({ label: z.string().trim().min(1, 'Enter the bed label.').max(20, 'At most 20 characters.') });
+
+/** Labels for a new ward's first beds: "G-1", "G-2" …; the prefix defaults to the ward name's first letter. */
+export function bedLabels(name: string, prefix: string, count: number): string[] {
+  const head = prefix || name.trim().charAt(0).toUpperCase();
+  return Array.from({ length: count }, (_, i) => `${head}-${i + 1}`);
+}

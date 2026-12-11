@@ -11,7 +11,7 @@ export function IncidentForm({ action, prefill, visitId, nowLocal }: { action: (
   const { state, pending, onSubmit } = useKeptForm<IncidentFormState>(action, {});
   const e = state.errors ?? {};
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-5 rounded-card bg-surface p-5 shadow-card">
+    <form method="post" onSubmit={onSubmit} noValidate className="space-y-5 rounded-card bg-surface p-5 shadow-card">
       {state.message ? <p role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger">{state.message}</p> : null}
       {visitId ? <input type="hidden" name="visitId" value={visitId} /> : null}
       <div>

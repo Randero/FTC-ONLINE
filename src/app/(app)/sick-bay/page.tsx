@@ -34,7 +34,7 @@ export default async function BedBoardPage({ searchParams }: { searchParams: Pro
         <Link href="/sick-bay/admit" className={buttonClass('primary')}><Plus className="h-4 w-4" aria-hidden="true" /> Admit someone</Link>
       </div>
       {done === 'discharged' ? <p role="status" className="rounded-xl bg-success-soft px-4 py-3 text-sm text-success">Discharged.</p> : null}
-      <dl className="grid gap-3 sm:grid-cols-5">
+      <dl className="grid gap-3 sm:grid-cols-4">
         {[['Beds', `${stats.occupied} of ${stats.beds} in use`], ['Staying long', String(stats.long)], ['Observation overdue', String(stats.overdue)], ['No bed yet', String(stats.unbedded)]].map(([label, value]) => (
           <div key={label} className="rounded-card bg-surface p-4 shadow-card">
             <dt className="text-xs font-medium uppercase tracking-wide text-muted">{label}</dt>

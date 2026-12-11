@@ -14,7 +14,7 @@ export function ImportForm({ action }: { action: (p: ImportFormState, f: FormDat
   // the preview belongs to the file that was checked; picking another file means checking again
   const canImport = !!s && !changed && s.ok > 0 && s.missingColumns.length === 0;
   return (
-    <form ref={ref} onSubmit={(e) => { setChanged(false); onSubmit(e); }} noValidate className="space-y-5">
+    <form method="post" ref={ref} onSubmit={(e) => { setChanged(false); onSubmit(e); }} noValidate className="space-y-5">
       {state.message ? <p role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger">{state.message}</p> : null}
       {state.done ? <p role="status" className="rounded-xl bg-success-soft px-4 py-3 text-sm text-success">{state.done}</p> : null}
       <div className="space-y-1.5">

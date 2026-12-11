@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { admitInputSchema, dischargeInputSchema, handoverInputSchema, hoursAdmitted, isLongStay, lengthLabel, nextObservationDue, observationInputSchema, parseAdmissionFilters, suggestedShift } from '@/lib/domain/sickbay/rules';
+import { admitInputSchema, bedInputSchema, bedLabels, wardInputSchema, dischargeInputSchema, handoverInputSchema, hoursAdmitted, isLongStay, lengthLabel, nextObservationDue, observationInputSchema, parseAdmissionFilters, suggestedShift } from '@/lib/domain/sickbay/rules';
 
 describe('admission input', () => {
   it('needs a patient and a reason, with sensible defaults', () => {
@@ -67,5 +67,26 @@ describe('timing', () => {
   it('reads list filters and ignores bad ones', () => {
     expect(parseAdmissionFilters({ status: 'admitted', from: '2026-12-01', to: 'x', q: ' ada ', page: '2' })).toEqual({ status: 'admitted', from: '2026-12-01', to: '', q: 'ada', page: 2 });
     expect(parseAdmissionFilters({ status: 'weird', page: '0' })).toMatchObject({ status: '', page: 1 });
+  });
+});
+
+describe('wards and beds', () => {
+  it('needs a name and a gender, with up to 40 beds', () => {
+    expect(wardInputSchema.parse({ name: ' Girls ', gender: 'female', beds: '4', prefix: ' g ' })).toEqual({ name: 'Girls', gender: 'female', beds: 4, prefix: 'G' });
+    expect(wardInputSchema.parse({ name: 'Mixed', gender: 'mixed' }).beds).toBe(0);
+    expect(wardInputSchema.safeParse({ name: '', gender: 'male' }).success).toBe(false);
+    expect(wardInputSchema.safeParse({ name: 'x', gender: 'robot' }).success).toBe(false);
+    expect(wardInputSchema.safeParse({ name: 'x', gender: 'male', beds: '41' }).success).toBe(false);
+    expect(wardInputSchema.safeParse({ name: 'x', gender: 'male', prefix: 'TOOLONG' }).success).toBe(false);
+  });
+  it('labels beds from the prefix, or the first letter of the name', () => {
+    expect(bedLabels('Girls ward', 'G', 3)).toEqual(['G-1', 'G-2', 'G-3']);
+    expect(bedLabels('  boys', '', 2)).toEqual(['B-1', 'B-2']);
+    expect(bedLabels('x', '', 0)).toEqual([]);
+  });
+  it('needs a bed label of at most 20 characters', () => {
+    expect(bedInputSchema.safeParse({ label: ' ' }).success).toBe(false);
+    expect(bedInputSchema.safeParse({ label: 'x'.repeat(21) }).success).toBe(false);
+    expect(bedInputSchema.parse({ label: ' Cot 1 ' }).label).toBe('Cot 1');
   });
 });

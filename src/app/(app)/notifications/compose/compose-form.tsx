@@ -22,6 +22,7 @@ export function ComposeForm({ colleagues, mailReady }: { colleagues: Colleague[]
 
   return (
     <form
+      method="post"
       key={state.saved ?? 'draft'}
       onSubmit={onSubmit}
       noValidate

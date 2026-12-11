@@ -28,7 +28,7 @@ export default async function AdmissionsPage({ searchParams }: { searchParams: P
     <div className="space-y-5">
       <div>
         <h1 className="font-display text-2xl font-semibold tracking-tight">Admissions</h1>
-        <p className="mt-1 text-sm text-muted">Everyone who has been kept in the {terms.one('sickbay')}, newest first. {total} in all.</p>
+        <p className="mt-1 text-sm text-muted">Everyone who has been kept in the {terms.one('sickbay').toLowerCase()}, newest first. {total} in all.</p>
       </div>
       <form method="get" className="grid gap-3 rounded-card bg-surface p-4 shadow-card sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_auto]">
         <div><label htmlFor="q" className="mb-1 block text-xs font-medium text-muted">Person or number</label><input id="q" name="q" defaultValue={f.q} maxLength={80} className={inputClass} /></div>

@@ -12,6 +12,7 @@ export function PromotionForm({ action, classes, group }: { action: (p: Promotio
   const e = state.errors ?? {};
   return (
     <form
+      method="post"
       onSubmit={(ev) => {
         if (!window.confirm('Run the promotion now? Students move up (or graduate into the archive). This cannot be undone in one step.')) {
           ev.preventDefault();

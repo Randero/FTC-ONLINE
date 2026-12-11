@@ -13,7 +13,7 @@ export function StartStocktakeForm({ action, today }: { action: Action; today: s
   const { state, pending, onSubmit } = useKeptForm<PharmacyFormState>(action, {});
   const e = state.errors ?? {};
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-4">
+    <form method="post" onSubmit={onSubmit} noValidate className="space-y-4">
       {state.message ? <p role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger">{state.message}</p> : null}
       <div className="grid gap-4 sm:grid-cols-2">
         <Field id="title" name="title" label="Title" placeholder="End-of-term count" maxLength={150} error={e.title} required />
@@ -33,6 +33,7 @@ export function CountSheet({ action, lines, editable }: { action: Action; lines:
   const e = state.errors ?? {};
   return (
     <form
+      method="post"
       onSubmit={(ev) => {
         const finish = (ev.nativeEvent as SubmitEvent).submitter?.getAttribute('value') === '1';
         if (finish && !window.confirm('Finish the stock-take? Every counted batch is set to the quantity you found. Batches left blank stay as they are. This cannot be undone.')) {
@@ -115,7 +116,7 @@ export function TemplateForm({ action, drugs, defaults = {}, existing }: { actio
   const key = existing ? 'e' : 'n';
   const formKey = !existing && state.saved ? state.saved : 'form';
   return (
-    <form key={formKey} onSubmit={onSubmit} noValidate className="space-y-4">
+    <form method="post" key={formKey} onSubmit={onSubmit} noValidate className="space-y-4">
       {state.message ? <p role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger">{state.message}</p> : null}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Field id={`name-${key}`} name="name" label="Template name" defaultValue={defaults.name} error={e.name} maxLength={150} required />

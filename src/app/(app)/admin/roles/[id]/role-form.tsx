@@ -15,7 +15,7 @@ export function RoleForm({ action, reset, groups, held, canGive, readOnly }: { a
   const on = new Set(held);
   const result = resetState.message ? resetState : resetState.saved ? resetState : state;
   return (
-    <form onSubmit={onSubmit} className="space-y-6">
+    <form method="post" onSubmit={onSubmit} className="space-y-6">
       {groups.map((g) => (
         <fieldset key={g.name} className="space-y-1 rounded-card bg-surface p-5 shadow-card">
           <legend className="px-1 font-display text-base font-semibold">{g.name}</legend>

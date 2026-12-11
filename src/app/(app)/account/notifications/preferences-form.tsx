@@ -32,7 +32,7 @@ export function PreferencesForm({ prefs, mutedUntil, email, mailReady }: { prefs
 
   return (
     <div className="space-y-6">
-      <form onSubmit={onSubmit} noValidate className="space-y-6">
+      <form method="post" onSubmit={onSubmit} noValidate className="space-y-6">
         <Note state={state} />
 
         <Card title="Pause alerts" intro="Going off duty or in a procedure? Mute email for a while. The bell still collects everything, silently.">

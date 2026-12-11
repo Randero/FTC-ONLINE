@@ -31,7 +31,7 @@ export function ItemForm({ action, defaults = {}, categories, mode }: { action: 
   const e = state.errors ?? {};
   const d = { type: 'drug', unit: 'tablet', reorderLevel: '0', unitCost: '0', trackExpiry: true, isActive: true, ...defaults };
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-6">
+    <form method="post" onSubmit={onSubmit} noValidate className="space-y-6">
       {state.message ? <p role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger">{state.message}</p> : null}
       <section className="grid gap-4 sm:grid-cols-2">
         <SelectField id="type" name="type" label="Type" defaultValue={d.type} options={Object.entries(ITEM_TYPES).map(([value, label]) => ({ value, label }))} error={e.type} />

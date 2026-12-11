@@ -20,7 +20,7 @@ export function ReceiveForm({ action, items, suppliers, today, preselect }: { ac
   const FIELDS = ['batch', 'qty', 'cost', 'mfg', 'exp'];
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-6">
+    <form method="post" onSubmit={onSubmit} noValidate className="space-y-6">
       {state.message ? <p role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger">{state.message}</p> : null}
       <section className="grid gap-4 sm:grid-cols-3">
         <Field id="receivedOn" name="receivedOn" type="date" label="Date received" defaultValue={today} max={today} error={e.receivedOn} required />

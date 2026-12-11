@@ -51,7 +51,7 @@ export function AdmitForm({ action, prefill, visitId, reason, beds, nowLocal }: 
   const { state, pending, onSubmit } = useKeptForm<SickbayFormState>(action, {});
   const e = state.errors ?? {};
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-5 rounded-card bg-surface p-5 shadow-card">
+    <form method="post" onSubmit={onSubmit} noValidate className="space-y-5 rounded-card bg-surface p-5 shadow-card">
       <Alert state={state} />
       {visitId ? <input type="hidden" name="visitId" value={visitId} /> : null}
       <PatientPicker initial={prefill} error={e.patientId ?? e.visitId} />
@@ -82,7 +82,7 @@ export function ObservationForm({ action }: { action: Action }) {
   const e = state.errors ?? {};
   // a saved round starts the form empty again
   return (
-    <form key={state.saved ?? 'form'} onSubmit={onSubmit} noValidate className="space-y-4">
+    <form method="post" key={state.saved ?? 'form'} onSubmit={onSubmit} noValidate className="space-y-4">
       <Alert state={state} />
       <div className="grid gap-4 sm:grid-cols-4">
         {READINGS.map(([name, label, unit, step]) => (
@@ -108,7 +108,7 @@ export function MoveForm({ action, beds }: { action: Action; beds: BedChoice[] }
   const { state, pending, onSubmit } = useKeptForm<SickbayFormState>(action, {});
   if (beds.length === 0) return <p className="text-sm text-muted">No free bed to move to.</p>;
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-wrap items-end gap-3">
+    <form method="post" onSubmit={onSubmit} noValidate className="flex flex-wrap items-end gap-3">
       <BedSelect id="moveBed" beds={beds} error={state.errors?.bedId} optional={false} />
       <Button type="submit" variant="secondary" disabled={pending}>{pending ? 'Moving…' : 'Move'}</Button>
       <div className="w-full"><Alert state={state} /></div>
@@ -120,7 +120,7 @@ export function DischargeForm({ action }: { action: Action }) {
   const { state, pending, onSubmit } = useKeptForm<SickbayFormState>(action, {});
   const e = state.errors ?? {};
   return (
-    <form onSubmit={(ev) => { if (!window.confirm('Discharge this person from the sick bay?')) { ev.preventDefault(); return; } onSubmit(ev); }} noValidate className="space-y-4">
+    <form method="post" onSubmit={(ev) => { if (!window.confirm('Discharge this person from the sick bay?')) { ev.preventDefault(); return; } onSubmit(ev); }} noValidate className="space-y-4">
       <Alert state={state} />
       <div className="space-y-1.5">
         <label htmlFor="dischargeOutcome" className="block text-sm font-medium">How they leave</label>
@@ -139,7 +139,7 @@ export function HandoverForm({ action, shift, suggested }: { action: Action; shi
   const { state, pending, onSubmit } = useKeptForm<SickbayFormState>(action, {});
   const e = state.errors ?? {};
   return (
-    <form key={state.saved ?? 'form'} onSubmit={onSubmit} noValidate className="space-y-4">
+    <form method="post" key={state.saved ?? 'form'} onSubmit={onSubmit} noValidate className="space-y-4">
       <Alert state={state} />
       <div className="space-y-1.5">
         <label htmlFor="shift" className="block text-sm font-medium">Your shift</label>

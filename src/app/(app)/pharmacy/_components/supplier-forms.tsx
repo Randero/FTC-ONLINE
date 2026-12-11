@@ -23,7 +23,7 @@ export function SupplierForm({ action, defaults = {}, existing }: { action: (p: 
   // a new supplier's form starts empty again after a successful save
   const formKey = !existing && state.saved ? state.saved : 'form';
   return (
-    <form key={formKey} onSubmit={onSubmit} noValidate className="space-y-4">
+    <form method="post" key={formKey} onSubmit={onSubmit} noValidate className="space-y-4">
       {state.message ? <p role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger">{state.message}</p> : null}
       <div className="grid gap-4 sm:grid-cols-2">
         <Field id={`name-${existing}`} name="name" label="Supplier name" defaultValue={defaults.name} error={e.name} maxLength={150} required autoComplete="off" />
