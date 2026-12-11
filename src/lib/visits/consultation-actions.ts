@@ -4,9 +4,9 @@ import { and, eq, isNull } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { recordAudit } from '@/lib/audit';
-import { requirePermission, type StaffSession } from '@/lib/auth/session';
+import { can, requirePermission, type StaffSession } from '@/lib/auth/session';
 import { db } from '@/lib/db';
-import { clinicalNotes, diagnoses, rapidTests, treatments, visitDiagnoses, visits } from '@/lib/db/schema';
+import { clinicalNotes, diagnoses, rapidTests, sickbayAdmissions, treatments, visitDiagnoses, visits } from '@/lib/db/schema';
 import {
   acceptsClinicalWork,
   amendInputSchema,
@@ -23,6 +23,7 @@ import {
   treatmentInputSchema,
 } from '@/lib/domain/consultation/rules';
 import { canViewRestricted } from '@/lib/domain/visits/rules';
+import { getTerms } from '@/lib/terminology';
 import { todayIso } from '@/lib/time';
 
 export interface ConsultationFormState {
@@ -246,6 +247,11 @@ export async function completeVisit(visitId: number, _previous: ConsultationForm
     .where(eq(visits.id, visitId));
   await audit(session, visit, 'update', 'visits', visitId, `Completed visit: ${d.outcome}${d.followUpDate ? `, review on ${d.followUpDate}` : ''}`);
   revalidatePath('/clinic/queue');
+  // admitting someone carries straight on to choosing a bed
+  if (d.outcome === 'admitted' && can(session, 'sickbay.manage') && (await getTerms(session.user.schoolId)).features.sickBay) {
+    const [admission] = await db.select({ id: sickbayAdmissions.id }).from(sickbayAdmissions).where(and(eq(sickbayAdmissions.visitId, visitId), isNull(sickbayAdmissions.deletedAt))).limit(1);
+    if (!admission) redirect(`/sick-bay/admit?visit=${visitId}`);
+  }
   return done(visitId, 'outcome', 'completed');
 }
 

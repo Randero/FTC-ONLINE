@@ -92,19 +92,24 @@ const num = (min: number, max: number, label: string, integer = false) =>
       .optional(),
   );
 
+/** The readings a form may carry, each optional and range-checked. */
+export const vitalFields = {
+  temperatureC: num(30, 45, 'Temperature'),
+  systolic: num(40, 260, 'Systolic pressure', true),
+  diastolic: num(20, 160, 'Diastolic pressure', true),
+  pulse: num(20, 260, 'Pulse', true),
+  respRate: num(4, 80, 'Respiratory rate', true),
+  spo2: num(50, 100, 'SpO₂', true),
+  weightKg: num(3, 300, 'Weight'),
+  heightCm: num(30, 250, 'Height'),
+  glucoseMgdl: num(10, 800, 'Blood glucose'),
+  painScore: num(0, 10, 'Pain score', true),
+};
+
 /** The triage form: every measurement is optional, but at least one is needed, and a systolic needs its diastolic. */
 export const vitalInputSchema = z
   .object({
-    temperatureC: num(30, 45, 'Temperature'),
-    systolic: num(40, 260, 'Systolic pressure', true),
-    diastolic: num(20, 160, 'Diastolic pressure', true),
-    pulse: num(20, 260, 'Pulse', true),
-    respRate: num(4, 80, 'Respiratory rate', true),
-    spo2: num(50, 100, 'SpO₂', true),
-    weightKg: num(3, 300, 'Weight'),
-    heightCm: num(30, 250, 'Height'),
-    glucoseMgdl: num(10, 800, 'Blood glucose'),
-    painScore: num(0, 10, 'Pain score', true),
+    ...vitalFields,
     notes: z.preprocess(empty, z.string().trim().max(255).optional()),
   })
   .superRefine((v, ctx) => {
