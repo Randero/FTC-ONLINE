@@ -173,6 +173,8 @@ export const BUILT_HREFS: ReadonlySet<string> = new Set([
   '/clinic/visits',
   '/clinic/follow-ups',
   '/clinic/excuse-slips',
+  '/clinic/incidents',
+  '/clinic/contacts',
   '/laboratory',
   '/laboratory/new',
   '/patients',
@@ -189,6 +191,8 @@ export const BUILT_HREFS: ReadonlySet<string> = new Set([
   '/pharmacy/receipts',
   '/pharmacy/movements',
   '/pharmacy/suppliers',
+  '/pharmacy/stock-take',
+  '/pharmacy/dosing',
 ]);
 
 /** Keeps only the menu links whose page exists, and drops groups left empty. */

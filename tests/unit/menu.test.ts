@@ -134,7 +134,7 @@ describe('pages that exist', () => {
     expect(hrefs).toContain('/patients');
     expect(hrefs).toContain('/pharmacy/stock');
     // a module that is not rebuilt yet shows no links and no empty group
-    expect(hrefs).not.toContain('/pharmacy/stock-take');
+    expect(hrefs).not.toContain('/pharmacy/requisitions');
     const none = onlyBuilt(menuFor(new Set(PERMISSION_KEYS), school), new Set(['/patients']));
     expect(none.map((e) => e.label)).toEqual(['Patients']);
   });

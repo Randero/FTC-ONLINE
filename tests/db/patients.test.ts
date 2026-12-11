@@ -2,7 +2,6 @@ import { eq } from 'drizzle-orm';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { db } from '@/lib/db';
 import { patients, schools } from '@/lib/db/schema';
-import { seedFoundation } from '@/lib/seed/foundation';
 import { getPatient, listPatients, parseFilters, patientTotals, PAGE_SIZE } from '@/lib/patients/queries';
 import { nextSequence } from '@/lib/patients/sequence';
 
@@ -15,7 +14,9 @@ suite('patients data layer', () => {
   let otherSchoolId: number;
 
   beforeAll(async () => {
-    ({ schoolId } = await seedFoundation(db as never));
+    // its own school: the other database tests share the first one, and their patients would change these counts
+    const [mine] = await db.insert(schools).values({ name: 'Patients test school' }).returning();
+    schoolId = mine!.id;
     const [other] = await db.insert(schools).values({ name: 'Another school' }).returning();
     otherSchoolId = other!.id;
     const base = { schoolId, type: 'student', gender: 'male', residence: 'day' };

@@ -130,3 +130,13 @@ export async function setQuarantine(schoolId: number, batchId: number): Promise<
   return row ? row.q : null;
 }
 
+/** Sets one batch to the quantity found in a stock-take. Writes the difference to the ledger; returns it (0 when it already matched). */
+export async function applyCount(tx: Tx, schoolId: number, batchId: number, counted: number, reason: string, ref: { type: string; id: number }, userId: number): Promise<number> {
+  const [batch] = await tx.select().from(stockBatches).where(and(eq(stockBatches.id, batchId), eq(stockBatches.schoolId, schoolId))).for('update').limit(1);
+  if (!batch) return 0;
+  const delta = round2(counted - num(batch.quantityRemaining));
+  if (Math.abs(delta) <= 0.0001) return 0;
+  await tx.update(stockBatches).set({ quantityRemaining: String(round2(counted)), updatedAt: new Date().toISOString() }).where(eq(stockBatches.id, batchId));
+  await record(tx, schoolId, batch.itemId, batchId, 'stocktake', delta, reason, ref, userId);
+  return delta;
+}

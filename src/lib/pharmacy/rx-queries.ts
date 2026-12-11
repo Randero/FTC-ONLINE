@@ -216,3 +216,16 @@ export async function waitingPrescriptionCount(schoolId: number): Promise<number
   const [row] = await db.select({ n: count() }).from(prescriptions).where(and(eq(prescriptions.schoolId, schoolId), isNull(prescriptions.deletedAt), inArray(prescriptions.status, ['pending', 'partial'])));
   return row?.n ?? 0;
 }
+
+export interface TemplateRow extends TemplateChoice { isActive: boolean; itemName: string }
+
+/** Every dosing template (also the ones switched off), for the template manager. */
+export async function allTemplates(schoolId: number): Promise<TemplateRow[]> {
+  const rows = await db
+    .select({ t: dosingTemplates, name: items.genericName, strength: items.strength, form: items.form })
+    .from(dosingTemplates)
+    .innerJoin(items, eq(items.id, dosingTemplates.itemId))
+    .where(eq(dosingTemplates.schoolId, schoolId))
+    .orderBy(asc(dosingTemplates.conditionName), asc(dosingTemplates.weightMinKg), asc(dosingTemplates.id));
+  return rows.map(({ t, name, strength, form }) => ({ id: t.id, name: t.name, condition: t.conditionName, itemId: t.itemId, weightMin: nOrNull(t.weightMinKg), weightMax: nOrNull(t.weightMaxKg), doseQty: n(t.doseQty), frequency: t.frequency, route: t.route, durationDays: t.durationDays, instructions: t.instructions, isActive: t.isActive, itemName: [name, strength, form].filter(Boolean).join(' ') }));
+}

@@ -38,3 +38,9 @@ export function clinicLocalToDate(local: string, timeZone: string = process.env.
   if (Number.isNaN(naive)) return null;
   return new Date(naive - zoneOffsetMs(new Date(naive), timeZone));
 }
+
+/** The moment in the clinic's time as a date-and-time box expects it: "2026-03-02T14:05". */
+export function clinicNowLocal(now: Date = new Date(), timeZone: string = process.env.CLINIC_TIMEZONE || 'Africa/Lagos'): string {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(now).map((x) => [x.type, x.value]));
+  return `${p.year}-${p.month}-${p.day}T${String(Number(p.hour) % 24).padStart(2, '0')}:${p.minute}`;
+}
