@@ -26,7 +26,7 @@ function joinParts(parts: ReadonlyArray<React.ReactNode>) {
 }
 
 /** Type a name or number, pick the patient. The chosen id travels with the form as `patientId`. */
-export function PatientPicker({ initial, error }: { initial: PickedPatient | null; error?: string }) {
+export function PatientPicker({ initial, error, onPick }: { initial: PickedPatient | null; error?: string; onPick?: (patient: PickedPatient | null) => void }) {
   const terms = useTerms();
   const [picked, setPicked] = useState<PickedPatient | null>(initial);
   const [text, setText] = useState('');
@@ -76,7 +76,7 @@ export function PatientPicker({ initial, error }: { initial: PickedPatient | nul
               ])}
             </p>
           </div>
-          <button type="button" onClick={() => { setPicked(null); setText(''); setResults([]); }} className="text-sm font-semibold text-brand-text hover:underline">
+          <button type="button" onClick={() => { setPicked(null); setText(''); setResults([]); onPick?.(null); }} className="text-sm font-semibold text-brand-text hover:underline">
             Change
           </button>
         </div>
@@ -114,7 +114,7 @@ export function PatientPicker({ initial, error }: { initial: PickedPatient | nul
       <ul id={listId} role="listbox" aria-label="Matching patients" className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface empty:hidden">
         {results.map((p) => (
           <li key={p.id} role="option" aria-selected={false}>
-            <button type="button" onClick={() => setPicked(p)} className="flex w-full items-center gap-3 px-3 py-2.5 text-left hover:bg-surface-2">
+            <button type="button" onClick={() => { setPicked(p); onPick?.(p); }} className="flex w-full items-center gap-3 px-3 py-2.5 text-left hover:bg-surface-2">
               <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-100 text-xs font-semibold text-brand-text">{p.initials}</span>
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-semibold">{p.name}</span>

@@ -212,6 +212,36 @@ export async function seedFoundation(db: Db, options: FoundationOptions = {}): P
     );
   }
 
+  // emergency protocols, vaccines, first-aid kits and the sick bay's wards: starting content a clinic can edit afterwards
+  const [anyProtocol] = await db.select({ id: schema.emergencyProtocols.id }).from(schema.emergencyProtocols).where(eq(schema.emergencyProtocols.schoolId, schoolId)).limit(1);
+  if (!anyProtocol) {
+    const list = readSeed<{ slug: string; title: string; icon: string | null; summary: string | null; steps: string; warning_signs: string | null; do_not: string | null; sort_order: number }[]>('emergency_protocols.json');
+    const parse = (v: string | null) => (v ? (JSON.parse(v) as string[]) : null);
+    await db.insert(schema.emergencyProtocols).values(list.map((p) => ({ schoolId, slug: p.slug, title: p.title, icon: p.icon, summary: p.summary, steps: parse(p.steps) ?? [], warningSigns: parse(p.warning_signs), doNot: parse(p.do_not), sortOrder: p.sort_order })));
+  }
+  const [anyVaccine] = await db.select({ id: schema.vaccines.id }).from(schema.vaccines).where(eq(schema.vaccines.schoolId, schoolId)).limit(1);
+  if (!anyVaccine) {
+    const list = readSeed<{ name: string; disease: string | null; doses_required: number; interval_days: number | null; is_routine: number; is_active: number }[]>('vaccines.json');
+    await db.insert(schema.vaccines).values(list.map((v) => ({ schoolId, name: v.name, disease: v.disease, dosesRequired: v.doses_required, intervalDays: v.interval_days, isRoutine: !!v.is_routine, isActive: !!v.is_active })));
+  }
+  const [anyKit] = await db.select({ id: schema.firstAidKits.id }).from(schema.firstAidKits).where(eq(schema.firstAidKits.schoolId, schoolId)).limit(1);
+  if (!anyKit) {
+    const kits = readSeed<{ name: string; location: string; custodian: string | null; is_active: number }[]>('first_aid_kits.json');
+    const contents = readSeed<{ first_aid_kit_id: number; name: string; expected_qty: number; current_qty: number }[]>('first_aid_kit_items.json');
+    // never checked yet: the seed file's check dates belong to the demo data
+    const inserted = await db.insert(schema.firstAidKits).values(kits.map((k) => ({ schoolId, name: k.name, location: k.location, custodian: k.custodian, status: 'ok', isActive: !!k.is_active }))).returning();
+    const rows = contents.flatMap((c) => (inserted[c.first_aid_kit_id - 1] ? [{ firstAidKitId: inserted[c.first_aid_kit_id - 1]!.id, name: c.name, expectedQty: c.expected_qty, currentQty: c.expected_qty }] : []));
+    if (rows.length) await db.insert(schema.firstAidKitItems).values(rows);
+  }
+  const [anyWard] = await db.select({ id: schema.wards.id }).from(schema.wards).where(eq(schema.wards.schoolId, schoolId)).limit(1);
+  if (!anyWard) {
+    const wards = readSeed<{ name: string; gender: string; is_active: number }[]>('wards.json');
+    const beds = readSeed<{ ward_id: number; label: string; is_active: number }[]>('beds.json');
+    const inserted = await db.insert(schema.wards).values(wards.map((w) => ({ schoolId, name: w.name, gender: w.gender, isActive: !!w.is_active }))).returning();
+    const rows = beds.flatMap((b) => (inserted[b.ward_id - 1] ? [{ schoolId, wardId: inserted[b.ward_id - 1]!.id, label: b.label, isActive: !!b.is_active }] : []));
+    if (rows.length) await db.insert(schema.beds).values(rows);
+  }
+
   return { schoolId };
 }
 

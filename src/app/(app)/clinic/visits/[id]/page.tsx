@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { PhoneCall, TriangleAlert } from 'lucide-react';
 import { PriorityBadge, StatusBadge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { Button, buttonClass } from '@/components/ui/button';
 import { inputClass } from '@/components/ui/field';
 import { recordAudit } from '@/lib/audit';
 import { can, requirePermission } from '@/lib/auth/session';
@@ -77,6 +77,12 @@ export default async function VisitPage({ params, searchParams }: { params: Prom
   const showRx = can(session, 'prescriptions.create') && terms.features.pharmacy && visit.status !== 'cancelled';
   const prescriptionsHere = (showRx || (can(session, 'pharmacy.view', 'pharmacy.dispense') && terms.features.pharmacy)) && medical ? await prescriptionsForVisit(session.user.schoolId, visit.id) : [];
   const age = ageDecimal(patient.dateOfBirth, todayIso());
+  const kept = visit.status !== 'cancelled';
+  const nextSteps = [
+    can(session, 'sickbay.manage') && terms.features.sickBay && kept ? { href: `/sick-bay/admit?visit=${visit.id}`, label: `Admit to the ${terms.one('sickbay').toLowerCase()}` } : null,
+    can(session, 'referrals.manage') && terms.features.referrals && kept ? { href: `/referrals/new?visit=${visit.id}`, label: 'Refer to a hospital' } : null,
+    can(session, 'emergencies.manage') && terms.features.emergency && kept ? { href: `/emergency/records/new?patient=${patient.id}&visit=${visit.id}`, label: 'Record an emergency' } : null,
+  ].filter((n): n is { href: string; label: string } => n !== null);
   const cell = (r: (typeof readings)[number], key: string, value: number | string | null) => {
     const flag = r.flags[key];
     return (
@@ -229,6 +235,15 @@ export default async function VisitPage({ params, searchParams }: { params: Prom
           ) : (
             <p className="mt-2 text-sm text-muted">Nothing prescribed on this visit.</p>
           )}
+        </section>
+      ) : null}
+
+      {nextSteps.length > 0 ? (
+        <section aria-labelledby="next-steps" className="rounded-card border border-line p-5">
+          <h2 id="next-steps" className="mb-3 font-display text-base font-semibold">Next steps for this visit</h2>
+          <div className="flex flex-wrap gap-2">
+            {nextSteps.map((n) => <Link key={n.href} href={n.href} className={buttonClass('secondary')}>{n.label}</Link>)}
+          </div>
         </section>
       ) : null}
 
